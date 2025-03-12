@@ -1,0 +1,76 @@
+#include "wildcard.h"
+
+static int	ft_check_link(char *pattern, char *name[2], char **result, size_t i[2])
+{
+	size_t	size;
+
+	size = ft_strlen(&pattern[i[0]], '*');
+	if (i[0] == 0)
+	{
+		if (ft_strcmp(name[1], &pattern[i[0]],
+				ft_getfirstslash(&pattern[i[0]], size)))
+			return (0);
+		if (ft_strchr(&pattern[i[0]], size, '/'))
+			return (ft_has_slasha(name[0], &pattern[i[0]], result, i[1]) - 1);
+		name[1] += size;
+	}
+	else
+	{
+		name[1] = ft_strstr(name[1], &pattern[i[0]],
+				ft_strlen(name[1], 0),
+				ft_getfirstslash(&pattern[i[0]], size));
+		if (!name[1])
+			return (0);
+		if (ft_strchr(&pattern[i[0]], size, '/'))
+			return (ft_has_slashb(name[0], &pattern[i[0]], result, i[1]) - 1);
+	}
+	return (1);
+}
+
+static int	ft_check_equal(char *pattern, char *name[2], char **result, size_t i[2])
+{
+	size_t	size;
+	int		check;
+
+	size = ft_strlen(&pattern[i[0]], '*');
+	if (!pattern[i[0] + size])
+	{
+		if (!ft_check_for_end(name[1], &pattern[i[0]], size))
+			return (0);
+	}
+	else
+	{
+		check = ft_check_link(pattern, name, result, i);
+		if (check <= 0)
+			return (check);
+	}
+	return (i[0] += size, 1);
+}
+
+int	ft_check_pattern(char *name[2],
+		char *pattern, char **result, unsigned char isdir)
+{
+	size_t	i[2];
+	int		check;
+
+	i[0] = 0;
+	i[1] = isdir;
+	*result = NULL;
+	while (pattern[i[0]])
+	{
+		while (pattern[i[0]] == '*')
+			i[0] += 1;
+		if (!pattern[i[0]])
+			break ;
+		check = ft_check_equal(pattern, name, result, i);
+		if (check <= 0)
+			return (check + 1);
+	}
+	if (pattern[i[0] - 1] == '/')
+		*result = ft_add_dir_end(name[0], pattern, i[0]);
+	else
+		*result = ft_strdup(name[0], ft_strlen(name[0], 0));
+	if (!*result)
+		return (0);
+	return (1);
+}
