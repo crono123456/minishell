@@ -11,10 +11,16 @@ FWDCD = wildcard/ft_pattern_utils.c \
 
 OWDCD = $(FWDCD:.c=.o)
 
-$(NAME): $(OWDCD)
+$(NAME): minishell.c $(OWDCD)
+	cc $(FLAGS) $^ -o $@
 
 $(OWDCD): %.o: %.c wildcard/wildcard.h
 	cc $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OWDCD)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
