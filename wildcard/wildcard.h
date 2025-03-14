@@ -30,8 +30,8 @@ int		ft_choose_visibilty(char *pattern);
 int		ft_check_for_visibility(char *name,
 			unsigned char isdir, int visibility);
 
-int	ft_check_pattern(char *name[2],
-		char *pattern, char **result, unsigned char isdir);
+int		ft_check_pattern(char *name[2],
+			char *pattern, char **result, unsigned char isdir);
 
 int		ft_get_wildcard(char *path, char *pattern, char **result);
 

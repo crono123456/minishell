@@ -1,6 +1,7 @@
 #include "wildcard.h"
 
-static int	ft_check_link(char *pattern, char *name[2], char **result, size_t i[2])
+static int	ft_check_link(char *pattern, char *name[2],
+		char **result, size_t i[2])
 {
 	size_t	size;
 
@@ -27,7 +28,8 @@ static int	ft_check_link(char *pattern, char *name[2], char **result, size_t i[2
 	return (1);
 }
 
-static int	ft_check_equal(char *pattern, char *name[2], char **result, size_t i[2])
+static int	ft_check_equal(char *pattern, char *name[2],
+		char **result, size_t i[2])
 {
 	size_t	size;
 	int		check;

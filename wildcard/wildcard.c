@@ -67,7 +67,7 @@ int	ft_get_wildcard(char *path, char *pattern, char **result)
 	addon = NULL;
 	dptr = ft_opendir(path, &pattern, &addon);
 	if (!dptr || (path && !addon))
-		return (free(addon), 0);
+		return (free(addon), 1);
 	dir = readdir(dptr);
 	*result = NULL;
 	while (dir)
