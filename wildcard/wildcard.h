@@ -6,15 +6,8 @@
 # include <stdlib.h>
 # include <sys/stat.h>
 # include <limits.h>
+# include "../str/ft_str.h"
 
-size_t	ft_strlen(char *str, int c);
-char	*ft_strchr(char *str, size_t size, int c);
-int		ft_strcmp(char *s1, char *s2, size_t size);
-void	ft_strfill(char	*str, int c, size_t size);
-void	ft_strcpy(char *s1, char *s2, size_t size);
-char	*ft_strdup(char *str, size_t size);
-char	*ft_strjoin(char *s1, char *s2, size_t s1_size, size_t s2_size);
-char	*ft_strstr(char *haystack, char *needle, size_t h_size, size_t n_size);
 char	*ft_mix(char *s1, char *s2);
 
 char	*ft_get_check_name(char *name);

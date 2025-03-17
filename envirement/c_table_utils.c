@@ -1,0 +1,26 @@
+#include "envirement.h"
+
+void	ft_destroytable(t_table *table)
+{
+	t_table	*tmp;
+
+	while (table)
+	{
+		tmp = table->next;
+		free(table->key);
+		free(table->value);
+		free(table);
+		table = tmp;
+	}
+}
+
+t_table	*ft_getrow(t_table *table, char *key)
+{
+	while (table)
+	{
+		if (!ft_strcmp(table->key, key, ft_strlen(key, 0) + 1))
+			return (table);
+		table = table->next;
+	}
+	return (NULL);
+}

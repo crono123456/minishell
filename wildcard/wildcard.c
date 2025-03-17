@@ -1,5 +1,24 @@
 #include "wildcard.h"
 
+char	*ft_mix(char *s1, char *s2)
+{
+	char	*tmp;
+	char	*result;
+
+	tmp = NULL;
+	if (s1)
+	{
+		tmp = ft_strjoin(s1, " ", ft_strlen(s1, 0), 1);
+		if (!tmp)
+			return (NULL);
+	}
+	result = ft_strjoin(tmp, s2, ft_strlen(tmp, 0), ft_strlen(s2, 0));
+	free(tmp);
+	if (!result)
+		return (NULL);
+	return (result);
+}
+
 static DIR	*ft_opendir(char *path, char **pattern, char **addon)
 {
 	DIR			*dir;

@@ -2,5 +2,6 @@
 # define MINISHELL_H
 
 #include "wildcard/wildcard.h"
+#include "envirement/envirement.h"
 
 #endif

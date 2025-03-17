@@ -1,0 +1,56 @@
+#include "envirement.h"
+
+int	ft_get_key_and_value(char *str, char *row[2])
+{
+	size_t	s1;
+
+	s1 = ft_strlen(str, '=');
+	row[0] = ft_strdup(str, s1);
+	if (!row[0])
+		return (0);
+	row[1] = ft_strdup(str + s1 + 1, ft_strlen(str + s1 + 1, 0));
+	if (!row[1])
+		return (free(row[0]), 0);
+	return (1);
+}
+
+int	ft_get_envirement(char *v[], t_table **envirement)
+{
+	char	*row[2];
+	t_table	*env;
+	size_t	i;
+
+	env = NULL;
+	i = 0;
+	while (v[i])
+	{
+		if (!ft_get_key_and_value(v[i], row))
+			return (ft_destroytable(env), 0);
+		if (!ft_addrow(&env, row[0], row[1], 2))
+			return (free(row[0]), free(row[1]), ft_destroytable(env), 0);
+		i++;
+	}
+	*envirement = env;
+	return (1);
+}
+
+int	ft_addcopy_to_env(t_table **table, char *key, char *value, int visbility)
+{
+	t_table	*exist;
+	char	*new_key;
+	char	*new_value;
+
+	exist = ft_getrow(*table, key);
+	if (!exist)
+		new_key = ft_strdup(key, ft_strlen(key, 0));
+	else
+		new_key = exist->key;
+	if (!new_key)
+		return (0);
+	new_value = ft_strdup(value, ft_strlen(value, 0));
+	if (!new_value)
+		return (free(new_key), 0);
+	if (!ft_addrow(table, new_key, new_value, visbility))
+		return (free(new_key), free(new_value), 0);
+	return (1);
+}

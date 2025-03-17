@@ -1,10 +1,13 @@
 #include "minishell.h"
 
-int main(void)
+int main(int argc, char *argv[], char *arge[])
 {
-	char *result;
-	if (!ft_get_wildcard(NULL, "../../../*/*/*/*/*", &result))
-		return (1);
-	printf("%s \n", result);
-	free(result);
+	(void)argc;
+	t_table	*env;
+
+	env = NULL;
+	if (!ft_get_envirement(arge, &env) || !ft_adddefault(&env, argv[0]))
+		return (ft_destroytable(env), 1);
+	ft_printenv(env);
+	ft_destroytable(env);
 }
