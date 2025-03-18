@@ -24,7 +24,7 @@ OENV = $(FENV:.c=.o)
 all: $(NAME)
 
 $(NAME): minishell.c $(OSTR) $(OWDCD) $(OENV)
-	cc $(FLAGS) $^ -o $@
+	cc $(FLAGS) -fsanitize=address $^ -o $@
 
 $(OWDCD): %.o: %.c wildcard/wildcard.h str/ft_str.h
 	cc $(CFLAGS) -c $< -o $@

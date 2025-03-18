@@ -17,13 +17,13 @@ int	ft_get_prompt(t_table **env)
 
 	pwd = ft_get_value(*env, "PWD");
 	home = ft_get_value(*env, "HOME");
-	if (home && !ft_strcmp(pwd, home, ft_strlen(home, 0) + 1))
+	if (home && !ft_strcmp_str(pwd, home, ft_strlen_str(home, 0) + 1))
 	{
 		if (!ft_addcopy_to_env(env, "PS1", "~", 0))
 			return (0);
 		return (1);
 	}
-	size = ft_strlen(pwd, 0);
+	size = ft_strlen_str(pwd, 0);
 	while (pwd[size - 1] != '/')
 		size--;
 	if (!ft_addcopy_to_env(env, "PS1", &pwd[size], 0))

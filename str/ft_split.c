@@ -40,13 +40,13 @@ static char	*ft_add_addon(char *s1, char *s2)
 		return (NULL);
 	if (!s2)
 		return (s1);
-	new = ft_strjoin(s1, s2, ft_strlen(s1, 0), ft_strlen(s2, 0));
+	new = ft_strjoin_str(s1, s2, ft_strlen_str(s1, 0), ft_strlen_str(s2, 0));
 	if (!new)
 		return (free(s1), NULL);
 	return (free(s1), new);
 }
 
-char	**ft_split(char *str, char target, char *addon)
+char	**ft_split_str(char *str, char target, char *addon)
 {
 	size_t	nwords;
 	char	**words;
@@ -62,8 +62,8 @@ char	**ft_split(char *str, char target, char *addon)
 	{
 		while (*str == target)
 			str++;
-		nword = ft_strlen(str, target);
-		words[i] = ft_add_addon(ft_strdup(str, nword), addon);
+		nword = ft_strlen_str(str, target);
+		words[i] = ft_add_addon(ft_strdup_str(str, nword), addon);
 		if (!words[i])
 			return (ft_free(words), NULL);
 		str += nword;

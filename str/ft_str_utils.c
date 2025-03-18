@@ -15,7 +15,7 @@ void	ft_strcpy(char *s1, char *s2, size_t size)
 	s1[i] = 0;
 }
 
-char	*ft_strdup(char *str, size_t size)
+char	*ft_strdup_str(char *str, size_t size)
 {
 	char	*duplicate;
 
@@ -28,16 +28,16 @@ char	*ft_strdup(char *str, size_t size)
 	return (duplicate);
 }
 
-char	*ft_strjoin(char *s1, char *s2, size_t s1_size, size_t s2_size)
+char	*ft_strjoin_str(char *s1, char *s2, size_t s1_size, size_t s2_size)
 {
 	char	*joined;
 
 	if (!s1 && !s2)
 		return (NULL);
 	else if (!s1)
-		return (ft_strdup(s2, s2_size));
+		return (ft_strdup_str(s2, s2_size));
 	else if (!s2)
-		return (ft_strdup(s1, s1_size));
+		return (ft_strdup_str(s1, s1_size));
 	joined = malloc(s1_size + s2_size + 1);
 	if (!joined)
 		return (NULL);

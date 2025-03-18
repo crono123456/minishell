@@ -1,6 +1,6 @@
 #include "ft_str.h"
 
-size_t	ft_strlen(char *str, int c)
+size_t	ft_strlen_str(char *str, int c)
 {
 	size_t	i;
 
@@ -12,7 +12,7 @@ size_t	ft_strlen(char *str, int c)
 	return (i);
 }
 
-char	*ft_strchr(char *str, size_t size, int c)
+char	*ft_strchr_str(char *str, size_t size, int c)
 {
 	size_t	i;
 
@@ -26,7 +26,7 @@ char	*ft_strchr(char *str, size_t size, int c)
 	return (NULL);
 }
 
-int	ft_strcmp(char *s1, char *s2, size_t size)
+int	ft_strcmp_str(char *s1, char *s2, size_t size)
 {
 	size_t	i;
 

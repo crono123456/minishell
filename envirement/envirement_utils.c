@@ -4,11 +4,11 @@ int	ft_get_key_and_value(char *str, char *row[2])
 {
 	size_t	s1;
 
-	s1 = ft_strlen(str, '=');
-	row[0] = ft_strdup(str, s1);
+	s1 = ft_strlen_str(str, '=');
+	row[0] = ft_strdup_str(str, s1);
 	if (!row[0])
 		return (0);
-	row[1] = ft_strdup(str + s1 + 1, ft_strlen(str + s1 + 1, 0));
+	row[1] = ft_strdup_str(str + s1 + 1, ft_strlen_str(str + s1 + 1, 0));
 	if (!row[1])
 		return (free(row[0]), 0);
 	return (1);
@@ -42,12 +42,12 @@ int	ft_addcopy_to_env(t_table **table, char *key, char *value, int visbility)
 
 	exist = ft_getrow(*table, key);
 	if (!exist)
-		new_key = ft_strdup(key, ft_strlen(key, 0));
+		new_key = ft_strdup_str(key, ft_strlen_str(key, 0));
 	else
 		new_key = exist->key;
 	if (!new_key)
 		return (0);
-	new_value = ft_strdup(value, ft_strlen(value, 0));
+	new_value = ft_strdup_str(value, ft_strlen_str(value, 0));
 	if (!new_value)
 		return (free(new_key), 0);
 	if (!ft_addrow(table, new_key, new_value, visbility))

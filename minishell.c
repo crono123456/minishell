@@ -8,6 +8,6 @@ int main(int argc, char *argv[], char *arge[])
 	env = NULL;
 	if (!ft_get_envirement(arge, &env) || !ft_adddefault(&env, argv[0]))
 		return (ft_destroytable(env), 1);
-	ft_printenv(env);
+	ft_printexport(env);
 	ft_destroytable(env);
 }

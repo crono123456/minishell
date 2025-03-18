@@ -4,7 +4,7 @@ char	*ft_get_check_name(char *name)
 {
 	size_t	size;
 
-	size = ft_strlen(name, 0);
+	size = ft_strlen_str(name, 0);
 	while (name[size - 1] == '/')
 		size--;
 	return (name + ft_getlastslash(name, size));
@@ -41,16 +41,16 @@ int	ft_has_slasha(char *name, char *pattern, char **result, unsigned char isdir)
 	size_t	size;
 	size_t	cmp;
 
-	size = ft_getlastslash(pattern, ft_strlen(pattern, '*')) - 1;
+	size = ft_getlastslash(pattern, ft_strlen_str(pattern, '*')) - 1;
 	cmp = size + 1;
 	while (pattern[cmp - 1] == '/')
 		cmp--;
 	if (isdir == 4)
 	{
-		name = ft_strjoin(name, &pattern[cmp],
-				ft_strlen(name, 0), size - cmp + 1);
+		name = ft_strjoin_str(name, &pattern[cmp],
+				ft_strlen_str(name, 0), size - cmp + 1);
 		sname = ft_get_check_name(name);
-		if (ft_strcmp(sname, pattern, size - cmp))
+		if (ft_strcmp_str(sname, pattern, size - cmp))
 			return (free(name), 1);
 		if (!name)
 			return (0);
@@ -67,16 +67,16 @@ int	ft_has_slashb(char *name, char *pattern, char **result, unsigned char isdir)
 	size_t	size;
 	size_t	cmp;
 
-	size = ft_getlastslash(pattern, ft_strlen(pattern, '*')) - 1;
+	size = ft_getlastslash(pattern, ft_strlen_str(pattern, '*')) - 1;
 	cmp = size + 1;
 	while (pattern[cmp - 1] == '/')
 		cmp--;
 	if (isdir == 4)
 	{
-		name = ft_strjoin(name, &pattern[cmp],
-				ft_strlen(name, 0), size - cmp + 1);
+		name = ft_strjoin_str(name, &pattern[cmp],
+				ft_strlen_str(name, 0), size - cmp + 1);
 		sname = ft_get_check_name(name);
-		if (!ft_strstr(sname, pattern, ft_strlen(sname, 0), size - cmp))
+		if (!ft_strstr(sname, pattern, ft_strlen_str(sname, 0), size - cmp))
 			return (free(name), 1);
 		if (!name)
 			return (0);

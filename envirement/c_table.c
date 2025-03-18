@@ -31,9 +31,9 @@ t_table	*ft_getrowbefor(t_table	*table, char *key)
 	befor = NULL;
 	while (table)
 	{
-		if (ft_strcmp(table->key, key, ft_strlen(key, 0) + 1) < 0
-			&& (!befor || ft_strcmp(table->key, befor->key,
-					ft_strlen(befor->key, 0) + 1) > 0))
+		if (ft_strcmp_str(table->key, key, ft_strlen_str(key, 0) + 1) < 0
+			&& (!befor || ft_strcmp_str(table->key, befor->key,
+					ft_strlen_str(befor->key, 0) + 1) > 0))
 			befor = table;
 		table = table->next;
 	}

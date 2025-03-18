@@ -4,12 +4,12 @@ int	ft_check_for_end(char *name, char *pattern, size_t p_size)
 {
 	size_t	n_size;
 
-	n_size = ft_strlen(name, 0);
+	n_size = ft_strlen_str(name, 0);
 	while (pattern[p_size - 1] == '/')
 		p_size--;
 	if (p_size > n_size)
 		return (0);
-	return (!ft_strcmp(&name[n_size - p_size], pattern, p_size));
+	return (!ft_strcmp_str(&name[n_size - p_size], pattern, p_size));
 }
 
 char	*ft_add_dir_end(char *name, char *pattern, size_t size)
@@ -19,7 +19,7 @@ char	*ft_add_dir_end(char *name, char *pattern, size_t size)
 	i = 0;
 	while (pattern[size - i - 1] == '/')
 		i++;
-	name = ft_strjoin(name, &pattern[size - i], ft_strlen(name, 0), i);
+	name = ft_strjoin_str(name, &pattern[size - i], ft_strlen_str(name, 0), i);
 	return (name);
 }
 
@@ -30,7 +30,7 @@ int	ft_choose_visibilty(char *pattern)
 	inv = 0;
 	if (pattern[0] == '.')
 		inv += 1;
-	if (pattern[ft_strlen(pattern, 0) - 1] == '/')
+	if (pattern[ft_strlen_str(pattern, 0) - 1] == '/')
 		inv += 2;
 	return (inv);
 }

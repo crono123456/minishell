@@ -18,7 +18,7 @@ t_table	*ft_getrow(t_table *table, char *key)
 {
 	while (table)
 	{
-		if (!ft_strcmp(table->key, key, ft_strlen(key, 0) + 1))
+		if (!ft_strcmp_str(table->key, key, ft_strlen_str(key, 0) + 1))
 			return (table);
 		table = table->next;
 	}

@@ -8,11 +8,11 @@ char	*ft_mix(char *s1, char *s2)
 	tmp = NULL;
 	if (s1)
 	{
-		tmp = ft_strjoin(s1, " ", ft_strlen(s1, 0), 1);
+		tmp = ft_strjoin_str(s1, " ", ft_strlen_str(s1, 0), 1);
 		if (!tmp)
 			return (NULL);
 	}
-	result = ft_strjoin(tmp, s2, ft_strlen(tmp, 0), ft_strlen(s2, 0));
+	result = ft_strjoin_str(tmp, s2, ft_strlen_str(tmp, 0), ft_strlen_str(s2, 0));
 	free(tmp);
 	if (!result)
 		return (NULL);
@@ -26,10 +26,10 @@ static DIR	*ft_opendir(char *path, char **pattern, char **addon)
 	struct stat	s;
 	size_t		size;
 
-	if (ft_strchr(*pattern, ft_strlen(*pattern, '*'), '/'))
+	if (ft_strchr_str(*pattern, ft_strlen_str(*pattern, '*'), '/'))
 	{
-		size = ft_getlastslash(*pattern, ft_strlen(*pattern, '*'));
-		n_path = ft_strdup(*pattern, size);
+		size = ft_getlastslash(*pattern, ft_strlen_str(*pattern, '*'));
+		n_path = ft_strdup_str(*pattern, size);
 		if (!n_path)
 			return (NULL);
 		if (stat(n_path, &s) == -1)
@@ -44,7 +44,7 @@ static DIR	*ft_opendir(char *path, char **pattern, char **addon)
 	if (!path)
 		return (*addon = path, opendir("."));
 	else
-		return (*addon = ft_strdup(path, ft_strlen(path, 0)), opendir(path));
+		return (*addon = ft_strdup_str(path, ft_strlen_str(path, 0)), opendir(path));
 }
 
 static int	ft_add_to_result(struct dirent *dir,
@@ -58,8 +58,8 @@ static int	ft_add_to_result(struct dirent *dir,
 	inv = ft_choose_visibilty(pattern);
 	if (!ft_check_for_visibility(dir->d_name, dir->d_type, inv))
 		return (1);
-	name[0] = ft_strjoin(addon, dir->d_name,
-			ft_strlen(addon, 0), ft_strlen(dir->d_name, 0));
+	name[0] = ft_strjoin_str(addon, dir->d_name,
+			ft_strlen_str(addon, 0), ft_strlen_str(dir->d_name, 0));
 	if (!name[0])
 		return (free(*result), 0);
 	name[1] = ft_get_check_name(name[0]);
