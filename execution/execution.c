@@ -1,0 +1,321 @@
+#include "execution.h"
+
+int	ft_convert_to_chuncs(t_data *data, t_data_chunc **chuncs)
+{
+	t_data			*start;
+	t_data			*end;
+	int				type;
+
+	type = -1;
+	start = data;
+	while (data->next)
+	{
+		if (data->next && ((data->next)->type == 8 || (data->next)->type == 10))
+		{
+			end = data;
+			data = data->next;
+			if (!ft_addchunc(chuncs, start, end, type))
+			return (0);
+			start = data->next;
+			type = data->type - 8;
+		}
+		data = data->next;
+	}
+	end = data;
+	data = data->next;
+	if (!ft_addchunc(chuncs, start, end, type))
+		return (0);
+	return (1);
+}
+
+static size_t	ft_getlen(char *line, char *file)
+{
+	size_t	i;
+	size_t	j;
+
+	i = ft_strlen_str(line, '\n');
+	j = ft_strlen_str(file, 0);
+	if (i >= j)
+		return (i);
+	return (j);
+}
+
+int	ft_openin(char *file, int isdoc, int *in)
+{
+	int		fd[2];
+	char	*line;
+
+	if (*in != 0)
+		close(*in);
+	if (isdoc)
+	{
+		if (pipe(fd) == -1)
+			return ((void)(*in = -2), 0);
+		write(1, "> ", 2);
+		if (!ft_get_next_line(0, &line))
+			return (close(fd[0]), close(fd[1]), (void)(*in = -2), 0);
+		while (line && ft_strcmp_str(line, file, ft_getlen(line, file)))
+		{
+			(write(fd[1], line, ft_strlen_str(line, 0)), free(line));
+			write(1, "> ", 2);
+			if (!ft_get_next_line(0, &line))
+				return (close(fd[0]), close(fd[1]), (void)(*in = -2), 0);
+		}
+		(free(line), close(fd[1]));
+	}
+	else
+		fd[0] = open(file, O_RDONLY);
+	return (*in = fd[0], 1);
+}
+
+int	ft_openout(char *file, int isappend, int *out)
+{
+	if (*out != 1)
+		close(*out);
+	if (isappend)
+		*out = open(file, O_WRONLY | O_CREAT | O_APPEND,
+				S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
+	else
+		*out = open(file, O_WRONLY | O_CREAT | O_TRUNC,
+				S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
+	if (*out == -1)
+		return (0);
+	return (1);
+}
+
+int	ft_openio(int io[2], t_data *data)
+{
+	int res;
+
+	res = 1;
+	while (data && data->type != 7)
+	{
+		if (data->type == 3 || data->type == 4)
+			res = ft_openin(data->content, data->type - 3, &io[0]);
+		else if (data->type == 5 || data->type == 6)
+			res = ft_openout(data->content, data->type - 5, &io[1]);
+		if (!res)
+			return (0);
+		data = data->next;
+	}
+	return (1);
+}
+
+size_t	ft_cmdlen(t_data *data)
+{
+	size_t	i;
+
+	i = 0;
+	while (data && data->type != 7)
+	{
+		if (data->type == 0 && data->content)
+			i++;
+		data = data->next;
+	}
+	return (i);
+}
+
+char	**ft_get_argv(t_data **data)
+{
+	size_t	size;
+	size_t	i;
+	char	**argv;
+
+	size = ft_cmdlen(*data);
+	i = 0;
+	argv = malloc(size + 1);
+	if (!argv)
+		return (0);
+	while ((*data) && (*data)->type != 7)
+	{
+		if ((*data)->type == 0 && (*data)->content)
+		{
+			argv[i] = (*data)->content;
+			i++;
+		}
+		(*data) = (*data)->next;
+	}
+	argv[i] = NULL;
+	return (argv);
+}
+
+int	ft_is_built_in(char *cmd)
+{
+	return (!ft_strcmp_str(cmd, "echo", 5)
+		|| !ft_strcmp_str(cmd, "cd", 3)
+		|| !ft_strcmp_str(cmd, "pwd", 4)
+		|| !ft_strcmp_str(cmd, "export", 7)
+		|| !ft_strcmp_str(cmd, "unset", 6)
+		|| !ft_strcmp_str(cmd, "env", 4)
+		|| !ft_strcmp_str(cmd, "exit", 5));
+}
+
+int	ft_checkcmd(char	*cmd, char **path, char **result)
+{
+	int		i;
+	char	*tmp;
+
+	if (!ft_strcmp_str(cmd, "./", 2) || ft_is_built_in(cmd))
+	{
+		tmp = ft_strdup_str(cmd, ft_strlen_str(cmd, 0));
+		if (!tmp)
+		return (0);
+		return (*result = tmp, 1);
+	}
+	i = 0;
+	while (path && path[i])
+	{
+		tmp = ft_strjoin_str(path[i], cmd, ft_strlen_str(path[i], 0), ft_strlen_str(cmd, 0));
+		if (!tmp)
+			return (0);
+		if (access(tmp, X_OK) == 0)
+			return (*result = tmp, 1);
+		free(tmp);
+		i++;
+	}
+	*result = NULL;
+	return (1);
+}
+
+int	ft_get_to_pipe(t_command *command, t_data **data, char	*p, char **env)
+{
+	char	**argv;
+	char	*name;
+	char	**path;
+
+	argv = ft_get_argv(data);
+	if (!argv)
+		return (0);
+	path = NULL;
+	if (p)
+	{
+		path = ft_split_str(p, ':', "/");
+		if (!path)
+			return (free(argv), 1);
+	}
+	if (!ft_checkcmd(argv[0], path, &name))
+		return (ft_free_str(path), free(argv), 0);
+	ft_set_command_env(command, name, argv, env);
+	return (1);
+}
+
+int	ft_same_file(int fd1, int fd2) {
+	struct stat	stat1;
+	struct stat	stat2;
+	if(fstat(fd1, &stat1) < 0)
+		return -1;
+	if(fstat(fd2, &stat2) < 0)
+		return -1;
+	return (stat1.st_dev == stat2.st_dev) && (stat1.st_ino == stat2.st_ino);
+}
+
+int	ft_redirect(int new_fd, int og_fd)
+{
+	int	check;
+
+	if (new_fd < 0)
+		return (1);
+	check = ft_same_file(new_fd, og_fd);
+	if (check == -1)
+		return (0);
+	else if (check)
+		return (1);
+	if (dup2(new_fd, og_fd) == -1)
+		return (0);
+	close(new_fd);
+	return (1);
+}
+
+int	ft_execute_cmd(t_command command)
+{
+	int	pid;
+
+	pid = fork();
+	if (pid == -1)
+		return (0);
+	if (pid == 0)
+	{
+		close(command.to_close);
+		if (!ft_redirect(command.in, 0) || !ft_redirect(command.out, 1))
+			(close(command.in), close(command.out), exit(1));
+		if (!command.name)
+			(printf("minishell: %s: command not found\n", ((command.argv)[0])), exit(127));
+		if (execve(command.name, command.argv, command.env) == -1)
+			(printf("minishell: %s: no such file or directory\n", (command.argv)[0]), ft_clean_command(command), exit(127));
+	}
+	else
+	{
+		close(command.in);
+		close(command.out);
+		free(command.name);
+		free(command.argv);
+	}
+	return (1);
+}
+
+void	ft_init_fd(int fd[2])
+{
+	fd[0] = -2;
+	fd[1] = -2;
+}
+
+int	ft_execute_chunc(t_data_chunc *chunc, t_table *env, char *envc[])
+{
+	t_data		*data;
+	t_command	command;
+	int			io[2];
+	int			p[2];
+
+	data = chunc->chunc;
+	ft_init_fd(io);
+	ft_init_fd(p);
+	while (data)
+	{
+		if (!ft_openio(io, data))
+		return (0);
+		if (io[0] == -1)
+		return (1);
+		if (!ft_get_to_pipe(&command, &data, ft_get_value(env, "PATH"), envc))
+			return (0);
+		if (data && data->type == 7 && io[1] == -2)
+		{
+			if (pipe(p) == -1)
+			return (0);
+			data = data->next;
+		}
+		if (io[1] == -2 && p[1] != -2)
+			io[1] = p[1];
+		ft_set_command_io(&command, io[0], io[1], p[0]);
+		if (!ft_execute_cmd(command))
+			return (0);
+		if (p[0] != -2)
+			io[0] = p[0];
+		ft_init_fd(p);
+		io[1] = -2;
+	}
+	return (1);
+}
+
+int	ft_execute_chuncs(t_data_chunc *chunks, t_table **env)
+{
+	char	**arge;
+	int		result;
+
+	while (chunks)
+	{
+		result = ft_atol(ft_get_value(*env, "?"));
+		if (chunks->type == -1 || (!chunks->type && result) || (chunks->type && !result))
+		{
+			arge = ft_get_argenv(*env);
+			if (!arge)
+				return (0);
+			if (!ft_execute_chunc(chunks, *env, arge))
+				return (0);
+			while
+			(wait(NULL) != -1);
+			ft_free_str(arge);
+		}
+		chunks = chunks->next;
+	}
+	return (1);
+}
