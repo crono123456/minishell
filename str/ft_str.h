@@ -12,6 +12,6 @@ char	*ft_strdup_str(char *str, size_t size);
 char	*ft_strjoin_str(char *s1, char *s2, size_t s1_size, size_t s2_size);
 char	*ft_strstr(char *haystack, char *needle, size_t h_size, size_t n_size);
 char	**ft_split_str(char *str, char target, char *addon);
-void	ft_free(char **words);
+void	ft_free_str(char **words);
 
 #endif

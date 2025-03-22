@@ -1,5 +1,19 @@
 #include "envirement.h"
 
+size_t	ft_envlen(t_table *env)
+{
+	size_t	i;
+
+	i = 0;
+	while (env)
+	{
+		if (env->visibility == 2)
+			i++;
+		env = env->next;
+	}
+	return (i);
+}
+
 int	ft_get_key_and_value(char *str, char *row[2])
 {
 	size_t	s1;
@@ -53,4 +67,33 @@ int	ft_addcopy_to_env(t_table **table, char *key, char *value, int visbility)
 	if (!ft_addrow(table, new_key, new_value, visbility))
 		return (free(new_key), free(new_value), 0);
 	return (1);
+}
+
+char	**ft_get_argenv(t_table *env)
+{
+	char	**argenv;
+	size_t	i;
+	char	*tmp;
+
+	argenv = malloc((ft_envlen(env) + 1) * sizeof(char *));
+	if (!argenv)
+		return (NULL);
+	i = 0;
+	while (env)
+	{
+		if (env->visibility == 2)
+		{
+			argenv[i] = NULL;
+			tmp = ft_strjoin_str(env->key, "=", ft_strlen_str(env->key, 0), 1);
+			if (!tmp)
+				return (ft_free_str(argenv), NULL);
+			argenv[i] = ft_strjoin_str(tmp, env->value, ft_strlen_str(tmp, 0), ft_strlen_str(env->value, 0));
+			free(tmp);
+			if (!argenv[i])
+				return (ft_free_str(argenv), NULL);
+			i++;
+		}
+		env = env->next;
+	}
+	return (argenv[i] = NULL, argenv);
 }

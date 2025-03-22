@@ -35,7 +35,7 @@ static int	ft_isnbr(char *str)
 	return (1);
 }
 
-static long	ft_atol(char *str)
+long	ft_atol(char *str)
 {
 	long	t;
 	int		s;
@@ -58,13 +58,25 @@ static long	ft_atol(char *str)
 	return (t * s);
 }
 
+static void	ft_bzero(char *str, size_t size)
+{
+	size_t	i;
+
+	i = 0;
+	while (i < size)
+	{
+		str[i] = 0;
+		i++;
+	}
+}
+
 int	ft_update_shell_lvl(t_table **env)
 {
 	t_table	*slv;
 	char	value[4];
 	long	nbr;
 
-	value[1] = 0;
+	ft_bzero(value, 4);
 	slv = ft_getrow(*env, "SHLVL");
 	if (!slv || !ft_isnbr(slv->value))
 		value[0] = '1';

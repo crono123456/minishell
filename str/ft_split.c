@@ -19,10 +19,12 @@ static size_t	ft_countwords(char *str, char target)
 	return (count);
 }
 
-void	ft_free(char **words)
+void	ft_free_str(char **words)
 {
 	size_t	i;
 
+	if (!words)
+		return ;
 	i = 0;
 	while (words[i])
 	{
@@ -65,7 +67,7 @@ char	**ft_split_str(char *str, char target, char *addon)
 		nword = ft_strlen_str(str, target);
 		words[i] = ft_add_addon(ft_strdup_str(str, nword), addon);
 		if (!words[i])
-			return (ft_free(words), NULL);
+			return (ft_free_str(words), NULL);
 		str += nword;
 		i++;
 	}
