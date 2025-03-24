@@ -45,8 +45,7 @@ int	ft_openin(char *file, int isdoc, int *in)
 	int		fd[2];
 	char	*line;
 
-	if (*in != 0)
-		close(*in);
+	close(*in);
 	if (isdoc)
 	{
 		if (pipe(fd) == -1)
@@ -65,13 +64,14 @@ int	ft_openin(char *file, int isdoc, int *in)
 	}
 	else
 		fd[0] = open(file, O_RDONLY);
+	if (fd[0] == -1)
+		printf("minishell: %s: No such file or directory\n", file);
 	return (*in = fd[0], 1);
 }
 
 int	ft_openout(char *file, int isappend, int *out)
 {
-	if (*out != 1)
-		close(*out);
+	close(*out);
 	if (isappend)
 		*out = open(file, O_WRONLY | O_CREAT | O_APPEND,
 				S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
@@ -115,28 +115,31 @@ size_t	ft_cmdlen(t_data *data)
 	return (i);
 }
 
-char	**ft_get_argv(t_data **data)
+int	ft_get_argv(t_data **data, char ***argv)
 {
 	size_t	size;
 	size_t	i;
-	char	**argv;
 
 	size = ft_cmdlen(*data);
+	if (!size)
+		*argv = NULL;
+	else
+		*argv = malloc((size + 1) * sizeof(char *));
 	i = 0;
-	argv = malloc(size + 1);
-	if (!argv)
+	if (!*argv)
 		return (0);
 	while ((*data) && (*data)->type != 7)
 	{
-		if ((*data)->type == 0 && (*data)->content)
+		if (size && (*data)->type == 0 && (*data)->content)
 		{
-			argv[i] = (*data)->content;
+			(*argv)[i] = (*data)->content;
 			i++;
 		}
 		(*data) = (*data)->next;
 	}
-	argv[i] = NULL;
-	return (argv);
+	if (size)
+		(*argv)[i] = NULL;
+	return (1);
 }
 
 int	ft_is_built_in(char *cmd)
@@ -183,17 +186,17 @@ int	ft_get_to_pipe(t_command *command, t_data **data, char	*p, char **env)
 	char	*name;
 	char	**path;
 
-	argv = ft_get_argv(data);
-	if (!argv)
+	if (!ft_get_argv(data, &argv))
 		return (0);
 	path = NULL;
-	if (p)
+	if (argv && p)
 	{
 		path = ft_split_str(p, ':', "/");
 		if (!path)
 			return (free(argv), 1);
 	}
-	if (!ft_checkcmd(argv[0], path, &name))
+	name = NULL;
+	if (argv && !ft_checkcmd(argv[0], path, &name))
 		return (ft_free_str(path), free(argv), 0);
 	ft_set_command_env(command, name, argv, env);
 	return (1);
@@ -237,7 +240,9 @@ int	ft_execute_cmd(t_command command)
 	{
 		close(command.to_close);
 		if (!ft_redirect(command.in, 0) || !ft_redirect(command.out, 1))
-			(close(command.in), close(command.out), exit(1));
+			(close(command.in), close(command.out), ft_clean_command(command), exit(1));
+		if (!command.argv)
+			(ft_clean_command(command), exit(0));
 		if (!command.name)
 			(printf("minishell: %s: command not found\n", ((command.argv)[0])), exit(127));
 		if (execve(command.name, command.argv, command.env) == -1)
@@ -272,15 +277,13 @@ int	ft_execute_chunc(t_data_chunc *chunc, t_table *env, char *envc[])
 	while (data)
 	{
 		if (!ft_openio(io, data))
-		return (0);
-		if (io[0] == -1)
-		return (1);
+			return (0);
 		if (!ft_get_to_pipe(&command, &data, ft_get_value(env, "PATH"), envc))
 			return (0);
 		if (data && data->type == 7 && io[1] == -2)
 		{
-			if (pipe(p) == -1)
-			return (0);
+			if (io[0] != -1 && pipe(p) == -1)
+				return (0);
 			data = data->next;
 		}
 		if (io[1] == -2 && p[1] != -2)
@@ -292,6 +295,28 @@ int	ft_execute_chunc(t_data_chunc *chunc, t_table *env, char *envc[])
 			io[0] = p[0];
 		ft_init_fd(p);
 		io[1] = -2;
+	}
+	return (1);
+}
+
+int	ft_get_exit(t_table **env)
+{
+	int		i;
+	int		rtn;
+	int		result;
+	char	str[4];
+	
+	rtn = wait(&i);
+	while (rtn != -1)
+	{
+		if (WIFEXITED(i))
+		{
+			result = WEXITSTATUS(i);
+			ft_itoa(result, str);
+			if (!ft_addcopy_to_env(env, "?", str, 0))
+				return (0);
+		}
+		rtn = wait(&i);
 	}
 	return (1);
 }
@@ -310,9 +335,9 @@ int	ft_execute_chuncs(t_data_chunc *chunks, t_table **env)
 			if (!arge)
 				return (0);
 			if (!ft_execute_chunc(chunks, *env, arge))
-				return (0);
-			while
-			(wait(NULL) != -1);
+				return (ft_free_str(arge), 0);
+			if (!ft_get_exit(env))
+				return (ft_free_str(arge), 0);
 			ft_free_str(arge);
 		}
 		chunks = chunks->next;

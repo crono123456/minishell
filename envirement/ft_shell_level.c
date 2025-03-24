@@ -1,6 +1,6 @@
 #include "envirement.h"
 
-static void	ft_itoa(int nbr, char *out)
+void	ft_itoa(int nbr, char *out)
 {
 	int		t;
 	size_t	i;
