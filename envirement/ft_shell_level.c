@@ -1,25 +1,5 @@
 #include "envirement.h"
 
-void	ft_itoa(int nbr, char *out)
-{
-	int		t;
-	size_t	i;
-	int		m;
-
-	i = 0;
-	m = 100;
-	while (nbr)
-	{
-		t = nbr / m;
-		nbr %= m;
-		m /= 10;
-		out[i] = t + '0';
-		if (t > 0)
-			i++;
-	}
-	out[i + 1] = 0;
-}
-
 static int	ft_isnbr(char *str)
 {
 	if (*str == '-' || *str == '+')
@@ -92,7 +72,7 @@ int	ft_update_shell_lvl(t_table **env)
  too high, resetting to 1\n", nbr + 1);
 		}
 		else
-			ft_itoa(nbr + 1, value);
+			ft_itoa(nbr + 1, value, ft_nbrlen(nbr + 1));
 	}
 	if (!ft_addcopy_to_env(env, "SHLVL", value, 2))
 		return (0);

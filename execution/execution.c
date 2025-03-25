@@ -65,7 +65,7 @@ int	ft_openin(char *file, int isdoc, int *in)
 	else
 		fd[0] = open(file, O_RDONLY);
 	if (fd[0] == -1)
-		printf("minishell: %s: No such file or directory\n", file);
+		ft_printf(2, "minishell: %s: No such file or directory\n", file);
 	return (*in = fd[0], 1);
 }
 
@@ -79,7 +79,7 @@ int	ft_openout(char *file, int isappend, int *out)
 		*out = open(file, O_WRONLY | O_CREAT | O_TRUNC,
 				S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
 	if (*out == -1)
-		return (0);
+		ft_printf(2, "minishell: %s: No such file or directory\n", file);
 	return (1);
 }
 
@@ -124,10 +124,12 @@ int	ft_get_argv(t_data **data, char ***argv)
 	if (!size)
 		*argv = NULL;
 	else
+	{
 		*argv = malloc((size + 1) * sizeof(char *));
+		if (!*argv)
+			return (0);
+	}
 	i = 0;
-	if (!*argv)
-		return (0);
 	while ((*data) && (*data)->type != 7)
 	{
 		if (size && (*data)->type == 0 && (*data)->content)
@@ -158,11 +160,11 @@ int	ft_checkcmd(char	*cmd, char **path, char **result)
 	int		i;
 	char	*tmp;
 
-	if (!ft_strcmp_str(cmd, "./", 2) || ft_is_built_in(cmd))
+	if (!ft_strcmp_str(cmd, "./", 2) || cmd[0] == '/' || ft_is_built_in(cmd))
 	{
 		tmp = ft_strdup_str(cmd, ft_strlen_str(cmd, 0));
 		if (!tmp)
-		return (0);
+			return (0);
 		return (*result = tmp, 1);
 	}
 	i = 0;
@@ -239,14 +241,16 @@ int	ft_execute_cmd(t_command command)
 	if (pid == 0)
 	{
 		close(command.to_close);
+		if (command.in == -1 || command.out == -1)
+			(close(command.in), close(command.out), ft_clean_command(command), exit(1));
 		if (!ft_redirect(command.in, 0) || !ft_redirect(command.out, 1))
 			(close(command.in), close(command.out), ft_clean_command(command), exit(1));
 		if (!command.argv)
 			(ft_clean_command(command), exit(0));
 		if (!command.name)
-			(printf("minishell: %s: command not found\n", ((command.argv)[0])), exit(127));
+			(ft_printf(2, "minishell: %s: command not found\n", ((command.argv)[0])), exit(127));
 		if (execve(command.name, command.argv, command.env) == -1)
-			(printf("minishell: %s: no such file or directory\n", (command.argv)[0]), ft_clean_command(command), exit(127));
+			(ft_printf(2, "minishell: %s: no such file or directory\n", (command.argv)[0]), ft_clean_command(command), exit(127));
 	}
 	else
 	{
@@ -280,9 +284,9 @@ int	ft_execute_chunc(t_data_chunc *chunc, t_table *env, char *envc[])
 			return (0);
 		if (!ft_get_to_pipe(&command, &data, ft_get_value(env, "PATH"), envc))
 			return (0);
-		if (data && data->type == 7 && io[1] == -2)
+		if (data && data->type == 7)
 		{
-			if (io[0] != -1 && pipe(p) == -1)
+			if (pipe(p) == -1)
 				return (0);
 			data = data->next;
 		}
@@ -306,13 +310,14 @@ int	ft_get_exit(t_table **env)
 	int		result;
 	char	str[4];
 	
+	i = 0;
 	rtn = wait(&i);
 	while (rtn != -1)
 	{
 		if (WIFEXITED(i))
 		{
 			result = WEXITSTATUS(i);
-			ft_itoa(result, str);
+			ft_itoa(result, str, ft_nbrlen(result));
 			if (!ft_addcopy_to_env(env, "?", str, 0))
 				return (0);
 		}

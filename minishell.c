@@ -55,10 +55,11 @@ int main(int argc, char *argv[], char *arge[])
 		str = readline(ft_get_value(env, "PS1"));
 		if (!str)
 		{
-			write(1, "exit\n", 5);
+			ft_printf(1, "exit\n");
 			break;
 		}
-		add_history(str);
+		if (*str)
+			add_history(str);
 		if (!ft_get_comands(str, &data, &env, &o))
 			return (1);
 		if (data)
