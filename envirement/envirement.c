@@ -13,7 +13,7 @@ char	*ft_setup_pso(char *dir)
 {
 	char	*tmp;
 
-	tmp = ft_strjoin_str("\x1b[32m➜ \x1b[36m", dir, 14, ft_strlen_str(dir, 0));
+	tmp = ft_strjoin_str("\x1b[32m➜  \x1b[36m", dir, 15, ft_strlen_str(dir, 0));
 	if (!tmp)
 		return (NULL);
 	dir = ft_strjoin_str(tmp, "\x1b[33m✗\x1b[0m ", ft_strlen_str(tmp, 0), 13);

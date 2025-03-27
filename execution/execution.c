@@ -28,50 +28,28 @@ int	ft_convert_to_chuncs(t_data *data, t_data_chunc **chuncs)
 	return (1);
 }
 
-static size_t	ft_getlen(char *line, char *file)
+int	ft_openin(char *file, int isdoc, int *in, t_table *env)
 {
-	size_t	i;
-	size_t	j;
+	int		fd;
 
-	i = ft_strlen_str(line, '\n');
-	j = ft_strlen_str(file, 0);
-	if (i >= j)
-		return (i);
-	return (j);
-}
-
-int	ft_openin(char *file, int isdoc, int *in)
-{
-	int		fd[2];
-	char	*line;
-
-	close(*in);
+	if (*in >= 0)
+		close(*in);
 	if (isdoc)
 	{
-		if (pipe(fd) == -1)
-			return ((void)(*in = -2), 0);
-		write(1, "> ", 2);
-		if (!ft_get_next_line(0, &line))
-			return (close(fd[0]), close(fd[1]), (void)(*in = -2), 0);
-		while (line && ft_strcmp_str(line, file, ft_getlen(line, file)))
-		{
-			(write(fd[1], line, ft_strlen_str(line, 0)), free(line));
-			write(1, "> ", 2);
-			if (!ft_get_next_line(0, &line))
-				return (close(fd[0]), close(fd[1]), (void)(*in = -2), 0);
-		}
-		(free(line), close(fd[1]));
+		if (!ft_here_doc(file, &fd, env))
+			return (0);
 	}
 	else
-		fd[0] = open(file, O_RDONLY);
-	if (fd[0] == -1)
+		fd = open(file, O_RDONLY);
+	if (fd == -1)
 		ft_printf(2, "minishell: %s: No such file or directory\n", file);
-	return (*in = fd[0], 1);
+	return (*in = fd, 1);
 }
 
 int	ft_openout(char *file, int isappend, int *out)
 {
-	close(*out);
+	if (*out >= 0)
+		close(*out);
 	if (isappend)
 		*out = open(file, O_WRONLY | O_CREAT | O_APPEND,
 				S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
@@ -83,7 +61,7 @@ int	ft_openout(char *file, int isappend, int *out)
 	return (1);
 }
 
-int	ft_openio(int io[2], t_data *data)
+int	ft_openio(int io[2], t_data *data, t_table *env)
 {
 	int res;
 
@@ -91,7 +69,7 @@ int	ft_openio(int io[2], t_data *data)
 	while (data && data->type != 7)
 	{
 		if (data->type == 3 || data->type == 4)
-			res = ft_openin(data->content, data->type - 3, &io[0]);
+			res = ft_openin(data->content, data->type - 3, &io[0], env);
 		else if (data->type == 5 || data->type == 6)
 			res = ft_openout(data->content, data->type - 5, &io[1]);
 		if (!res)
@@ -280,7 +258,7 @@ int	ft_execute_chunc(t_data_chunc *chunc, t_table *env, char *envc[])
 	ft_init_fd(p);
 	while (data)
 	{
-		if (!ft_openio(io, data))
+		if (!ft_openio(io, data, env))
 			return (0);
 		if (!ft_get_to_pipe(&command, &data, ft_get_value(env, "PATH"), envc))
 			return (0);

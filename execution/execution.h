@@ -38,4 +38,6 @@ void	ft_clean_command(t_command	command);
 
 int		ft_get_next_line(int fd, char **line);
 
+int		ft_here_doc(char *limitter, int *in, t_table *env);
+
 #endif
