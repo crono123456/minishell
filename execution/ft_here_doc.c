@@ -80,18 +80,18 @@ int	ft_here_doc(char *limitter, int *in, t_table *env)
 	char	*line;
 
 	if (pipe(fd) == -1)
-		return (0);
+		return (*in = -1, 0);
 	write(1, "> ", 2);
 	if (!ft_get_next_line(0, &line))
-		return (close(fd[0]), close(fd[1]), 0);
+		return (close(fd[0]), close(fd[1]), *in = -1, 0);
 	while (line && ft_strcmp_str(line, limitter, ft_getlen(line, limitter)))
 	{
 		if (!ft_write_and_expand(env, fd[1], line))
-			return (free(line), close(fd[0]), close(fd[1]), 0);
+			return (free(line), close(fd[0]), close(fd[1]), *in = -1, 0);
 		free(line);
 		write(1, "> ", 2);
 		if (!ft_get_next_line(0, &line))
-			return (close(fd[0]), close(fd[1]), 0);
+			return (close(fd[0]), close(fd[1]), *in = -1, 0);
 	}
 	return (free(line), close(fd[1]), *in = fd[0], 1);
 }

@@ -28,7 +28,7 @@ int	ft_convert_to_chuncs(t_data *data, t_data_chunc **chuncs)
 	return (1);
 }
 
-int	ft_openin(char *file, int isdoc, int *in, t_table *env)
+int	ft_openin(char *file, int isdoc, int *in, int **hd)
 {
 	int		fd;
 
@@ -36,8 +36,9 @@ int	ft_openin(char *file, int isdoc, int *in, t_table *env)
 		close(*in);
 	if (isdoc)
 	{
-		if (!ft_here_doc(file, &fd, env))
-			return (0);
+		*in = **hd;
+		**hd = -2;
+		*hd += 1;
 	}
 	else
 		fd = open(file, O_RDONLY);
@@ -61,15 +62,34 @@ int	ft_openout(char *file, int isappend, int *out)
 	return (1);
 }
 
-int	ft_openio(int io[2], t_data *data, t_table *env)
+void	ft_free_int(int *array)
+{
+	size_t	i;
+
+	i = 0;
+	if (!array)
+		return ;
+	while (array[i] != -1)
+	{
+		if (array[i] >= 0)
+			close(array[i]);
+		i++;
+	}
+	free(array);
+}
+
+int	ft_openio(int io[2], int *hd, t_data *data)
 {
 	int res;
+	size_t	i;
 
 	res = 1;
 	while (data && data->type != 7)
 	{
-		if (data->type == 3 || data->type == 4)
-			res = ft_openin(data->content, data->type - 3, &io[0], env);
+		if (data->type == 4)
+			res = ft_openin(data->content, data->type - 3, &io[0], &hd);
+		else if (data->type == 3)
+			res = ft_openin(data->content, data->type - 3, &io[0], &hd);
 		else if (data->type == 5 || data->type == 6)
 			res = ft_openout(data->content, data->type - 5, &io[1]);
 		if (!res)
@@ -246,20 +266,64 @@ void	ft_init_fd(int fd[2])
 	fd[1] = -2;
 }
 
+size_t	ft_herdoclen(t_data *data)
+{
+	size_t	i;
+
+	i = 0;
+	while (data)
+	{
+		if (data->type == 4)
+			i++;
+		data = data->next;
+	}
+	return (i);
+}
+
+int	ft_open_herdoc(t_data *data, int **hd, t_table	*env)
+{
+	size_t	size;
+
+	size = ft_herdoclen(data);
+	if (!size)
+		return ((*hd)[0] = -1, 1);
+	else
+	{
+		*hd = malloc((size + 1) * sizeof(int));
+		if (!*hd)
+			return (0);
+	}
+	size = 0;
+	while (data)
+	{
+		if (data->type == 4)
+		{
+			if (!ft_here_doc(data->content, &(*hd)[size], env))
+				return (ft_free_int(*hd), 0);
+			size++;
+		}
+		data = data->next;
+	}
+	return ((*hd)[size] = -1, 1);
+}
+
 int	ft_execute_chunc(t_data_chunc *chunc, t_table *env, char *envc[])
 {
 	t_data		*data;
 	t_command	command;
+	int			hd[17];
 	int			io[2];
 	int			p[2];
 
 	data = chunc->chunc;
 	ft_init_fd(io);
 	ft_init_fd(p);
+	if (!ft_open_herdoc(data, &hd, env))
+		return (0);
 	while (data)
 	{
-		if (!ft_openio(io, data, env))
-			return (0);
+		if (!ft_openio(io, hd, data))
+			return (free(hd), 0);
 		if (!ft_get_to_pipe(&command, &data, ft_get_value(env, "PATH"), envc))
 			return (0);
 		if (data && data->type == 7)
