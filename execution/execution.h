@@ -31,6 +31,7 @@ int		ft_addchunc(t_data_chunc **chuncs, t_data *start, t_data *finish, int type)
 
 int		ft_convert_to_chuncs(t_data *data, t_data_chunc **chuncs);
 int		ft_execute_chuncs(t_data_chunc *chunks, t_table **env);
+size_t	ft_cmdlen(t_data *data);
 
 void	ft_set_command_env(t_command *command, char *name, char **argv, char **env);
 void	ft_set_command_io(t_command *command, int in, int out, int to_close);
