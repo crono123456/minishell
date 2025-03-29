@@ -28,36 +28,6 @@ int	ft_convert_to_chuncs(t_data *data, t_data_chunc **chuncs)
 	return (1);
 }
 
-int	ft_openin(char *file, int isdoc, int *in, int hd)
-{
-	int		fd;
-
-	if (*in >= 0)
-		close(*in);
-	if (isdoc)
-		fd = hd;
-	else
-		fd = open(file, O_RDONLY);
-	if (fd == -1)
-		ft_printf(2, "minishell: %s: No such file or directory\n", file);
-	return (*in = fd, 1);
-}
-
-int	ft_openout(char *file, int isappend, int *out)
-{
-	if (*out >= 0)
-		close(*out);
-	if (isappend)
-		*out = open(file, O_WRONLY | O_CREAT | O_APPEND,
-				S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
-	else
-		*out = open(file, O_WRONLY | O_CREAT | O_TRUNC,
-				S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
-	if (*out == -1)
-		ft_printf(2, "minishell: %s: No such file or directory\n", file);
-	return (1);
-}
-
 void	ft_free_int(int array[17])
 {
 	size_t	i;
@@ -71,34 +41,6 @@ void	ft_free_int(int array[17])
 			close(array[i]);
 		i++;
 	}
-}
-
-int	ft_openio(int io[2], int hd[17], t_data *data)
-{
-	int res;
-	size_t	i;
-
-	i = 0;
-	while (hd[i] == -2)
-		i++;
-	res = 1;
-	while (data && data->type != 7)
-	{
-		if (data->type == 4)
-		{
-			res = ft_openin(data->content, data->type - 3, &io[0], hd[i]);
-			hd[i] = -2;
-			i++;
-		}
-		else if (data->type == 3)
-			res = ft_openin(data->content, data->type - 3, &io[0], -1);
-		else if (data->type == 5 || data->type == 6)
-			res = ft_openout(data->content, data->type - 5, &io[1]);
-		if (!res)
-			return (0);
-		data = data->next;
-	}
-	return (1);
 }
 
 size_t	ft_cmdlen(t_data *data)
@@ -233,31 +175,32 @@ int	ft_redirect(int new_fd, int og_fd)
 
 int	ft_execute_cmd(t_command command)
 {
+	close(command.to_close);
+	if (command.in == -1 || command.out == -1)
+		return (close(command.in), close(command.out), ft_clean_command(command), 1);
+	if (!ft_redirect(command.in, 0) || !ft_redirect(command.out, 1))
+		return (close(command.in), close(command.out), ft_clean_command(command), 1);
+	if (!command.argv)
+		return (ft_clean_command(command), 0);
+	if (!command.name)
+		return (127);
+	if (execve(command.name, command.argv, command.env) == -1)
+		return (ft_clean_command(command), 127);
+	return (1);
+}
+
+int	ft_execute_in_child(t_command command)
+{
 	int	pid;
+	int	status;
 
 	pid = fork();
 	if (pid == -1)
 		return (0);
 	if (pid == 0)
 	{
-		close(command.to_close);
-		if (command.in == -1 || command.out == -1)
-			(close(command.in), close(command.out), ft_clean_command(command), exit(1));
-		if (!ft_redirect(command.in, 0) || !ft_redirect(command.out, 1))
-			(close(command.in), close(command.out), ft_clean_command(command), exit(1));
-		if (!command.argv)
-			(ft_clean_command(command), exit(0));
-		if (!command.name)
-			(ft_printf(2, "minishell: %s: command not found\n", ((command.argv)[0])), exit(127));
-		if (execve(command.name, command.argv, command.env) == -1)
-			(ft_printf(2, "minishell: %s: no such file or directory\n", (command.argv)[0]), ft_clean_command(command), exit(127));
-	}
-	else
-	{
-		close(command.in);
-		close(command.out);
-		free(command.name);
-		free(command.argv);
+		status = ft_execute_cmd(command);
+		exit(status);
 	}
 	return (1);
 }
@@ -282,7 +225,7 @@ size_t	ft_herdoclen(t_data *data)
 	return (i);
 }
 
-int	ft_open_herdoc(t_data *data, int hd[17], t_table	*env)
+int	ft_open_herdocs(t_data *data, int hd[17], t_table	*env)
 {
 	size_t	i;
 
@@ -311,7 +254,7 @@ int	ft_execute_chunc(t_data_chunc *chunc, t_table *env, char *envc[])
 	data = chunc->chunc;
 	ft_init_fd(io);
 	ft_init_fd(p);
-	if (!ft_open_herdoc(data, hd, env))
+	if (!ft_open_herdocs(data, hd, env))
 		return (0);
 	while (data)
 	{
@@ -328,7 +271,7 @@ int	ft_execute_chunc(t_data_chunc *chunc, t_table *env, char *envc[])
 		if (io[1] == -2 && p[1] != -2)
 			io[1] = p[1];
 		ft_set_command_io(&command, io[0], io[1], p[0]);
-		if (!ft_execute_cmd(command))
+		if (!ft_execute_in_child(command))
 			return (0);
 		if (p[0] != -2)
 			io[0] = p[0];

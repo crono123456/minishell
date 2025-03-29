@@ -41,4 +41,6 @@ int		ft_get_next_line(int fd, char **line);
 
 int		ft_here_doc(char *limitter, int *in, t_table *env, size_t i);
 
+int		ft_openio(int io[2], int hd[17], t_data *data);
+
 #endif

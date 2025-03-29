@@ -73,6 +73,7 @@ static size_t	ft_getlen(char *line, char *file)
 		return (i);
 	return (j);
 }
+
 int	ft_open_tmp_file(int fd[2], size_t i)
 {
 	char	number[11];
