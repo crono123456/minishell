@@ -73,13 +73,32 @@ static size_t	ft_getlen(char *line, char *file)
 		return (i);
 	return (j);
 }
+int	ft_open_tmp_file(int fd[2], size_t i)
+{
+	char	number[11];
+	char	*file;
+	size_t	size;
 
-int	ft_here_doc(char *limitter, int *in, t_table *env)
+	size = ft_nbrlen(i);
+	ft_itoa(i, number, size);
+	file = ft_strjoin_str("/tmp/minishell_heredoc", number, 22, size);
+	if (!file)
+		return (0);
+	fd[1] = open(file, O_RDWR | O_CREAT | O_TRUNC, 0666);
+	if (fd[1] == -1)
+		return (free(file), 0);
+	fd[0] = open(file, O_RDONLY);
+	if (fd[0] == -1)
+		return (close(fd[1]), free(file), 0);
+	return (free(file), 1);
+}
+
+int	ft_here_doc(char *limitter, int *in, t_table *env, size_t i)
 {
 	int		fd[2];
 	char	*line;
 
-	if (pipe(fd) == -1)
+	if (!ft_open_tmp_file(fd, i))
 		return (*in = -1, 0);
 	write(1, "> ", 2);
 	if (!ft_get_next_line(0, &line))

@@ -291,7 +291,7 @@ int	ft_open_herdoc(t_data *data, int hd[17], t_table	*env)
 	{
 		if (data->type == 4)
 		{
-			if (!ft_here_doc(data->content, &hd[i], env))
+			if (!ft_here_doc(data->content, &hd[i], env, i + 1))
 				return (ft_free_int(hd), 0);
 			i++;
 		}
