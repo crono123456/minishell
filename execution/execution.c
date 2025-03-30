@@ -173,7 +173,7 @@ int	ft_redirect(int new_fd, int og_fd)
 	return (1);
 }
 
-int	ft_execute_cmd(t_command command)
+int	ft_execute_cmd(t_command command, int (*exec)(const char *, char * const *, char * const *))
 {
 	close(command.to_close);
 	if (command.in == -1 || command.out == -1)
@@ -184,12 +184,12 @@ int	ft_execute_cmd(t_command command)
 		return (ft_clean_command(command), 0);
 	if (!command.name)
 		return (127);
-	if (execve(command.name, command.argv, command.env) == -1)
+	if (exec(command.name, command.argv, command.env) == -1)
 		return (ft_clean_command(command), 127);
 	return (1);
 }
 
-int	ft_execute_in_child(t_command command)
+int	ft_execute_in_child(t_command command, int (*exec)(const char *, char * const *, char * const *))
 {
 	int	pid;
 	int	status;
@@ -199,7 +199,7 @@ int	ft_execute_in_child(t_command command)
 		return (0);
 	if (pid == 0)
 	{
-		status = ft_execute_cmd(command);
+		status = ft_execute_cmd(command, exec);
 		exit(status);
 	}
 	close(command.in);
@@ -275,7 +275,7 @@ int	ft_execute_chunc(t_data_chunc *chunc, t_table *env, char *envc[])
 		if (io[1] == -2 && p[1] != -2)
 			io[1] = p[1];
 		ft_set_command_io(&command, io[0], io[1], p[0]);
-		if (!ft_execute_in_child(command))
+		if (!ft_execute_in_child(command, execve))
 			return (0);
 		if (p[0] != -2)
 			io[0] = p[0];
