@@ -202,6 +202,10 @@ int	ft_execute_in_child(t_command command)
 		status = ft_execute_cmd(command);
 		exit(status);
 	}
+	close(command.in);
+	close(command.out);
+	free(command.name);
+	free(command.argv);
 	return (1);
 }
 
