@@ -26,7 +26,8 @@ FEXEC = execution/c_command.c \
 		execution/execution.c \
 		execution/ft_get_next_line.c \
 		execution/ft_here_doc.c \
-		execution/ft_in_and_out.c
+		execution/ft_in_and_out.c \
+		execution/ft_check_command.c
 
 FENV =	envirement/c_table.c \
 		envirement/c_table_utils.c \

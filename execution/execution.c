@@ -86,44 +86,6 @@ int	ft_get_argv(t_data **data, char ***argv)
 	return (1);
 }
 
-int	ft_is_built_in(char *cmd)
-{
-	return (!ft_strcmp_str(cmd, "echo", 5)
-		|| !ft_strcmp_str(cmd, "cd", 3)
-		|| !ft_strcmp_str(cmd, "pwd", 4)
-		|| !ft_strcmp_str(cmd, "export", 7)
-		|| !ft_strcmp_str(cmd, "unset", 6)
-		|| !ft_strcmp_str(cmd, "env", 4)
-		|| !ft_strcmp_str(cmd, "exit", 5));
-}
-
-int	ft_checkcmd(char	*cmd, char **path, char **result)
-{
-	int		i;
-	char	*tmp;
-
-	if (!ft_strcmp_str(cmd, "./", 2) || cmd[0] == '/' || ft_is_built_in(cmd))
-	{
-		tmp = ft_strdup_str(cmd, ft_strlen_str(cmd, 0));
-		if (!tmp)
-			return (0);
-		return (*result = tmp, 1);
-	}
-	i = 0;
-	while (path && path[i])
-	{
-		tmp = ft_strjoin_str(path[i], cmd, ft_strlen_str(path[i], 0), ft_strlen_str(cmd, 0));
-		if (!tmp)
-			return (0);
-		if (access(tmp, X_OK) == 0)
-			return (*result = tmp, 1);
-		free(tmp);
-		i++;
-	}
-	*result = NULL;
-	return (1);
-}
-
 int	ft_get_to_pipe(t_command *command, t_data **data, char	*p, char **env)
 {
 	char	**argv;
