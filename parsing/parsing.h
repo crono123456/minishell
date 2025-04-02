@@ -9,6 +9,7 @@
 # include <stdlib.h>
 # include <sys/wait.h>
 # include "../envirement/envirement.h"
+# include "../str/ft_str.h"
 
 #define GREEN   "\x1b[32m"
 #define RESET   "\x1b[0m"
@@ -21,12 +22,6 @@ typedef struct s_data
 	int				type;
 	struct s_data	*next;
 }	t_data;
-
-typedef struct s_all
-{
-	void			*str;
-	struct s_all	*next;
-}	t_all;
 
 typedef struct	s_others
 {
@@ -54,7 +49,6 @@ typedef struct s_init
 
 int			ft_get_str_env(char	*rtn, t_data **data, size_t n);
 char		*ft_strdup_e(char *str, size_t size, char c);
-int			ft_get_all(void **str, size_t size, int bo);
 int			ft_is_alpha(char c);
 int			ft_other_token(char c);
 int			ft_space(char c);

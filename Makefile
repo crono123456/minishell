@@ -12,7 +12,6 @@ FPRS =	parsing/ft_get_commands.c \
     	parsing/ft_strjoin.c      \
     	parsing/ft_str_utils.c    \
 		parsing/ft_separate_env.c \
-		parsing/ft_all_p.c \
 		parsing/ft_token.c \
 		parsing/ft_get_str_pars.c \
 		parsing/check_env.c \
@@ -39,7 +38,8 @@ FSTR =	str/ft_str_utils.c \
 		str/ft_str.c \
 		str/ft_split.c \
 		str/ft_printf.c \
-		str/ft_nbr.c
+		str/ft_nbr.c \
+		str/ft_all_p.c \
 
 FWDCD = wildcard/ft_pattern_utils.c \
 		wildcard/ft_slash_utils_a.c \
