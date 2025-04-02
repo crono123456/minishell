@@ -1,5 +1,12 @@
 #include "envirement.h"
 
+t_table	**ft_envirement()
+{
+	static t_table	*env;
+
+	return (&env);
+}
+
 int	ft_getcurrentdir(t_table **env)
 {
 	char	dir[PATH_MAX];

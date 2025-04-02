@@ -15,6 +15,8 @@ typedef struct s_table
 	int				visibility;
 }					t_table;
 
+t_table	**ft_envirement();
+
 int		ft_addrow(t_table **table, char *key, char *value, int visibility);
 t_table	*ft_getrow(t_table *table, char *key);
 char	*ft_get_value(t_table *env, char *key);
