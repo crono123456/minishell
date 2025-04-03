@@ -47,6 +47,12 @@ typedef struct s_init
 	char	*string;
 }	t_init;
 
+typedef struct s_all
+{
+	void			*str;
+	struct s_all	*next;
+}	t_all;
+
 int			ft_get_str_env(char	*rtn, t_data **data, size_t n);
 char		*ft_strdup_e(char *str, size_t size, char c);
 int			ft_is_alpha(char c);
@@ -93,5 +99,6 @@ int			ft_separate_with_char_help(t_others **others, char *text);
 int			ft_get_s(char *text, t_others **others, char *rtn, int n);
 int			ft_get_chr(char chr, t_others **others, char *text, int n);
 char		ft_check_chr(char *text, t_others **others, char chr);
+int			ft_get_all(void **str, size_t size, int bo);
 
 #endif

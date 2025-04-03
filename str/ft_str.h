@@ -5,12 +5,6 @@
 # include <stdarg.h>
 # include <unistd.h>
 
-typedef struct s_all
-{
-	void			*str;
-	struct s_all	*next;
-}	t_all;
-
 size_t	ft_strlen_str(char *str, int c);
 char	*ft_strchr_str(char *str, size_t size, int c);
 int		ft_strcmp_str(char *s1, char *s2, size_t size);
@@ -27,6 +21,5 @@ void	ft_printf(int fd, char *str, ...);
 size_t	ft_nbrlen(int nbr);
 void	ft_itoa(int nbr, char *result, size_t size);
 
-int			ft_get_all(void **str, size_t size, int bo);
 
 #endif

@@ -18,7 +18,8 @@ FPRS =	parsing/ft_get_commands.c \
 		parsing/checks.c \
 		parsing/ft_pars_env.c \
 		parsing/ft_get_command_utils.c \
-		parsing/ft_str_help_pars.c
+		parsing/ft_str_help_pars.c \
+		parsing/ft_all_p.c
 
 FEXEC = execution/c_command.c \
 		execution/c_data_chunc.c \
@@ -38,8 +39,7 @@ FSTR =	str/ft_str_utils.c \
 		str/ft_str.c \
 		str/ft_split.c \
 		str/ft_printf.c \
-		str/ft_nbr.c \
-		str/ft_all_p.c \
+		str/ft_nbr.c
 
 FWDCD = wildcard/ft_pattern_utils.c \
 		wildcard/ft_slash_utils_a.c \
