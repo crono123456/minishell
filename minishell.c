@@ -1,15 +1,15 @@
 #include "minishell.h"
-int	g_current_pid;
+
+int	g_trigger;
 
 void	ft_handler(int sig)
 {
 	(void)sig;
-	if (g_current_pid != 0)
-		kill(g_current_pid, SIGINT);
-	printf("\n");
+	rl_replace_line("", 0);     // Clear the input line
+	write(2, "\n", 1);
 	rl_on_new_line();
-	rl_replace_line("", 0);           // Clear the input line
-	rl_redisplay();
+	if (!g_trigger)
+		rl_redisplay();
 }
 
 int	ft_execute(t_data *data, t_table **env)
@@ -25,11 +25,10 @@ int	ft_execute(t_data *data, t_table **env)
 
 void	ft_signal_event(int	signal, void (*handler) (int))
 {
-	struct sigaction	sa;
+	static struct sigaction	sa;
 
 	sa.sa_handler = handler;
 	sigemptyset(&sa.sa_mask);
-	sigaddset(&sa.sa_mask, SIGQUIT);
 	sa.sa_flags = 0;
 	if (sigaction(signal, &sa, NULL) == -1)
 		exit(1);
@@ -45,7 +44,7 @@ int main(int argc, char *argv[], char *arge[])
 	(void)argc;
 	ft_signal_event(SIGINT, ft_handler);
 	ft_signal_event(SIGQUIT, SIG_IGN);
-	g_current_pid = 0;
+	g_trigger = 0;
 	env = ft_envirement();
 	if (!ft_get_envirement(arge) || !ft_adddefault(env, argv[0]))
 		return (ft_destroytable(env), 1);

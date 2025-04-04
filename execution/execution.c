@@ -1,5 +1,7 @@
 #include "execution.h"
 
+extern int	g_trigger;
+
 int	ft_convert_to_chunks(t_data *data, t_data_chunk **chunks)
 {
 	t_data			*start;
@@ -159,6 +161,7 @@ int	ft_execute_in_child(t_command command, int (*exec)(const char *, char * cons
 	pid = fork();
 	if (pid == -1)
 		return (0);
+	g_trigger = 1;
 	if (pid == 0)
 	{
 		status = ft_execute_cmd(command, exec);
@@ -267,6 +270,7 @@ int	ft_get_exit()
 		}
 		rtn = wait(&i);
 	}
+	g_trigger = 0;
 	return (1);
 }
 
