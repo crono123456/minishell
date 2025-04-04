@@ -1,9 +1,11 @@
 #include "envirement.h"
 
-void	ft_destroytable(t_table *table)
+void	ft_destroytable(t_table **tables)
 {
 	t_table	*tmp;
+	t_table	*table;
 
+	table = *tables;
 	while (table)
 	{
 		tmp = table->next;
@@ -12,6 +14,7 @@ void	ft_destroytable(t_table *table)
 		free(table);
 		table = tmp;
 	}
+	*tables = NULL;
 }
 
 t_table	*ft_getrow(t_table *table, char *key)

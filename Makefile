@@ -22,7 +22,7 @@ FPRS =	parsing/ft_get_commands.c \
 		parsing/ft_all_p.c
 
 FEXEC = execution/c_command.c \
-		execution/c_data_chunc.c \
+		execution/c_data_chunk.c \
 		execution/execution.c \
 		execution/ft_get_next_line.c \
 		execution/ft_here_doc.c \

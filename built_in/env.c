@@ -1,8 +1,9 @@
 #include "bulit_in.h"
 
-void	ft_get_envirement(char *argv[], char *env[])
+void	ft_env(char *argv[], char *env[])
 {
 	size_t	i;
+
 	if (!argv[1])
 	{
 		i = 0;

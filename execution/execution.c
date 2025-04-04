@@ -1,6 +1,6 @@
 #include "execution.h"
 
-int	ft_convert_to_chuncs(t_data *data, t_data_chunc **chuncs)
+int	ft_convert_to_chunks(t_data *data, t_data_chunk **chunks)
 {
 	t_data			*start;
 	t_data			*end;
@@ -14,7 +14,7 @@ int	ft_convert_to_chuncs(t_data *data, t_data_chunc **chuncs)
 		{
 			end = data;
 			data = data->next;
-			if (!ft_addchunc(chuncs, start, end, type))
+			if (!ft_addchunk(chunks, start, end, type))
 			return (0);
 			start = data->next;
 			type = data->type - 8;
@@ -23,7 +23,7 @@ int	ft_convert_to_chuncs(t_data *data, t_data_chunc **chuncs)
 	}
 	end = data;
 	data = data->next;
-	if (!ft_addchunc(chuncs, start, end, type))
+	if (!ft_addchunk(chunks, start, end, type))
 		return (0);
 	return (1);
 }
@@ -209,7 +209,7 @@ int	ft_open_herdocs(t_data *data, int hd[17], t_table	*env)
 	return (hd[i] = -1, 1);
 }
 
-int	ft_execute_chunc(t_data_chunc *chunc, t_table *env, char *envc[])
+int	ft_execute_chunk(t_data_chunk *chunk, t_table *env, char *envc[])
 {
 	t_data		*data;
 	t_command	command;
@@ -217,7 +217,7 @@ int	ft_execute_chunc(t_data_chunc *chunc, t_table *env, char *envc[])
 	int			io[2];
 	int			p[2];
 
-	data = chunc->chunc;
+	data = chunk->chunk;
 	ft_init_fd(io);
 	ft_init_fd(p);
 	if (!ft_open_herdocs(data, hd, env))
@@ -247,7 +247,7 @@ int	ft_execute_chunc(t_data_chunc *chunc, t_table *env, char *envc[])
 	return (1);
 }
 
-int	ft_get_exit(t_table **env)
+int	ft_get_exit()
 {
 	int		i;
 	int		rtn;
@@ -262,7 +262,7 @@ int	ft_get_exit(t_table **env)
 		{
 			result = WEXITSTATUS(i);
 			ft_itoa(result, str, ft_nbrlen(result));
-			if (!ft_addcopy_to_env(env, "?", str, 0))
+			if (!ft_addcopy_to_env("?", str, 0))
 				return (0);
 		}
 		rtn = wait(&i);
@@ -270,11 +270,13 @@ int	ft_get_exit(t_table **env)
 	return (1);
 }
 
-int	ft_execute_chuncs(t_data_chunc *chunks, t_table **env)
+int	ft_execute_chunks(t_collector collector, t_table **env)
 {
-	char	**arge;
-	int		result;
+	char			**arge;
+	int				result;
+	t_data_chunk	*chunks;
 
+	chunks = collector.chunks;
 	while (chunks)
 	{
 		result = ft_atol(ft_get_value(*env, "?"));
@@ -283,7 +285,7 @@ int	ft_execute_chuncs(t_data_chunc *chunks, t_table **env)
 			arge = ft_get_argenv(*env);
 			if (!arge)
 				return (0);
-			if (!ft_execute_chunc(chunks, *env, arge))
+			if (!ft_execute_chunk(chunks, *env, arge))
 				return (ft_free_str(arge), 0);
 			if (!ft_get_exit(env))
 				return (ft_free_str(arge), 0);

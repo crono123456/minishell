@@ -74,7 +74,7 @@ int	ft_update_shell_lvl(t_table **env)
 		else
 			ft_itoa(nbr + 1, value, ft_nbrlen(nbr + 1));
 	}
-	if (!ft_addcopy_to_env(env, "SHLVL", value, 2))
+	if (!ft_addcopy_to_env("SHLVL", value, 2))
 		return (0);
 	return (1);
 }

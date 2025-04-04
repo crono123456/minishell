@@ -11,12 +11,13 @@
 
 #define BUFFER_SIZE 1024
 
-typedef struct s_data_chunc
+/*A struct to split portions of t_data's*/
+typedef struct s_data_chunk
 {
-	t_data				*chunc;
+	t_data				*chunk;
 	int					type;
-	struct s_data_chunc	*next;
-}						t_data_chunc;
+	struct s_data_chunk	*next;
+}						t_data_chunk;
 typedef struct s_command
 {
 	char	*name;
@@ -27,10 +28,17 @@ typedef struct s_command
 	int		to_close;
 }			t_command;
 
-int		ft_addchunc(t_data_chunc **chuncs, t_data *start, t_data *finish, int type);
+/*A struct to collect data in one spot for easy deallocation*/
+typedef	struct s_collector
+{
+	t_data_chunk	*chunks;
+}					t_collector;
 
-int		ft_convert_to_chuncs(t_data *data, t_data_chunc **chuncs);
-int		ft_execute_chuncs(t_data_chunc *chunks, t_table **env);
+/*Adds a new chunk to the end of the chunks list*/
+int		ft_addchunk(t_data_chunk **chunks, t_data *start, t_data *finish, int type);
+
+int		ft_convert_to_chunks(t_data *data, t_data_chunk **chunks);
+int		ft_execute_chunks(t_collector collector, t_table **env);
 size_t	ft_cmdlen(t_data *data);
 
 void	ft_set_command_env(t_command *command, char *name, char **argv, char **env);

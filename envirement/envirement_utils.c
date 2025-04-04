@@ -1,10 +1,12 @@
 #include "envirement.h"
 
-size_t	ft_envlen(t_table *env)
+size_t	ft_envlen()
 {
+	t_table	*env;
 	size_t	i;
 
 	i = 0;
+	env = *ft_envirement();
 	while (env)
 	{
 		if (env->visibility == 2)
@@ -28,32 +30,36 @@ int	ft_get_key_and_value(char *str, char *row[2])
 	return (1);
 }
 
-int	ft_get_envirement(char *v[], t_table **envirement)
+int	ft_get_envirement(char *v[])
 {
 	char	*row[2];
 	t_table	*env;
 	size_t	i;
+	t_table	**envirement;
 
 	env = NULL;
 	i = 0;
 	while (v[i])
 	{
 		if (!ft_get_key_and_value(v[i], row))
-			return (ft_destroytable(env), 0);
+			return (ft_destroytable(&env), 0);
 		if (!ft_addrow(&env, row[0], row[1], 2))
-			return (free(row[0]), free(row[1]), ft_destroytable(env), 0);
+			return (free(row[0]), free(row[1]), ft_destroytable(&env), 0);
 		i++;
 	}
+	envirement = ft_envirement();
 	*envirement = env;
 	return (1);
 }
 
-int	ft_addcopy_to_env(t_table **table, char *key, char *value, int visbility)
+int	ft_addcopy_to_env(char *key, char *value, int visbility)
 {
 	t_table	*exist;
 	char	*new_key;
 	char	*new_value;
+	t_table **table;
 
+	table = ft_envirement();
 	exist = ft_getrow(*table, key);
 	if (!exist)
 		new_key = ft_strdup_str(key, ft_strlen_str(key, 0));

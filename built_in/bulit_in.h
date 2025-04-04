@@ -3,6 +3,7 @@
 
 #include "../execution/execution.h"
 
-void	ft_get_envirement(char *argv[], char *env[]);
+int	ft_check_flag(char flag, char **argv, char ***setargv);
+void	ft_env(char *argv[], char *env[]);
 
 #endif

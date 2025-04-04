@@ -20,18 +20,18 @@ t_table	**ft_envirement();
 int		ft_addrow(t_table **table, char *key, char *value, int visibility);
 t_table	*ft_getrow(t_table *table, char *key);
 char	*ft_get_value(t_table *env, char *key);
-void	ft_destroytable(t_table *table);
+void	ft_destroytable(t_table **table);
 
 long	ft_atol(char *str);
 
 int		ft_update_shell_lvl(t_table **env);
-int		ft_addcopy_to_env(t_table **table, char *key,
+int		ft_addcopy_to_env(char *key,
 			char *value, int visbility);
 
-int		ft_get_envirement(char *v[], t_table **envirement);
+int		ft_get_envirement(char *v[]);
 int		ft_adddefault(t_table **env, char *name);
-void	ft_printenv(t_table *env);
-void	ft_printexport(t_table *env);
+void	ft_printenv();
+void	ft_printexport();
 char	**ft_get_argenv(t_table *env);
 
 #endif

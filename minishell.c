@@ -14,12 +14,12 @@ void	ft_handler(int sig)
 
 int	ft_execute(t_data *data, t_table **env)
 {
-	t_data_chunc	*chuncs;
+	t_collector	collector;
 
-	chuncs = NULL;
-	if (!ft_convert_to_chuncs(data, &chuncs))
+	collector.chunks = NULL;
+	if (!ft_convert_to_chunks(data, &collector.chunks))
 		return (0);
-	ft_execute_chuncs(chuncs, env);
+	ft_execute_chunks(collector, env);
 	return (1);
 }
 
@@ -37,18 +37,18 @@ void	ft_signal_event(int	signal, void (*handler) (int))
 
 int main(int argc, char *argv[], char *arge[])
 {
-	(void)argc;
 	t_table		**env;
 	t_data		*data;
 	char	*str;
 	t_others	*o;
-
+	
+	(void)argc;
 	ft_signal_event(SIGINT, ft_handler);
 	ft_signal_event(SIGQUIT, SIG_IGN);
 	g_current_pid = 0;
 	env = ft_envirement();
-	if (!ft_get_envirement(arge, env) || !ft_adddefault(env, argv[0]))
-		return (ft_destroytable(*env), 1);
+	if (!ft_get_envirement(arge) || !ft_adddefault(env, argv[0]))
+		return (ft_destroytable(env), 1);
 	o = NULL;
 	while (1)
 	{
@@ -62,11 +62,11 @@ int main(int argc, char *argv[], char *arge[])
 			add_history(str);
 		if (!ft_get_comands(str, &data, env, &o))
 			return (1);
+		free(str);
 		if (data)
 			ft_execute(data, env);
 		ft_get_all(NULL, 0, 1);
-		free(str);
 	}
-	
-	ft_destroytable(*env);
+	rl_clear_history();
+	ft_destroytable(env);
 }
