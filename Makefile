@@ -10,18 +10,18 @@ FPRS    =	parsing/str_pars/ft_get_commands.c		\
         	parsing/str_pars/ft_add_list_back.c		\
         	parsing/str_pars/ft_strjoin.c				\
         	parsing/str_pars/ft_str_utils.c			\
-		parsing/expanding/ft_separate_env.c		\
-		parsing/str_pars/ft_all_p.c				\
-		parsing/str_pars/ft_token.c				\
-		parsing/expanding/check_env.c				\
-		parsing/str_pars/checks.c					\
-		parsing/expanding/ft_pars_env.c			\
-		parsing/str_pars/ft_get_command_utils.c	\
-		parsing/str_pars/ft_str_help_pars.c		\
-		parsing/expanding/ft_pars_env_utils.c		\
-		parsing/str_pars/ft_get_comm_pa_utils.c	\
-		parsing/str_pars/ft_get_comm_pa.c			\
-		parsing/str_pars/ft_other_cheks.c
+			parsing/expanding/ft_separate_env.c		\
+			parsing/str_pars/ft_all_p.c				\
+			parsing/str_pars/ft_token.c				\
+			parsing/expanding/check_env.c				\
+			parsing/str_pars/checks.c					\
+			parsing/expanding/ft_pars_env.c			\
+			parsing/str_pars/ft_get_command_utils.c	\
+			parsing/str_pars/ft_str_help_pars.c		\
+			parsing/expanding/ft_pars_env_utils.c		\
+			parsing/str_pars/ft_get_comm_pa_utils.c	\
+			parsing/str_pars/ft_get_comm_pa.c			\
+			parsing/str_pars/ft_other_cheks.c
 
 FEXEC = execution/c_command.c \
 		execution/c_data_chunk.c \
