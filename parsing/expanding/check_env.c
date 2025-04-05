@@ -1,0 +1,47 @@
+#include "expanding.h"
+
+int	ft_strcmp_pars(char *str)
+{
+	int	i;
+
+	i = 0;
+	if (!ft_is_alpha(str[0]))
+	{
+		while (str[i])
+		{
+			if (str[i] == '$')
+				return (1);
+			i++;
+		}
+	}
+	return (0);
+}
+
+char	ft_special_chars(char c)
+{
+	char	*str;
+	int		i;
+
+	i = 0;
+	str = "+/=.,%^~:};']\\ \"";
+	while (str[i])
+	{
+		if (str[i] == c)
+			return (str[i]);
+		i++;
+	}
+	return (0);
+}
+
+int	check_node_count(int type)
+{
+	return (type == 8 || type == 10 || type == 7);
+}
+
+int	ft_is_alpha(char c)
+{
+	return (((c >= 'a' && c <= 'z')
+			|| (c >= 'A' && c <= 'Z')
+			|| c == '_')
+	);
+}
