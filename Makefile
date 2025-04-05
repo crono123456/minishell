@@ -2,24 +2,26 @@ CFLAGS = -Wall -Wextra -Werror
 
 NAME = minishell
 
-FPRS =	parsing/ft_get_commands.c \
-        parsing/ft_get_env.c      \
-    	parsing/ft_print_error.c  \
-    	parsing/ft_init.c         \
-    	parsing/ft_name.c         \
-    	parsing/ft_new_list.c     \
-    	parsing/ft_add_list_back.c\
-    	parsing/ft_strjoin.c      \
-    	parsing/ft_str_utils.c    \
-		parsing/ft_separate_env.c \
-		parsing/ft_token.c \
-		parsing/ft_get_str_pars.c \
-		parsing/check_env.c \
-		parsing/checks.c \
-		parsing/ft_pars_env.c \
-		parsing/ft_get_command_utils.c \
-		parsing/ft_str_help_pars.c \
-		parsing/ft_all_p.c
+FPRS    =	parsing/str_pars/ft_get_commands.c		\
+        	parsing/expanding/ft_get_from_env.c		\
+        	parsing/str_pars/ft_print_error.c			\
+        	parsing/str_pars/ft_init.c				\
+        	parsing/str_pars/ft_new_list.c			\
+        	parsing/str_pars/ft_add_list_back.c		\
+        	parsing/str_pars/ft_strjoin.c				\
+        	parsing/str_pars/ft_str_utils.c			\
+		parsing/expanding/ft_separate_env.c		\
+		parsing/str_pars/ft_all_p.c				\
+		parsing/str_pars/ft_token.c				\
+		parsing/expanding/check_env.c				\
+		parsing/str_pars/checks.c					\
+		parsing/expanding/ft_pars_env.c			\
+		parsing/str_pars/ft_get_command_utils.c	\
+		parsing/str_pars/ft_str_help_pars.c		\
+		parsing/expanding/ft_pars_env_utils.c		\
+		parsing/str_pars/ft_get_comm_pa_utils.c	\
+		parsing/str_pars/ft_get_comm_pa.c			\
+		parsing/str_pars/ft_other_cheks.c
 
 FEXEC = execution/c_command.c \
 		execution/c_data_chunk.c \
