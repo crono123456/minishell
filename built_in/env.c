@@ -1,4 +1,4 @@
-#include "bulit_in.h"
+#include "built_in.h"
 
 void	ft_env(char *argv[], char *env[])
 {

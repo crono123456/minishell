@@ -1,4 +1,4 @@
-#include "bulit_in.h"
+#include "built_in.h"
 
 int	ft_check_flag(char flag, char **argv, char ***setargv)
 {
