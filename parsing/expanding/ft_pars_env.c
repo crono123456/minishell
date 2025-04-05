@@ -21,7 +21,7 @@ static int	ft_get_result(char *text, t_others **others
 	if (!n)
 		return (0);
 	else if (n == -1)
-		return (ft_print_errors("6", 1), -1);
+		return (ft_print_errors(&str[((*others)->init)->i], 1), -1);
 	if (text[0] == '?' && ((*others)->init->end + 1) % 2 != 0)
 		*result = ft_strdup("?", 1);
 	return (1);
@@ -47,7 +47,7 @@ static int	ft_get_text(char *str, t_others **others, char **text, char **dest)
 	if (l == 0)
 		return (0);
 	else if (l == -1)
-		return (ft_print_errors("7", 1), -1);
+		return (ft_print_errors(&str[(*others)->init->i], 1), -1);
 	if (((*others)->init->end + 1) % 2 != 0 && (*others)->init->boo % 2 == 0)
 		*text = ft_get_value((*others)->item, result);
 	else

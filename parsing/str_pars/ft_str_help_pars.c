@@ -40,7 +40,7 @@ static int	ft_get_help(t_others **others, char *text, t_data **data)
 		&& !(*others)->c && (*others)->i != 0)
 	{
 		if (ft_get_string(data, text, others) == -1)
-			return (ft_print_errors("100", 1), ft_get_all(0, 0, 1), -1);
+			return (ft_print_errors(&text, 1), ft_get_all(0, 0, 1), -1);
 	}
 	if ((ft_space(text[(*others)->i])
 			|| ft_get_token(&text[(*others)->i], 1, 0, 0))
@@ -63,7 +63,7 @@ static int	ft_get_from_type(int j, char *text
 	(*others)->type = (ft_get_type(text[(*others)->i], 0) * 2) + j;
 	if (!(*data) && ((*others)->type == 10
 			|| (*others)->type == 8 || (*others)->type == 7))
-		return ((ft_print_errors("text", 1), ft_get_all(0, 0, 1), -1));
+		return ((ft_print_errors(&text[(*others)->i], 1), ft_get_all(0, 0, 1), -1));
 	if ((*others)->type == 10 || (*others)->type == 8 || (*others)->type == 7)
 	{
 		str = ft_strdup_e(&text[(*others)->i], j, 0, (*others)->c);
@@ -100,7 +100,7 @@ int	ft_get(t_others **others, char *text, t_data **data, int j)
 		&& !ft_space(text[(*others)->i - 1]))
 	{
 		if (ft_get_string(data, text, others) == -1)
-			return (ft_print_errors("102", 1), ft_get_all(0, 0, 1), -1);
+			return (ft_print_errors(&text, 1), ft_get_all(0, 0, 1), -1);
 	}
 	return (1);
 }

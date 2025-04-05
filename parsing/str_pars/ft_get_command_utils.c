@@ -85,7 +85,7 @@ int	ft_get_chr(char chr, t_others **others, char *text, int n)
 		(*others)->position = ft_get_position(&text[++(*others)->i],
 				(*others)->c, 0);
 		if ((*others)->position == -1)
-			return (ft_print_errors("3", 1), ft_get_all(0, 0, 1), -1);
+			return (ft_print_errors(&text, 1), ft_get_all(0, 0, 1), -1);
 		if ((*others)->position > 0 || ((*others)->c == '\'' || chr == '\"'))
 			while ((*others)->position > 0 && text[(*others)->i++])
 				(*others)->position--;
