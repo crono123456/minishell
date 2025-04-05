@@ -1,6 +1,7 @@
 #ifndef PARSING_H
 # define PARSING_H
 
+
 # include <stdio.h>
 # include <unistd.h>
 # include <readline/readline.h>
@@ -8,7 +9,8 @@
 # include <stdlib.h>
 # include <sys/wait.h>
 # include "../envirement/envirement.h"
-// #include "../parsing/str_pars/str_pars.h"
+# include "../wildcard/wildcard.h"
+# include "../wildcard/wildcard.h"
 # include <fcntl.h>
 # include <dirent.h>
 
@@ -38,7 +40,6 @@ typedef struct s_others
 	char			*string;
 	int				i;
 	int				type;
-	int				end;
 	int				position;
 	char			*str;
 	t_table			*item;

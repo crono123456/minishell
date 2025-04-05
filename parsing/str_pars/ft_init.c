@@ -29,7 +29,6 @@ int	ft_init(t_others **others, t_table **item)
 	(*others)->str = 0;
 	(*others)->i = 0;
 	(*others)->string = 0;
-	(*others)->end = 1;
 	(*others)->position = 0;
 	(*others)->type = 0;
 	(*others)->item = *item;

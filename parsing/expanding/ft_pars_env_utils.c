@@ -70,7 +70,7 @@ static void	ft_remove_qoutes(char *str, size_t size, char **dest, size_t i)
 	(*dest)[l] = 0;
 }
 
-static char	*ft_strdup_str_env(char *str, size_t size, size_t i, int l)
+char	*ft_strdup_str_env(char *str, size_t size, size_t i, int l)
 {
 	char	c;
 	char	*dest;
@@ -101,12 +101,19 @@ static char	*ft_strdup_str_env(char *str, size_t size, size_t i, int l)
 int	ft_get_str_env(char	*rtn, t_data **data, size_t n, t_others **others)
 {
 	char	*str;
+	char	*string;
 	t_data	*new;
 
-	if ((*others)->end != 0)
-		str = ft_strdup(rtn, n);
-	else
-		str = ft_strdup_str_env(rtn, n, 0, 0);
+	str = ft_strdup(rtn, n);
+	if (ft_is_it_in(str, '*'))
+	{
+		if (!ft_is_it_in(str, '\'') && !ft_is_it_in(str, '"') && !ft_is_it_in(str, '$'))
+		{
+			if (ft_get_wildcard(0, str, &string))
+				ft_separate_env(string, data, others, 0);
+		}
+	}
+	// str = ft_strdup_str_env(rtn, n, 0, 0);
 	if (!str)
 		return (0);
 	if (!ft_strcmp_str(str, "~", ft_strlen(str)))

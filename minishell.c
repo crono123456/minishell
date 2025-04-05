@@ -5,7 +5,7 @@ int	g_trigger;
 void	ft_handler(int sig)
 {
 	(void)sig;
-	rl_replace_line("", 0);     // Clear the input line
+	rl_replace_line("", 0);// Clear the input line
 	write(2, "\n", 1);
 	rl_on_new_line();
 	if (!g_trigger)
