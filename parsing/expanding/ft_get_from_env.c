@@ -34,7 +34,7 @@ static int	ft_get_env_help(t_others **others, char *str, char **rtn, int j)
 	if (j == 0)
 		return (0);
 	else if (j == -1)
-		return (ft_print_errors(&str, 1), -1);
+		return (ft_print_errors(&str[((*others)->init)->i], 1), -1);
 	return (1);
 }
 
@@ -50,7 +50,7 @@ static int	ft_incremention(t_others **others, char *str, char **rtn)
 	{
 		((*others)->init)->i++;
 		if (ft_get_env_help(others, str, rtn, 0) == -1)
-			return (ft_print_errors(&str, 1), -1);
+			return (ft_print_errors(&str[((*others)->init)->i], 1), -1);
 	}
 	else if (((*others)->init)->first == -1)
 		((*others)->init)->first = ((*others)->init)->i;
