@@ -161,7 +161,6 @@ int	ft_execute_in_child(t_command command, int (*exec)(const char *, char * cons
 	pid = fork();
 	if (pid == -1)
 		return (0);
-	g_trigger = 1;
 	if (pid == 0)
 	{
 		status = ft_execute_cmd(command, exec);
@@ -259,18 +258,16 @@ int	ft_get_exit()
 	
 	i = 0;
 	rtn = wait(&i);
+	if (rtn == -1 && !g_trigger)
+		write(0, "\n", 1);
 	while (rtn != -1)
 	{
-		if (WIFEXITED(i))
-		{
-			result = WEXITSTATUS(i);
-			ft_itoa(result, str, ft_nbrlen(result));
-			if (!ft_addcopy_to_env("?", str, 0))
-				return (0);
-		}
+		result = WEXITSTATUS(i);
+		ft_itoa(result, str, ft_nbrlen(result));
+		if (!ft_addcopy_to_env("?", str, 0))
+			return (0);
 		rtn = wait(&i);
 	}
-	g_trigger = 0;
 	return (1);
 }
 

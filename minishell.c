@@ -5,11 +5,12 @@ int	g_trigger;
 void	ft_handler(int sig)
 {
 	(void)sig;
-	rl_replace_line("", 0);// Clear the input line
+	if (g_trigger == 0)
+		return ;
+	rl_replace_line("", 0);
 	write(2, "\n", 1);
 	rl_on_new_line();
-	if (!g_trigger)
-		rl_redisplay();
+	rl_redisplay();
 }
 
 int	ft_execute(t_data *data, t_table **env)
@@ -51,7 +52,9 @@ int main(int argc, char *argv[], char *arge[])
 	o = NULL;
 	while (1)
 	{
+		g_trigger = 1;
 		str = readline(ft_get_value(*env, "PS1"));
+		g_trigger = 0;
 		if (!str)
 		{
 			ft_printf(1, "exit\n");
