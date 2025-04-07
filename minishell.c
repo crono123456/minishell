@@ -4,11 +4,12 @@ int	g_trigger;
 
 void	ft_handler(int sig)
 {
-	(void)sig;
 	if (g_trigger == 0)
-		return ((void)(g_trigger = SIGINT));
+		return ((void)(g_trigger = sig));
+	if (sig == SIGQUIT)
+		return ;
 	rl_replace_line("", 0);
-	write(2, "\n", 1);
+	write(0, "^C\n", 3);
 	rl_on_new_line();
 	rl_redisplay();
 }
@@ -43,8 +44,9 @@ int main(int argc, char *argv[], char *arge[])
 	t_others	*o;
 	
 	(void)argc;
+	rl_catch_signals = 0;
 	ft_signal_event(SIGINT, ft_handler);
-	ft_signal_event(SIGQUIT, SIG_IGN);
+	ft_signal_event(SIGQUIT, ft_handler);
 	g_trigger = 0;
 	env = ft_envirement();
 	if (!ft_get_envirement(arge) || !ft_adddefault(env, argv[0]))
@@ -52,7 +54,7 @@ int main(int argc, char *argv[], char *arge[])
 	o = NULL;
 	while (1)
 	{
-		g_trigger = 1;
+		g_trigger = -1;
 		str = readline(ft_get_value(*env, "PS1"));
 		g_trigger = 0;
 		if (!str)
