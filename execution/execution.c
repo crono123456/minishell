@@ -258,24 +258,26 @@ int	ft_get_exit()
 	
 	i = 0;
 	rtn = wait(&i);
-	if (rtn == -1 && g_trigger == SIGINT)
+	if (rtn == -1 && g_trigger > 0)
 	{
 		write(0, "\n", 1);
 		rtn = 0;
 	}
 	while (rtn != -1)
 	{
-		if (g_trigger == SIGINT)
+		if (g_trigger > 0)
 		{
 			result = 128 + g_trigger;
 			g_trigger = 0;
+			rtn = -1;
 		}
 		else
 			result = WEXITSTATUS(i);
 		ft_itoa(result, str, ft_nbrlen(result));
 		if (!ft_addcopy_to_env("?", str, 0))
 			return (0);
-		rtn = wait(&i);
+		if (rtn != -1)
+			rtn = wait(&i);
 	}
 	return (1);
 }
