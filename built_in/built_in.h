@@ -5,6 +5,6 @@
 #include "../execution/execution.h"
 
 int	    ft_check_flag(char flag, char **argv, char ***setargv);
-void	ft_env(char *argv[], char *env[]);
+void	ft_env(const char *name, char * const *argv, char * const *env);
 
 #endif

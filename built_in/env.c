@@ -1,9 +1,10 @@
 #include "built_in.h"
 
-void	ft_env(char *argv[], char *env[])
+void	ft_env(const char *name, char * const *argv, char * const *env)
 {
 	size_t	i;
 
+	(void)name;
 	if (!argv[1])
 	{
 		i = 0;

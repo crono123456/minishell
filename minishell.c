@@ -6,7 +6,7 @@ void	ft_handler(int sig)
 {
 	(void)sig;
 	if (g_trigger == 0)
-		return ;
+		return ((void)(g_trigger = SIGINT));
 	rl_replace_line("", 0);
 	write(2, "\n", 1);
 	rl_on_new_line();

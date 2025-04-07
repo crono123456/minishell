@@ -6,6 +6,7 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
+#include <signal.h>
 #include "../envirement/envirement.h"
 #include "../parsing/parsing.h"
 
@@ -35,21 +36,23 @@ typedef	struct s_collector
 }					t_collector;
 
 /*Adds a new chunk to the end of the chunks list*/
-int		ft_addchunk(t_data_chunk **chunks, t_data *start, t_data *finish, int type);
+int			ft_addchunk(t_data_chunk **chunks, t_data *start, t_data *finish, int type);
 
-int		ft_convert_to_chunks(t_data *data, t_data_chunk **chunks);
-int		ft_execute_chunks(t_collector collector, t_table **env);
-size_t	ft_cmdlen(t_data *data);
+int			ft_convert_to_chunks(t_data *data, t_data_chunk **chunks);
+int			ft_execute_chunks(t_collector collector, t_table **env);
+size_t		ft_cmdlen(t_data *data);
 
-void	ft_set_command_env(t_command *command, char *name, char **argv, char **env);
-void	ft_set_command_io(t_command *command, int in, int out, int to_close);
-void	ft_clean_command(t_command	command);
+void		ft_set_command_env(t_command *command, char *name, char **argv, char **env);
+void		ft_set_command_io(t_command *command, int in, int out, int to_close);
+void		ft_clean_command(t_command	command);
 
-int		ft_get_next_line(int fd, char **line);
+int			ft_get_next_line(int fd, char **line);
 
-int		ft_here_doc(char *limitter, int *in, t_table *env, size_t i);
+int			ft_here_doc(char *limitter, int *in, t_table *env, size_t i);
 
-int		ft_openio(int io[2], int hd[17], t_data *data);
-int		ft_checkcmd(char	*cmd, char **path, char **result);
+int			ft_openio(int io[2], int hd[17], t_data *data);
+int			ft_checkcmd(char	*cmd, char **path, char **result);
+
+t_collector	*ft_get_collector();
 
 #endif
