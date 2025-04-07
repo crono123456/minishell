@@ -1,6 +1,6 @@
 #include "built_in.h"
 
-void	ft_env(const char *name, char * const *argv, char * const *env)
+int	ft_env(const char *name, char * const *argv, char * const *env)
 {
 	size_t	i;
 
@@ -15,5 +15,5 @@ void	ft_env(const char *name, char * const *argv, char * const *env)
 		}
 		exit(0);
 	}
-	exit(1);
+	return (0);
 }

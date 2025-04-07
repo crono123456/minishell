@@ -89,7 +89,8 @@ static int	ft_separate(char *text, t_data **data, t_others **others)
 
 int	ft_get_comands(char *text, t_data **data, t_table **item, t_others **others)
 {
-	int			n;
+	int		n;
+	t_data	*first;
 
 	*data = 0;
 	if (text == 0)
@@ -100,5 +101,11 @@ int	ft_get_comands(char *text, t_data **data, t_table **item, t_others **others)
 	n = ft_separate(text, data, others);
 	if (n != 1)
 		return (*data = 0, n);
+	first = *data;
+	while (first)
+	{
+		printf("[%s]---->%d\n", first->content, first->type);
+		first = first->next;
+	}
 	return (1);
 }

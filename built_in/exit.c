@@ -1,12 +1,7 @@
 #include "../parsing/str_pars/str_pars.h"
 
-int ft_exit(t_data *data)
+int	ft_echo(const char *name, char * const *arv, char * const *env)
 {
-    if (!ft_strcmp_str(data->content, "exit", ft_strlen(data->content)))
-    {
-        ft_get_all(0, 0, 1);
-        printf("exit\n");
-        exit(0);
-    }
-    return (1);
+    ft_printf(1, "exit\n");
+    exit(0);
 }
