@@ -26,16 +26,12 @@ static int	get_str_no_qout(char *str, char **dest, size_t *l, size_t size)
 	c = ft_get_qout(str[i++]);
 	while (str[i] && i < size)
 	{
-		if (str[i] == '(')
-			n++;
-		else if ((str[i] == c && n == 0) || !str[i])
+		if ((str[i] == c && n == 0) || !str[i])
 		{
 			if (str[i])
 				i++;
 			break ;
 		}
-		else if (n != 0 && str[i] == ')')
-			n--;
 		else
 			(*dest)[(*l)++] = str[i];
 		i++;
@@ -53,7 +49,7 @@ static void	ft_remove_qoutes(char *str, size_t size, char **dest, size_t i)
 	while (str[i] && i < size)
 	{
 		c = ft_get_qout(str[i]);
-		if (c != 0)
+		if (c != 0 && c != '(' && c != ')')
 		{
 			i += get_str_no_qout(&str[i], dest, &l, size);
 			c = 0;
@@ -79,7 +75,7 @@ char	*ft_strdup_str_env(char *str, size_t size, size_t i, int l)
 	while (str[i + l] && i + l < size)
 	{
 		c = ft_get_qout(str[i + l]);
-		if (c != 0)
+		if (c != 0 && c != '(' && c != ')')
 		{
 			if (c == str[i + l])
 				l++;
@@ -101,19 +97,19 @@ char	*ft_strdup_str_env(char *str, size_t size, size_t i, int l)
 int	ft_get_str_env(char	*rtn, t_data **data, size_t n, t_others **others)
 {
 	char	*str;
-	char	*string;
+	// char	*string;
 	t_data	*new;
 
 	str = ft_strdup(rtn, n);
-	if (ft_is_it_in(str, '*'))
-	{
-		if (!ft_is_it_in(str, '\'') && !ft_is_it_in(str, '"') && !ft_is_it_in(str, '$'))
-		{
-			ft_get_wildcard(0, str, &string);
-			if (string != 0)
-				return (ft_separate_env(string, data, others, 0));
-		}
-	}
+	// if (ft_is_it_in(str, '*'))
+	// {
+	// 	if (!ft_is_it_in(str, '\'') && !ft_is_it_in(str, '"') && !ft_is_it_in(str, '$'))
+	// 	{
+	// 		ft_get_wildcard(0, str, &string);
+	// 		if (string != 0)
+	// 			return (ft_separate_env(string, data, others, 0));
+	// 	}
+	// }
 	// str = ft_strdup_str_env(rtn, n, 0, 0);
 	if (!str)
 		return (0);

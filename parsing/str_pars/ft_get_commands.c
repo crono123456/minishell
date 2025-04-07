@@ -99,6 +99,6 @@ int	ft_get_comands(char *text, t_data **data, t_table **item, t_others **others)
 	ft_init(others, item);
 	n = ft_separate(text, data, others);
 	if (n != 1)
-		return (n);
+		return (*data = 0, n);
 	return (1);
 }
