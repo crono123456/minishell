@@ -41,12 +41,42 @@ int	ft_true_f(char *str)
 	return (0);
 }
 
-int	ft_apply_wcard(char *content , t_data *befor, t_data *after, t_data *data)
+int	ft_mstru(t_data **ndata, t_others **nothers, char **content)
 {
+	*ndata = 0;
+	*nothers = 0;
+	if (!ft_get_all((void **)ndata, sizeof(t_data), 0))
+		return (0);
+	if (!ft_get_all((void **)&nothers, sizeof(t_data), 0))
+		return (0);
+	if (!ft_init(nothers, ft_envirement()))
+		return (0);
+	if (ft_is_it_in(*content, '$'))
+	{
+		if (!ft_get_env(*content, &nothers, content, 0))
+			return (0);
+	}
+	return (1);
+}
+
+int	ft_apply_remove(char **content, t_data **data, t_data *befor)
+{
+	content = ft_strdup_str_env(content, ft_strlen(content), 0, 0);
+	if (!content)
+		return (0);
+	if (befor)
+		befor->next->content = content;
+	else
+		(*data)->content = content;
+	return (1);
+}
+
+int	ft_apply_parsing(char *content , t_data *befor, t_data *after, t_data *data)
+{
+	t_data	*nothers;
 	t_data	*ndata;
 
-	ndata = 0;
-	if (!ft_get_all((void **)&ndata, sizeof(t_data), 0))
+	if (!ft_mstru(&ndata, &nothers, &content))
 		return (0);
 	if (ft_true_f(content))
 	{
@@ -58,38 +88,14 @@ int	ft_apply_wcard(char *content , t_data *befor, t_data *after, t_data *data)
 			return (0);
 		if (!content)
 			return (1);
-		// if (!ft_separate_env(content, &ndata, nothers, 0))
+		if (!ft_separate_env(content, &ndata, nothers, 0))
 			return (0);
 		ft_add_between(befor, after, ndata, data);
 	}
-	return (1);
-}
-
-int	ft_apply_parsing(char *content , t_data *befor, t_data *after, t_data *data)
-{
-	t_data	*last;
-	t_data	*nothers;
-
-	nothers = 0;
-	if (!ft_get_all((void **)&nothers, sizeof(t_data), 0))
-		return (0);
-	if (!ft_init(nothers, ft_envirement()))
-		return (0);
-	if (ft_is_it_in(content, '$'))
-	{
-		if (!ft_get_env(content, &nothers, &content, 0))
-			return (0);
-	}
-	
 	else if (ft_is_it_in(content, '\'') || ft_is_it_in(content, '"'))
 	{
-		content = ft_strdup_str_env(content, ft_strlen(content), 0, 0);
-		if (!content)
+		if (!ft_apply_remove(&content, &data, befor))
 			return (0);
-		if (befor)
-			befor->next->content = content;
-		else
-			*data->content = content;
 	}
 	return (1);
 }
