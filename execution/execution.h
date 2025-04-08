@@ -9,6 +9,7 @@
 #include <signal.h>
 #include "../envirement/envirement.h"
 #include "../parsing/parsing.h"
+#include "../parsing/str_pars/str_pars.h"
 
 #define BUFFER_SIZE 1024
 

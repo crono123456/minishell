@@ -46,6 +46,6 @@ char	*ft_strjoin(char *s1, char *s2, int i, int j);
 int		ft_space(char c);
 int		ft_other_token(char c);
 int		ft_get_token(char *text, int l, int i, int j);
-int		ft_apply_parsing(char *content , t_data *befor, t_data *after, t_data *data);
+int		ft_apply_parsing(char *content , t_data *befor, t_data *after, t_data **data);
 
 #endif
