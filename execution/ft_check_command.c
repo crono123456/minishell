@@ -48,7 +48,7 @@ int	ft_checkcmd(char	*cmd, char **path, char **result)
 	char	*tmp;
 
 	i = ft_is_built_in(cmd);
-	if (!ft_strcmp_str(cmd, "./", 2) || cmd[0] == '/' || i)
+	if (ft_strchr_str(cmd, ft_strlen_str(cmd, 0), '/') || i)
 	{
 		if (!ft_is_relative_cmd(cmd, result, i))
 			return (0);
