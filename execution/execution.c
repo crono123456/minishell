@@ -293,9 +293,10 @@ int	ft_add_parsing(t_data_chunk *chunc)
 	while (data)
 	{
 		after = data->next;
-		if (!ft_apply_parsing(data->content, befor, after, &chunc->chunk))
+		if (!ft_apply_parsing(data, &befor, after, &chunc->chunk))
 			return (0);
-		befor = data;
+		if (!data)
+			break ;
 		data = data->next;
 	}
 	return (1);
