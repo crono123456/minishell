@@ -38,7 +38,7 @@ int	ft_true_f(char *str)
 		}
 		i++;
 	}
-	return (0);
+	return (1);
 }
 
 int	ft_mstru(t_data **ndata, t_others **nothers, char **content)
@@ -53,7 +53,7 @@ int	ft_mstru(t_data **ndata, t_others **nothers, char **content)
 		return (0);
 	if (ft_is_it_in(*content, '$'))
 	{
-		if (!ft_get_env(*content, nothers, content, 0))
+		if (!ft_get_env(*content, nothers, content, 1))
 			return (0);
 	}
 	return (1);
@@ -78,14 +78,10 @@ int	ft_apply_parsing(char *content , t_data *befor, t_data *after, t_data **data
 
 	if (!ft_mstru(&ndata, &nothers, &content))
 		return (0);
-	if (ft_is_it_in(content, '$') && ft_get_env(content, &nothers, &content, 0))
-		return (0);
-	printf("---->%s\n", content);
 	if (ft_true_f(content))
 	{
 		if (ft_is_it_in(content, '\'') || ft_is_it_in(content, '"'))
 			content = ft_strdup_str_env(content, ft_strlen(content), 0, 0);
-		// printf("----------->%s\n", content);
 		if (!content)
 			return (0);
 		if (ft_get_wildcard(0, content, &content) == 0)
@@ -101,5 +97,6 @@ int	ft_apply_parsing(char *content , t_data *befor, t_data *after, t_data **data
 		if (!ft_apply_remove(&content, data, befor))
 			return (0);
 	}
+	printf("content == %s\n", content);
 	return (1);
 }
