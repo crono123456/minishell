@@ -19,6 +19,8 @@ int	ft_true_f(char *str)
 	char	c;
 
 	i = 0;
+	if (!ft_is_it_in(str, '*'))
+		return (0);
 	while (str[i])
 	{
 		c = ft_get_qout(str[i]);
@@ -62,7 +64,7 @@ int	ft_mstru(t_data **ndata, t_others **nothers, char **content)
 int	ft_apply_remove(char **content, t_data **data, t_data *befor)
 {
 	*content = ft_strdup_str_env(*content, ft_strlen(*content), 0, 0);
-	if (!content)
+	if (!*content)
 		return (0);
 	if (befor)
 		befor->next->content = *content;
@@ -97,6 +99,5 @@ int	ft_apply_parsing(char *content , t_data *befor, t_data *after, t_data **data
 		if (!ft_apply_remove(&content, data, befor))
 			return (0);
 	}
-	printf("content == %s\n", content);
 	return (1);
 }
