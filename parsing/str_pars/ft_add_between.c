@@ -76,10 +76,11 @@ int	ft_apply_parsing(char *content , t_data *befor, t_data *after, t_data *data)
 	t_data	*nothers;
 	t_data	*ndata;
 
-	if (!ft_mstru(&ndata, &nothers, &content))
-		return (0);
+	
 	if (ft_true_f(content))
 	{
+		if (!ft_mstru(&ndata, &nothers, &content))
+			return (0);
 		if (ft_is_it_in(content, '\'') || ft_is_it_in(content, '"'))
 			content = ft_strdup_str_env(content, ft_strlen(content), 0, 0);
 		if (!content)
