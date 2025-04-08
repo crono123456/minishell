@@ -1,15 +1,16 @@
 #include "../expanding/expanding.h"
 
-int	ft_add_between(t_data *befor, t_data *after, t_data *ndata, t_data **data)
+int	ft_add_between(t_data **befor, t_data *after, t_data *ndata, t_data **data)
 {
 	t_data	*last;
 
 	last = ft_get_last(ndata);
-	if (befor != 0)
-		befor->next = ndata;
+	if (*befor != 0)
+		(*befor)->next = ndata;
 	else
 		*data = ndata;
 	last->next = after;
+	*befor = last;
 	return (1);
 }
 
@@ -61,27 +62,30 @@ int	ft_mstru(t_data **ndata, t_others **nothers, char **content)
 	return (1);
 }
 
-int	ft_apply_remove(char **content, t_data **data, t_data *befor)
+int	ft_apply_remove(t_data *l, t_data **befor)
 {
-	*content = ft_strdup_str_env(*content, ft_strlen(*content), 0, 0);
-	if (!*content)
+	char	*content;
+
+	content = ft_strdup_str_env(l->content, ft_strlen(l->content), 0, 0);
+	if (!content)
 		return (0);
-	if (befor)
-		befor->next->content = *content;
-	else
-		(*data)->content = *content;
+	l->content = content;
+	*befor = l;
 	return (1);
 }
 
-int	ft_apply_parsing(char *content , t_data *befor, t_data *after, t_data **data)
+int	ft_apply_parsing(t_data *l, t_data **befor, t_data *after, t_data **data)
 {
 	t_others	*nothers;
 	t_data		*ndata;
+	char		*content;
 
+	content = l->content;
 	if (!ft_mstru(&ndata, &nothers, &content))
 		return (0);
 	if (ft_true_f(content))
 	{
+		printf("content == %s\n", content);
 		if (ft_is_it_in(content, '\'') || ft_is_it_in(content, '"'))
 			content = ft_strdup_str_env(content, ft_strlen(content), 0, 0);
 		if (!content)
@@ -96,7 +100,7 @@ int	ft_apply_parsing(char *content , t_data *befor, t_data *after, t_data **data
 	}
 	else
 	{
-		if (!ft_apply_remove(&content, data, befor))
+		if (!ft_apply_remove(l, befor))
 			return (0);
 	}
 	return (1);
