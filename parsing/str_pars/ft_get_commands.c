@@ -56,11 +56,13 @@ static int	ft_separate_with_char(t_others **others
 	j = ft_get_s(text, others, 1);
 	if (j != 1 && j != 4)
 		return (j);
-	if ((*others)->string)
+	if ((*others)->string != 0)
+	{
 		(*others)->str = ft_strjoin((*others)->string,
 				(*others)->str, 0, 0);
+		(*others)->string = 0;
+	}
 	return (ft_separate_env((*others)->str, data, others, 0), 1);
-	return (1);
 }
 
 static int	ft_separate(char *text, t_data **data, t_others **others)
