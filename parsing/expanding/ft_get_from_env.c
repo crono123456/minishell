@@ -104,6 +104,7 @@ int	ft_get_env(char *str, t_others **others, char **rtn, size_t j)
 
 	*rtn = 0;
 	n = 0;
+	printf("str === %s\n", str);
 	if ((*others)->init->c == '"')
 		(*others)->init->boo = 2;
 	while (str[((*others)->init)->i])
