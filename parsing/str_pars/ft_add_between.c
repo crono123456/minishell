@@ -14,12 +14,10 @@ int	ft_add_between(t_data **befor, t_data *after, t_data *ndata, t_data **data)
 	return (1);
 }
 
-int	ft_true_f(char *str)
+int	ft_true_f(char *str, int i)
 {
-	int		i;
 	char	c;
 
-	i = 0;
 	if (!ft_is_it_in(str, '*'))
 		return (0);
 	while (str[i])
@@ -48,8 +46,7 @@ int	ft_mstru(t_data **ndata, t_others **nothers, char **content)
 {
 	*ndata = 0;
 	*nothers = 0;
-	if (!ft_get_all((void **)ndata, sizeof(t_data), 0))
-		return (0);
+
 	if (!ft_get_all((void **)nothers, sizeof(t_others), 0))
 		return (0);
 	if (!ft_init(nothers, ft_envirement()))
@@ -83,9 +80,8 @@ int	ft_apply_parsing(t_data *l, t_data **befor, t_data *after, t_data **data)
 	content = l->content;
 	if (!ft_mstru(&ndata, &nothers, &content))
 		return (0);
-	if (ft_true_f(content))
+	if (ft_true_f(content, 0))
 	{
-		printf("content == %s\n", content);
 		if (ft_is_it_in(content, '\'') || ft_is_it_in(content, '"'))
 			content = ft_strdup_str_env(content, ft_strlen(content), 0, 0);
 		if (!content)
