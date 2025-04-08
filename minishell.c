@@ -65,12 +65,16 @@ int main(int argc, char *argv[], char *arge[])
 		if (*str)
 			add_history(str);
 		if (!ft_get_comands(str, &data, env, &o))
-			return (1);
+		{
+			ft_destroytable(env);
+			return (rl_clear_history(), ft_get_all(NULL, 0, 1), 1);
+		}
 		free(str);
 		if (data)
 			ft_execute(data, env);
 		ft_get_all(NULL, 0, 1);
 	}
 	rl_clear_history();
+	ft_get_all(NULL, 0, 1);
 	ft_destroytable(env);
 }
