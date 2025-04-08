@@ -46,7 +46,6 @@ int	ft_mstru(t_data **ndata, t_others **nothers, char **content)
 {
 	*ndata = 0;
 	*nothers = 0;
-
 	if (!ft_get_all((void **)nothers, sizeof(t_others), 0))
 		return (0);
 	if (!ft_init(nothers, ft_envirement()))
@@ -92,12 +91,9 @@ int	ft_apply_parsing(t_data *l, t_data **befor, t_data *after, t_data **data)
 			return (1);
 		if (!ft_separate_env(content, &ndata, &nothers, 0))
 			return (0);
-		ft_add_between(befor, after, ndata, data);
+		return (ft_add_between(befor, after, ndata, data));
 	}
-	else
-	{
-		if (!ft_apply_remove(l, befor))
-			return (0);
-	}
+	if (!ft_apply_remove(l, befor))
+		return (0);
 	return (1);
 }
