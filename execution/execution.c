@@ -285,6 +285,7 @@ int	ft_get_exit()
 int	ft_add_parsing(t_data_chunk *chunc)
 {
 	t_data	*data;
+	t_data	*first;
 	t_data	*befor;
 	t_data	*after;
 
@@ -295,6 +296,12 @@ int	ft_add_parsing(t_data_chunk *chunc)
 		after = data->next;
 		if (!ft_apply_parsing(data->content, befor, after, &chunc->chunk))
 			return (0);
+		first = chunc->chunk;
+		while (first)
+		{
+			printf("1 - [%s]\n", first->content);
+			first = first->next;
+		}
 		befor = data;
 		data = data->next;
 	}
