@@ -60,14 +60,14 @@ int main(int argc, char *argv[], char *arge[])
 		if (!str)
 		{
 			ft_printf(1, "exit\n");
-			break;
+			break ;
 		}
 		if (*str)
 			add_history(str);
 		if (!ft_get_comands(str, &data, env, &o))
 		{
-			ft_destroytable(env);
-			return (rl_clear_history(), ft_get_all(NULL, 0, 1), 1);
+			return (rl_clear_history(), ft_get_all(NULL, 0, 1)
+				, ft_destroytable(env), 1);
 		}
 		free(str);
 		if (data)

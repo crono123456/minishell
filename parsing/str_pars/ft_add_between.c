@@ -1,24 +1,23 @@
 #include "../expanding/expanding.h"
 
-int	ft_add_between(t_data *befor, t_data *after, t_data *ndata, t_data **data)
+int	ft_add_between(t_data **befor, t_data *after, t_data *ndata, t_data **data)
 {
 	t_data	*last;
 
 	last = ft_get_last(ndata);
-	if (befor != 0)
-		befor->next = ndata;
+	if (*befor != 0)
+		(*befor)->next = ndata;
 	else
 		*data = ndata;
 	last->next = after;
+	*befor = last;
 	return (1);
 }
 
-int	ft_true_f(char *str)
+int	ft_true_f(char *str, int i)
 {
-	int		i;
 	char	c;
 
-	i = 0;
 	if (!ft_is_it_in(str, '*'))
 		return (0);
 	while (str[i])
@@ -43,44 +42,44 @@ int	ft_true_f(char *str)
 	return (1);
 }
 
-int	ft_mstru(t_data **ndata, t_others **nothers, char **content)
+int	ft_mstru(t_data **ndata, t_others **nothers, t_data **l)
 {
 	*ndata = 0;
 	*nothers = 0;
-	if (!ft_get_all((void **)ndata, sizeof(t_data), 0))
-		return (0);
 	if (!ft_get_all((void **)nothers, sizeof(t_others), 0))
 		return (0);
 	if (!ft_init(nothers, ft_envirement()))
 		return (0);
-	if (ft_is_it_in(*content, '$'))
+	if (ft_is_it_in((*l)->content, '$'))
 	{
-		if (!ft_get_env(*content, nothers, content, 1))
+		if (!ft_get_env((*l)->content, nothers, &(*l)->content, 1))
 			return (0);
 	}
 	return (1);
 }
 
-int	ft_apply_remove(char **content, t_data **data, t_data *befor)
+int	ft_apply_remove(t_data *l, t_data **befor)
 {
-	*content = ft_strdup_str_env(*content, ft_strlen(*content), 0, 0);
-	if (!*content)
+	char	*content;
+
+	content = ft_strdup_str_env(l->content, ft_strlen(l->content), 0, 0);
+	if (!content)
 		return (0);
-	if (befor)
-		befor->next->content = *content;
-	else
-		(*data)->content = *content;
+	l->content = content;
+	*befor = l;
 	return (1);
 }
 
-int	ft_apply_parsing(char *content , t_data *befor, t_data *after, t_data **data)
+int	ft_apply_parsing(t_data *l, t_data **befor, t_data *after, t_data **data)
 {
 	t_others	*nothers;
 	t_data		*ndata;
+	char		*content;
 
-	if (!ft_mstru(&ndata, &nothers, &content))
+	content = l->content;
+	if (!ft_mstru(&ndata, &nothers, &l))
 		return (0);
-	if (ft_true_f(content))
+	if (ft_true_f(content, 0))
 	{
 		if (ft_is_it_in(content, '\'') || ft_is_it_in(content, '"'))
 			content = ft_strdup_str_env(content, ft_strlen(content), 0, 0);
@@ -92,12 +91,9 @@ int	ft_apply_parsing(char *content , t_data *befor, t_data *after, t_data **data
 			return (1);
 		if (!ft_separate_env(content, &ndata, &nothers, 0))
 			return (0);
-		ft_add_between(befor, after, ndata, data);
+		return (ft_add_between(befor, after, ndata, data));
 	}
-	else
-	{
-		if (!ft_apply_remove(&content, data, befor))
-			return (0);
-	}
+	if (!ft_apply_remove(l, befor))
+		return (0);
 	return (1);
 }
