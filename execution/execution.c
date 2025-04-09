@@ -272,26 +272,26 @@ int	ft_add_parsing(t_data_chunk *chunc)
 	return (1);
 }
 
-int	ft_execute_chunks(t_collector collector, t_table **env)
+int	ft_execute_chunks(void)
 {
 	char			**arge;
 	int				result;
 	t_data_chunk	*chunks;
 
-	chunks = collector.chunks;
+	chunks = (ft_get_collector())->chunks;
 	while (chunks)
 	{
-		result = ft_atol(ft_get_value(*env, "?"));
+		result = ft_atol(ft_get_value(*ft_envirement(), "?"));
 		if (chunks->type == -1 || (!chunks->type && result) || (chunks->type && !result))
 		{
-			arge = ft_get_argenv(*env);
+			arge = ft_get_argenv(*ft_envirement());
 			if (!arge)
 				return (0);
 			if (!ft_add_parsing(chunks))
 				return (0);
-			if (!ft_execute_chunk(chunks, *env, arge))
+			if (!ft_execute_chunk(chunks, *ft_envirement(), arge))
 				return (ft_free_str(arge), 0);
-			if (!ft_get_exit(env))
+			if (!ft_get_exit(ft_envirement()))
 				return (ft_free_str(arge), 0);
 			ft_free_str(arge);
 		}

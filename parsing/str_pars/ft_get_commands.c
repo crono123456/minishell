@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_get_commands.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osouadi <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 18:05:23 by osouadi           #+#    #+#             */
-/*   Updated: 2025/03/02 18:05:25 by osouadi          ###   ########.fr       */
+/*   Updated: 2025/04/09 18:12:07 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,6 @@ static int	ft_separate(char *text, t_data **data, t_others **others)
 int	ft_get_comands(char *text, t_data **data, t_table **item, t_others **others)
 {
 	int		n;
-	t_data	*first;
 
 	*data = 0;
 	if (text == 0)
@@ -103,11 +102,5 @@ int	ft_get_comands(char *text, t_data **data, t_table **item, t_others **others)
 	n = ft_separate(text, data, others);
 	if (n != 1)
 		return (*data = 0, n);
-	first = *data;
-	while (first)
-	{
-		printf("[%s]---->%d\n", first->content, first->type);
-		first = first->next;
-	}
 	return (1);
 }

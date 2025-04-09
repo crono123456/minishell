@@ -40,7 +40,7 @@ typedef	struct s_collector
 int			ft_addchunk(t_data_chunk **chunks, t_data *start, t_data *finish, int type);
 
 int			ft_convert_to_chunks(t_data *data, t_data_chunk **chunks);
-int			ft_execute_chunks(t_collector collector, t_table **env);
+int			ft_execute_chunks(void);
 size_t		ft_cmdlen(t_data *data);
 
 void		ft_set_command_env(t_command *command, char *name, char **argv, char **env);

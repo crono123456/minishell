@@ -14,14 +14,16 @@ void	ft_handler(int sig)
 	rl_redisplay();
 }
 
-int	ft_execute(t_data *data, t_table **env)
+int	ft_execute(t_data *data)
 {
-	t_collector	collector;
+	t_collector	*collector;
 
-	collector.chunks = NULL;
-	if (!ft_convert_to_chunks(data, &collector.chunks))
+	collector = ft_get_collector();
+	collector->chunks = NULL;
+	if (!ft_convert_to_chunks(data, &collector->chunks))
 		return (0);
-	ft_execute_chunks(collector, env);
+	if (!ft_execute_chunks())
+		return (0);
 	return (1);
 }
 
@@ -45,17 +47,16 @@ int	ft_routine(t_others *o)
 	str = readline(ft_get_value(*ft_envirement(), "PS1"));
 	g_trigger = 0;
 	if (!str)
-	{
-		ft_printf(1, "exit\n");
-		return (0);
-	}
+		return (ft_printf(1, "exit\n"), 0);
 	if (*str)
 		add_history(str);
 	if (!ft_get_comands(str, &data, ft_envirement(), &o))
 		return (free(str), -1);
 	free(str);
-	if (data)
-		ft_execute(data, ft_envirement());
+	if (!data)
+		return (1);
+	if (ft_execute(data))
+		return (0);
 	ft_get_all(NULL, 0, 1);
 	return (1);
 }
