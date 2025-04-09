@@ -54,6 +54,6 @@ int			ft_here_doc(char *limitter, int *in, t_table *env, size_t i);
 int			ft_openio(int io[2], int hd[17], t_data *data);
 int			ft_checkcmd(char	*cmd, char **path, char **result);
 
-t_collector	*ft_get_collector();
+t_collector	*ft_get_collector(void);
 
 #endif

@@ -36,45 +36,55 @@ void	ft_signal_event(int	signal, void (*handler) (int))
 		exit(1);
 }
 
+int	ft_routine(t_others *o)
+{
+	char		*str;
+	t_data		*data;
+
+	g_trigger = -1;
+	str = readline(ft_get_value(*ft_envirement(), "PS1"));
+	g_trigger = 0;
+	if (!str)
+	{
+		ft_printf(1, "exit\n");
+		return (0);
+	}
+	if (*str)
+		add_history(str);
+	if (!ft_get_comands(str, &data, ft_envirement(), &o))
+		return (free(str), -1);
+	free(str);
+	if (data)
+		ft_execute(data, ft_envirement());
+	ft_get_all(NULL, 0, 1);
+	return (1);
+}
+
 int main(int argc, char *argv[], char *arge[])
 {
-	t_table		**env;
-	t_data		*data;
-	char	*str;
 	t_others	*o;
+	int			result;
+	int			rtn;
 	
 	(void)argc;
+	rtn = 0;
 	rl_catch_signals = 0;
 	ft_signal_event(SIGINT, ft_handler);
 	ft_signal_event(SIGQUIT, ft_handler);
 	g_trigger = 0;
-	env = ft_envirement();
-	if (!ft_get_envirement(arge) || !ft_adddefault(env, argv[0]))
-		return (ft_destroytable(env), 1);
+	if (!ft_get_envirement(arge) || !ft_adddefault(ft_envirement(), argv[0]))
+		return (ft_destroytable(ft_envirement()), 1);
 	o = NULL;
 	while (1)
 	{
-		g_trigger = -1;
-		str = readline(ft_get_value(*env, "PS1"));
-		g_trigger = 0;
-		if (!str)
+		result = ft_routine(o);
+		if (result <= 0)
 		{
-			ft_printf(1, "exit\n");
-			break ;
+			if (result == -1)
+				rtn = 1;
+			break;
 		}
-		if (*str)
-			add_history(str);
-		if (!ft_get_comands(str, &data, env, &o))
-		{
-			return (rl_clear_history(), ft_get_all(NULL, 0, 1)
-				, ft_destroytable(env), 1);
-		}
-		free(str);
-		if (data)
-			ft_execute(data, env);
-		ft_get_all(NULL, 0, 1);
 	}
-	rl_clear_history();
-	ft_get_all(NULL, 0, 1);
-	ft_destroytable(env);
+	return (rl_clear_history(), ft_get_all(NULL, 0, 1),
+			ft_destroytable(ft_envirement()), rtn);
 }

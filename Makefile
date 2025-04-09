@@ -2,26 +2,26 @@ CFLAGS = -Wall -Wextra -Werror
 
 NAME = minishell
 
-FPRS    =	parsing/str_pars/ft_get_commands.c		\
-        	parsing/expanding/ft_get_from_env.c		\
-        	parsing/str_pars/ft_print_error.c			\
-        	parsing/str_pars/ft_init.c				\
-        	parsing/str_pars/ft_new_list.c			\
-        	parsing/str_pars/ft_add_list_back.c		\
-        	parsing/str_pars/ft_strjoin.c				\
-        	parsing/str_pars/ft_str_utils.c			\
-			parsing/expanding/ft_separate_env.c		\
-			parsing/str_pars/ft_all_p.c				\
-			parsing/str_pars/ft_token.c				\
-			parsing/expanding/check_env.c				\
-			parsing/str_pars/checks.c					\
-			parsing/expanding/ft_pars_env.c			\
-			parsing/str_pars/ft_get_command_utils.c	\
-			parsing/str_pars/ft_str_help_pars.c		\
-			parsing/expanding/ft_pars_env_utils.c		\
-			parsing/str_pars/ft_get_comm_pa_utils.c	\
-			parsing/str_pars/ft_get_comm_pa.c			\
-			parsing/str_pars/ft_other_cheks.c	\
+FPRS    =	parsing/str_pars/ft_get_commands.c \
+        	parsing/expanding/ft_get_from_env.c \
+        	parsing/str_pars/ft_print_error.c \
+        	parsing/str_pars/ft_init.c \
+        	parsing/str_pars/ft_new_list.c \
+        	parsing/str_pars/ft_add_list_back.c \
+        	parsing/str_pars/ft_strjoin.c \
+        	parsing/str_pars/ft_str_utils.c \
+			parsing/expanding/ft_separate_env.c \
+			parsing/str_pars/ft_all_p.c \
+			parsing/str_pars/ft_token.c \
+			parsing/expanding/check_env.c \
+			parsing/str_pars/checks.c \
+			parsing/expanding/ft_pars_env.c \
+			parsing/str_pars/ft_get_command_utils.c \
+			parsing/str_pars/ft_str_help_pars.c \
+			parsing/expanding/ft_pars_env_utils.c \
+			parsing/str_pars/ft_get_comm_pa_utils.c \
+			parsing/str_pars/ft_get_comm_pa.c \
+			parsing/str_pars/ft_other_cheks.c \
 			parsing/str_pars/ft_add_between.c
 
 FEXEC = execution/c_command.c \
@@ -30,7 +30,8 @@ FEXEC = execution/c_command.c \
 		execution/ft_get_next_line.c \
 		execution/ft_here_doc.c \
 		execution/ft_in_and_out.c \
-		execution/ft_check_command.c
+		execution/ft_check_command.c \
+		execution/execution_utils_a.c
 
 FENV =	envirement/c_table.c \
 		envirement/c_table_utils.c \
