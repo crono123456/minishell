@@ -15,7 +15,7 @@ typedef struct s_table
 	int				visibility;
 }					t_table;
 
-t_table	**ft_envirement();
+t_table	**ft_envirement(void);
 
 int		ft_addrow(t_table **table, char *key, char *value, int visibility);
 t_table	*ft_getrow(t_table *table, char *key);
@@ -30,8 +30,8 @@ int		ft_addcopy_to_env(char *key,
 
 int		ft_get_envirement(char *v[]);
 int		ft_adddefault(t_table **env, char *name);
-void	ft_printenv();
-void	ft_printexport();
+void	ft_printenv(void);
+void	ft_printexport(void);
 char	**ft_get_argenv(t_table *env);
 
 #endif

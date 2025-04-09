@@ -1,6 +1,6 @@
 #include "envirement.h"
 
-size_t	ft_envlen()
+size_t	ft_envlen(void)
 {
 	t_table	*env;
 	size_t	i;
@@ -57,21 +57,25 @@ int	ft_addcopy_to_env(char *key, char *value, int visbility)
 	t_table	*exist;
 	char	*new_key;
 	char	*new_value;
-	t_table **table;
+	t_table	**table;
 
 	table = ft_envirement();
 	exist = ft_getrow(*table, key);
-	if (!exist)
-		new_key = ft_strdup_str(key, ft_strlen_str(key, 0));
-	else
+	if (exist)
+	{
+		if (!ft_strcmp_str(exist->value, value, ft_strlen_str(value, 0)))
+			return (1);
 		new_key = exist->key;
-	if (!new_key)
+	}
+	else
+		new_key = ft_strdup_str(key, ft_strlen_str(key, 0));
+	if (!exist && !new_key)
 		return (0);
 	new_value = ft_strdup_str(value, ft_strlen_str(value, 0));
 	if (!new_value)
-		return (free(new_key), 0);
+		return (exist->key = NULL, free(new_key), 0);
 	if (!ft_addrow(table, new_key, new_value, visbility))
-		return (free(new_key), free(new_value), 0);
+		return (exist->key = NULL, free(new_key), free(new_value), 0);
 	return (1);
 }
 
@@ -81,7 +85,7 @@ char	**ft_get_argenv(t_table *env)
 	size_t	i;
 	char	*tmp;
 
-	argenv = malloc((ft_envlen(env) + 1) * sizeof(char *));
+	argenv = malloc((ft_envlen() + 1) * sizeof(char *));
 	if (!argenv)
 		return (NULL);
 	i = 0;

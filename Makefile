@@ -36,7 +36,8 @@ FENV =	envirement/c_table.c \
 		envirement/c_table_utils.c \
 		envirement/envirement.c \
 		envirement/ft_shell_level.c \
-		envirement/envirement_utils.c
+		envirement/envirement_utils.c \
+		envirement/envirement_print.c
 
 FSTR =	str/ft_str_utils.c \
 		str/ft_str.c \

@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 21:33:56 by osouadi           #+#    #+#             */
-/*   Updated: 2025/04/08 17:26:05 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/09 15:21:55 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,7 @@ int	ft_get_env(char *str, t_others **others, char **rtn, size_t j)
 
 	*rtn = 0;
 	n = 0;
-	printf("str === %s\n", str);
+	(*others)->init->c = '\'';
 	if ((*others)->init->c == '"')
 		(*others)->init->boo = 2;
 	while (str[((*others)->init)->i])

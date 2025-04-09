@@ -1,13 +1,13 @@
 #include "envirement.h"
 
-t_table	**ft_envirement()
+t_table	**ft_envirement(void)
 {
 	static t_table	*env;
 
 	return (&env);
 }
 
-int	ft_getcurrentdir()
+int	ft_getcurrentdir(void)
 {
 	char	dir[PATH_MAX];
 
@@ -53,7 +53,7 @@ int	ft_get_prompt(t_table *env)
 		size--;
 	dir = ft_setup_pso(&pwd[size]);
 	if (!dir)
-			return (0);
+		return (0);
 	if (!ft_addcopy_to_env("PS1", dir, 0))
 		return (free(dir), 0);
 	return (free(dir), 1);
@@ -85,32 +85,4 @@ int	ft_adddefault(t_table **env, char *name)
 	if (!ft_get_prompt(*env))
 		return (0);
 	return (1);
-}
-
-void	ft_printenv()
-{
-	t_table	*env;
-
-	env = *ft_envirement();
-	while (env)
-	{
-		if (env->visibility >= 2)
-			printf("%s=%s\n", env->key, env->value);
-		env = env->next;
-	}
-}
-
-void	ft_printexport()
-{
-	t_table	*env;
-
-	env = *ft_envirement();
-	while (env)
-	{
-		if (env->visibility == 2)
-			ft_printf(1, "declare -x %s=\"%s\"\n", env->key, env->value);
-		else if (env->visibility == 1)
-			ft_printf(1, "declare -x %s\n", env->key);
-		env = env->next;
-	}
 }
