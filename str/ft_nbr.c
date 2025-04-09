@@ -1,4 +1,4 @@
-# include "ft_str.h"
+#include "ft_str.h"
 
 int	ft_pow(int nbr, int power)
 {

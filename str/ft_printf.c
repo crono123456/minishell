@@ -1,4 +1,4 @@
-# include "ft_str.h"
+#include "ft_str.h"
 
 void	ft_printf(int fd, char *str, ...)
 {

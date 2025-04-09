@@ -21,5 +21,4 @@ void	ft_printf(int fd, char *str, ...);
 size_t	ft_nbrlen(int nbr);
 void	ft_itoa(int nbr, char *result, size_t size);
 
-
 #endif
