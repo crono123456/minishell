@@ -98,12 +98,22 @@ int	ft_get_str_env(char	*rtn, t_data **data, size_t n, t_others **others)
 {
 	char	*str;
 	t_data	*new;
+	int		l;
 
 	str = ft_strdup(rtn, n);
 	if (!str)
 		return (0);
-	if (!ft_strcmp_str(str, "~", ft_strlen(str)))
+	l = ft_strcmp_str(str, "~/", ft_strlen("~/"));
+	if (!ft_strcmp_str(str, "~", ft_strlen(str)) || !l)
+	{
 		str = ft_get_value((*others)->item, "HOME");
+		if (l == 0)
+		{
+			str = ft_strjoin(str, "/", 0, 0);
+			if (!str)
+				return (0);
+		}
+	}
 	new = ft_new_list(str, (*others)->type);
 	if (!new)
 		return (0);
