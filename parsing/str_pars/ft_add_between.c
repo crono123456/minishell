@@ -44,6 +44,8 @@ int	ft_true_f(char *str, int i)
 
 int	ft_mstru(t_data **ndata, t_others **nothers, t_data **l)
 {
+	int	n;
+
 	*ndata = 0;
 	*nothers = 0;
 	if (!ft_get_all((void **)nothers, sizeof(t_others), 0))
@@ -52,8 +54,11 @@ int	ft_mstru(t_data **ndata, t_others **nothers, t_data **l)
 		return (0);
 	if (ft_is_it_in((*l)->content, '$'))
 	{
-		if (!ft_get_env((*l)->content, nothers, &(*l)->content, 1))
+		n = ft_get_env((*l)->content, nothers, &(*l)->content, 1);
+		if (!n)
 			return (0);
+		else if (n == 5)
+			(*l)->content = NULL;
 	}
 	return (1);
 }

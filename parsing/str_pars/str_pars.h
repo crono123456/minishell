@@ -40,7 +40,6 @@ char	*ft_strdup(char *str, size_t size);
 int		ft_get_string(t_data **data, char *text, t_others **others);
 char	ft_get_rv(char chr);
 int		ft_get_position(char *text, char c, int i);
-int		ft_from_env(t_others **others, char *str, char **string);
 char	*ft_join_with_char(char *s1, char c);
 char	*ft_strjoin(char *s1, char *s2, int i, int j);
 int		ft_space(char c);

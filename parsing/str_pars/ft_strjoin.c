@@ -27,22 +27,6 @@ int	ft_get_position(char *text, char c, int i)
 	return (-1);
 }
 
-int	ft_from_env(t_others **others, char *str, char **string)
-{
-	int		n;
-
-	if (ft_is_it_in(str, '$'))
-	{
-		n = ft_get_env(str, others, string, 1);
-		if (n == 0)
-			return (0);
-		else if (n == -1)
-			return (ft_get_all(0, 0, 1), -1);
-		return (1);
-	}
-	return (2);
-}
-
 char	*ft_join_with_char(char *s1, char c)
 {
 	char	*dest;
