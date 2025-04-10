@@ -55,7 +55,7 @@ int	ft_routine(t_others *o)
 	free(str);
 	if (!data)
 		return (1);
-	if (ft_execute(data))
+	if (!ft_execute(data))
 		return (0);
 	ft_get_all(NULL, 0, 1);
 	return (1);
