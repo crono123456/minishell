@@ -96,8 +96,8 @@ int	ft_apply_parsing(t_data *l, t_data **befor, t_data *after, t_data **data)
 		if (!content)
 			return (1);
 		if (!ft_separate_env(content, &ndata, &nothers, 0))
-			return (0);
-		return (ft_add_between(befor, after, ndata, data));
+			return (free(content), 0);
+		return (free(content), ft_add_between(befor, after, ndata, data));
 	}
 	if (!ft_apply_remove(l, befor))
 		return (0);
