@@ -21,7 +21,7 @@ int	ft_strdup_env(char *str, size_t size, size_t i, char **dest)
 		return (0);
 	if (!ft_get_all((void **)dest, (size + 1), 0))
 		return (0);
-	while (str[i + j] && i < size && str[i + j] != '}')
+	while (str[i + j] && i < size)
 	{
 		if (!ft_is_alpha(str[i + j]))
 			break ;

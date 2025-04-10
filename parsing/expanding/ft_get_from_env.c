@@ -6,11 +6,39 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 21:33:56 by osouadi           #+#    #+#             */
-/*   Updated: 2025/04/09 15:21:55 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/08 17:26:05 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "expanding.h"
+
+static void	ft_get_boo(t_others **others, char *str, int k)
+{
+	(*others)->init->boo = 0;
+	while (str[k] && k < (*others)->init->i)
+	{
+		if (str[k] == '\"')
+		{
+			k++;
+			while (str[k] && k < (*others)->init->i && str[k] != '"')
+				k++;
+			if (k == (*others)->init->i)
+				break ;
+		}
+		if (str[k] == '\'')
+		{
+			k++;
+			while (str[k] && k < (*others)->init->i && str[k] != '\'')
+				k++;
+			if (k == (*others)->init->i)
+			{
+				(*others)->init->boo = 1;
+				break ;
+			}
+		}
+		k++;
+	}
+}
 
 static int	ft_get_env_help(t_others **others, char *str, char **rtn, int j)
 {
@@ -30,7 +58,8 @@ static int	ft_get_env_help(t_others **others, char *str, char **rtn, int j)
 		((*others)->init)->i++;
 		((*others)->init)->end++;
 	}
-	j = ft_get_rtn(others, str, rtn, 0);
+	ft_get_boo(others, str, 0);
+	j = ft_get_rtn(others, str, rtn);
 	if (j == 0)
 		return (0);
 	else if (j == -1)
@@ -59,25 +88,6 @@ static int	ft_incremention(t_others **others, char *str, char **rtn)
 	return (1);
 }
 
-static void	ft_check_qout(t_others **others)
-{
-	size_t	n;
-	size_t	l;
-
-	n = 0;
-	l = 0;
-	if ((*others)->init->c == '\'')
-	{
-		while (((*others)->init)->string[l])
-		{
-			if (((*others)->init)->string[l] == '\'')
-				n++;
-			l++;
-		}
-		(*others)->init->boo += n;
-	}
-}
-
 static int	ft_join_rtn(t_others **others, char *str, int j, char **rtn)
 {
 	if ((((*others)->init)->end + 1) % 2 == 0
@@ -86,14 +96,11 @@ static int	ft_join_rtn(t_others **others, char *str, int j, char **rtn)
 	((*others)->init)->string = ft_strdup(
 			&str[((*others)->init)->first + j],
 			(((*others)->init)->i - 1));
-	ft_check_qout(others);
 	if (!((*others)->init)->string)
 		return (0);
 	*rtn = ft_strjoin(*rtn, ((*others)->init)->string, 0, 0);
 	if (((*others)->init)->string)
-	{
 		((*others)->init)->string = 0;
-	}
 	return (1);
 }
 
@@ -104,9 +111,6 @@ int	ft_get_env(char *str, t_others **others, char **rtn, size_t j)
 
 	*rtn = 0;
 	n = 0;
-	(*others)->init->c = '\'';
-	if ((*others)->init->c == '"')
-		(*others)->init->boo = 2;
 	while (str[((*others)->init)->i])
 	{
 		m = ft_incremention(others, str, rtn);

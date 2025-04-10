@@ -55,7 +55,7 @@ static int	ft_get_text(char *str, t_others **others, char **text, char **dest)
 	return (1);
 }
 
-int	ft_get_rtn(t_others **others, char *str, char **rtn, int n)
+int	ft_get_rtn(t_others **others, char *str, char **rtn)
 {
 	char	*dest;
 	char	*text;
@@ -66,41 +66,18 @@ int	ft_get_rtn(t_others **others, char *str, char **rtn, int n)
 	l = ft_get_text(str, others, &text, &dest);
 	if (l != 1)
 		return (l);
-	l = 0;
 	text = ft_strjoin(dest, text, 0, 0);
 	*rtn = ft_strjoin(*rtn, text, 0, 0);
-	if ((*others)->init->c == '\'')
-	{
-		while (text[l])
-		{
-			if (text[l] == '\'')
-				n++;
-			l++;
-		}
-		(*others)->init->boo += n;
-	}
 	if (!*rtn[0])
 		return (0);
 	return (1);
 }
 
-static int	ft_dont_expand(t_others **others, int l, int j, char **rtn)
+static int	ft_dont_expand(t_others **others, int j, char **rtn)
 {
-	int	n;
 	int	k;
 
-	n = 0;
 	k = 0;
-	if ((*others)->init->c == '\'')
-	{
-		while ((*others)->init->string[0] && (*others)->init->string[l + j])
-		{
-			if ((*others)->init->string[l + j] == '\'')
-				n++;
-			l++;
-		}
-		(*others)->init->boo += n;
-	}
 	while (((*others)->init)->string[k] != 0 && k < j)
 		k++;
 	*rtn = ft_strjoin(*rtn, &((*others)->init)->string[k], 0, 0);
@@ -131,7 +108,7 @@ int	ft_join_with_string(t_others **others
 			&& ((*others)->init)->string[1]
 			&& !ft_special_chars(((*others)->init)->string[1])))
 		j = 0;
-	if (!ft_dont_expand(others, 0, j, rtn))
+	if (!ft_dont_expand(others, j, rtn))
 		return (0);
 	return (1);
 }

@@ -10,7 +10,7 @@ int		check_node_count(int type);
 int		ft_get_env(char *str, t_others **others, char **rtn, size_t j);
 int		ft_get_size_result(char *text, t_others **others);
 int		ft_get_str_env(char	*rtn, t_data **data, size_t n, t_others **others);
-int		ft_get_rtn(t_others **others, char *str, char **rtn, int n);
+int		ft_get_rtn(t_others **others, char *str, char **rtn);
 int		ft_join_with_string(t_others **others, char *str, char	**rtn, int j);
 char	*ft_strdup_e(char *str, size_t size, char c, size_t i);
 int		ft_separate_env(char *rtn, t_data **data, t_others **others, size_t i);

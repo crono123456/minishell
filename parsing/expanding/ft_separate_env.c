@@ -62,13 +62,21 @@ static int	ft_get_l(char *str, size_t *j, char c)
 	{
 		if (str[i + l] == c)
 		{
-			break ;
 			(*j)++;
+			break ;
 		}
 		l++;
 	}
 	if (str[i + l] == c)
 		(*j)++;
+	else
+	{
+		if (l >= 1)
+		{
+			(*j)++;
+			l -= 1;
+		}
+	}
 	return (l);
 }
 
