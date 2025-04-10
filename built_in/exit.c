@@ -1,7 +1,21 @@
 #include "built_in.h"
 
-int	ft_echo(const char *name, char * const *arv, char * const *env)
+int	ft_exit(char **argv)
 {
-    ft_printf(1, "exit\n");
-    exit(0);
+	long			i;
+	unsigned char	r;
+
+	ft_printf(2, "exit\n");
+	if (!argv[1])
+		(ft_get_all(NULL, 0, 1), ft_destroytable(ft_envirement()), rl_clear_history(), exit(0));
+	if (!ft_isnbr(argv[1]))
+		(ft_printf(2, "minishell: exit: %s: numeric argument required\n", argv[1]), ft_get_all(NULL, 0, 1), ft_destroytable(ft_envirement()), rl_clear_history(), exit(2));
+	if (argv[2])
+		return (ft_printf(2, "minishell: exit: too many arguments\n"), 1);
+	i = ft_atol(argv[1]);
+	(ft_get_all(NULL, 0, 1), ft_destroytable(ft_envirement()), rl_clear_history());
+	if (i > 255)
+		exit(0);
+	r = i;
+	return (exit((int)r), 1);
 }

@@ -19,11 +19,12 @@ int	ft_execute(t_data *data)
 	t_collector	*collector;
 
 	collector = ft_get_collector();
-	collector->chunks = NULL;
 	if (!ft_convert_to_chunks(data, &collector->chunks))
 		return (0);
 	if (!ft_execute_chunks())
-		return (0);
+		return (ft_destroy_chunks(collector->chunks), 0);
+	ft_destroy_chunks(collector->chunks);
+	collector->chunks = NULL;
 	return (1);
 }
 

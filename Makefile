@@ -2,27 +2,35 @@ CFLAGS = -Wall -Wextra -Werror
 
 NAME = minishell
 
-FPRS    =	parsing/str_pars/ft_get_commands.c \
-        	parsing/expanding/ft_get_from_env.c \
-        	parsing/str_pars/ft_print_error.c \
-        	parsing/str_pars/ft_init.c \
-        	parsing/str_pars/ft_new_list.c \
-        	parsing/str_pars/ft_add_list_back.c \
-        	parsing/str_pars/ft_strjoin.c \
-        	parsing/str_pars/ft_str_utils.c \
-			parsing/expanding/ft_separate_env.c \
-			parsing/str_pars/ft_all_p.c \
-			parsing/str_pars/ft_token.c \
-			parsing/expanding/check_env.c \
-			parsing/str_pars/checks.c \
-			parsing/expanding/ft_pars_env.c \
-			parsing/str_pars/ft_get_command_utils.c \
-			parsing/str_pars/ft_str_help_pars.c \
-			parsing/expanding/ft_pars_env_utils.c \
-			parsing/str_pars/ft_get_comm_pa_utils.c \
-			parsing/str_pars/ft_get_comm_pa.c \
-			parsing/str_pars/ft_other_cheks.c \
-			parsing/str_pars/ft_add_between.c
+FBUIN =	built_in/ft_execve_built_in.c \
+		built_in/ft_check_flag.c \
+		built_in/env.c \
+		built_in/pwd.c \
+		built_in/exit.c \
+		built_in/cd.c \
+		built_in/echo.c
+
+FPRS =	parsing/str_pars/ft_get_commands.c \
+    	parsing/expanding/ft_get_from_env.c \
+    	parsing/str_pars/ft_print_error.c \
+    	parsing/str_pars/ft_init.c \
+    	parsing/str_pars/ft_new_list.c \
+    	parsing/str_pars/ft_add_list_back.c \
+    	parsing/str_pars/ft_strjoin.c \
+    	parsing/str_pars/ft_str_utils.c \
+		parsing/expanding/ft_separate_env.c \
+		parsing/str_pars/ft_all_p.c \
+		parsing/str_pars/ft_token.c \
+		parsing/expanding/check_env.c \
+		parsing/str_pars/checks.c \
+		parsing/expanding/ft_pars_env.c \
+		parsing/str_pars/ft_get_command_utils.c \
+		parsing/str_pars/ft_str_help_pars.c \
+		parsing/expanding/ft_pars_env_utils.c \
+		parsing/str_pars/ft_get_comm_pa_utils.c \
+		parsing/str_pars/ft_get_comm_pa.c \
+		parsing/str_pars/ft_other_cheks.c \
+		parsing/str_pars/ft_add_between.c
 
 FEXEC = execution/c_command.c \
 		execution/c_data_chunk.c \
@@ -57,10 +65,11 @@ OSTR = $(FSTR:.c=.o)
 OENV = $(FENV:.c=.o)
 OEXEC = $(FEXEC:.c=.o)
 OPRS = $(FPRS:.c=.o)
+OBUIN = $(FBUIN:.c=.o)
 
 all: $(NAME)
 
-$(NAME): minishell.c $(OSTR) $(OWDCD) $(OENV) $(OEXEC) $(OPRS)
+$(NAME): minishell.c $(OSTR) $(OWDCD) $(OENV) $(OEXEC) $(OPRS) $(OBUIN)
 	cc $(FLAGS) $^ -lreadline -o $@
 
 $(OWDCD): %.o: %.c wildcard/wildcard.h str/ft_str.h
@@ -78,8 +87,11 @@ $(OPRS): %.o: %.c parsing/parsing.h envirement/envirement.h str/ft_str.h
 $(OSTR): %.o: %.c str/ft_str.h
 	cc $(CFLAGS) -c $< -o $@
 
+$(OBUIN): %.o: %.c built_in/built_in.h
+	cc $(CFLAGS) -c $< -o $@
+
 clean:
-	rm -f $(OWDCD) $(OSTR) $(OENV) $(OEXEC) $(OPRS)
+	rm -f $(OWDCD) $(OSTR) $(OENV) $(OEXEC) $(OPRS) $(OBUIN)
 
 fclean: clean
 	rm -f $(NAME) $(NAME).leaks.txt

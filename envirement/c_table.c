@@ -19,7 +19,7 @@ char	*ft_get_value(t_table *env, char *key)
 	t_table	*row;
 
 	row = ft_getrow(env, key);
-	if (!row)
+	if (!row || row->visibility == 1)
 		return (NULL);
 	return (row->value);
 }

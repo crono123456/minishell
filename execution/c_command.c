@@ -9,6 +9,9 @@ void	ft_clean_command(t_command	command)
 
 void	ft_set_command_env(t_command *command, char *name, char **argv, char **env)
 {
+	command->is_built_in = 0;
+	if (name && ft_is_built_in(name))
+		command->is_built_in = 1;
 	command->name = name;
 	command->argv = argv;
 	command->env = env;

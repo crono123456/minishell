@@ -33,5 +33,7 @@ int		ft_adddefault(t_table **env, char *name);
 void	ft_printenv(void);
 void	ft_printexport(void);
 char	**ft_get_argenv(t_table *env);
+int		ft_get_prompt();
+int		ft_isnbr(char *str);
 
 #endif

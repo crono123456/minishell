@@ -1,6 +1,6 @@
 #include "envirement.h"
 
-static int	ft_isnbr(char *str)
+int	ft_isnbr(char *str)
 {
 	if (*str == '-' || *str == '+')
 		str++;

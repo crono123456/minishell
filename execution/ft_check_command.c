@@ -31,7 +31,7 @@ static int	ft_is_relative_cmd(char *cmd, char **result, int built)
 	return (*result = tmp, 1);
 }
 
-static int	ft_is_built_in(char *cmd)
+int	ft_is_built_in(char *cmd)
 {
 	return (!ft_strcmp_str(cmd, "echo", 5)
 		|| !ft_strcmp_str(cmd, "cd", 3)

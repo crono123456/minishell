@@ -1,19 +1,9 @@
 #include "built_in.h"
 
-int	ft_env(const char *name, char * const *argv, char * const *env)
+int	ft_env(char **argv)
 {
-	size_t	i;
-
-	(void)name;
-	if (!argv[1])
-	{
-		i = 0;
-		while (env[i])
-		{
-			printf("%s\n", env[i]);
-			i++;
-		}
-		exit(0);
-	}
+	if (argv[1])
+		return (ft_printf(2, "%s: too many options\n", argv[0]), 127);
+	ft_printenv();
 	return (0);
 }

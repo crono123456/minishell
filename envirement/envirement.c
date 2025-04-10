@@ -11,7 +11,9 @@ int	ft_getcurrentdir(void)
 {
 	char	dir[PATH_MAX];
 
-	if (getcwd(dir, PATH_MAX) && !ft_addcopy_to_env("PWD", dir, 2))
+	if (!getcwd(dir, PATH_MAX))
+		return (0);
+	if (!ft_addcopy_to_env("PWD", dir, 2))
 		return (0);
 	return (1);
 }
@@ -19,7 +21,11 @@ int	ft_getcurrentdir(void)
 char	*ft_setup_pso(char *dir)
 {
 	char	*tmp;
+	char	*home;
 
+	home = ft_get_value(*ft_envirement(), "HOME");
+	if (home && !ft_strcmp_str(dir, home, ft_strlen_str(home, 0) + 1))
+		dir = "~";
 	tmp = ft_strjoin_str("\x1b[32m➜  \x1b[36m", dir, 15, ft_strlen_str(dir, 0));
 	if (!tmp)
 		return (NULL);
@@ -30,27 +36,21 @@ char	*ft_setup_pso(char *dir)
 	return (dir);
 }
 
-int	ft_get_prompt(t_table *env)
+int	ft_get_prompt()
 {
 	char	*pwd;
-	char	*home;
 	size_t	size;
 	char	*dir;
 
-	pwd = ft_get_value(env, "PWD");
-	home = ft_get_value(env, "HOME");
-	if (home && !ft_strcmp_str(pwd, home, ft_strlen_str(home, 0) + 1))
-	{
-		dir = ft_setup_pso("~");
-		if (!dir)
-			return (0);
-		if (!ft_addcopy_to_env("PS1", dir, 0))
-			return (free(dir), 0);
-		return (free(dir), 1);
-	}
+	pwd = ft_get_value(*ft_envirement(), "PWD");
 	size = ft_strlen_str(pwd, 0);
-	while (pwd[size - 1] != '/')
-		size--;
+	if (size != 1)
+	{
+		while (pwd[size - 1] != '/')
+			size--;
+	}
+	else
+		size = 0;
 	dir = ft_setup_pso(&pwd[size]);
 	if (!dir)
 		return (0);

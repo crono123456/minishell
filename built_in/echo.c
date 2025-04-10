@@ -1,11 +1,13 @@
 #include "built_in.h"
 
-int	ft_echo(const char *name, char * const *arv, char * const *env)
+int	ft_echo(char **arv)
 {
 	size_t	i;
 	size_t	j;
 
-	i = ft_check_flag('n', arv, &arv);
+	if (!arv[1])
+		return (write(1, "\n", 1), 0);
+	i = ft_check_flag('n', &arv[1], &arv);
 	j = 0;
 	while (arv[j + 1])
 	{

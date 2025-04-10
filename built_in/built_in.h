@@ -4,9 +4,15 @@
 # include <linux/limits.h>
 # include "../execution/execution.h"
 # include "../parsing/str_pars/str_pars.h"
+# include "../envirement/envirement.h"
 # include <linux/limits.h>
 
 int	    ft_check_flag(char flag, char **argv, char ***setargv);
-void	ft_env(const char *name, char * const *argv, char * const *env);
+int		ft_env(char **argv);
+int		ft_echo(char **arv);
+int		ft_pwd(void);
+int		ft_exit(char **argv);
+int		ft_cd(char **arv);
+int		ft_execve_built_in(const char *name, char * const *argv, char * const *env);
 
 #endif
