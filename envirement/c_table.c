@@ -65,3 +65,28 @@ int	ft_addrow(t_table **table, char *key, char *value, int visibility)
 	}
 	return (1);
 }
+
+void	ft_removerow(t_table **table, char *key)
+{
+	t_table	*befor;
+	t_table	*after;
+	t_table	*mid;
+
+	mid = ft_getrow(*table, key);
+	if (!mid)
+		return ;
+	befor = ft_getrowbefor(*table, key);
+	after = mid->next;
+	free(mid->key);
+	free(mid->value);
+	free(mid);
+	if (befor)
+		befor->next = after;
+	else
+		*table = after;
+}
+//$var=$var
+//var=one two
+//=>one
+//two=one
+//two

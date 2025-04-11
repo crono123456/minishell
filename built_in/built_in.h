@@ -13,6 +13,8 @@ int		ft_echo(char **arv);
 int		ft_pwd(void);
 int		ft_exit(char **argv);
 int		ft_cd(char **arv);
+int		ft_export(char **argv);
+int		ft_unset(char **argv);
 int		ft_execve_built_in(const char *name, char * const *argv, char * const *env);
 
 #endif

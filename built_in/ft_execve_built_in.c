@@ -16,6 +16,10 @@ int	ft_execve_built_in(const char *name, char * const *argv, char * const *env)
 		rtn = ft_exit((char **)argv);
 	else if (!ft_strcmp_str((char *)name, "cd", 3))
 		rtn = ft_cd((char **)argv);
+	else if (!ft_strcmp_str((char *)name, "export", 7))
+		rtn = ft_export((char **)argv);
+	else if (!ft_strcmp_str((char *)name, "unset", 6))
+		rtn = ft_unset((char **)argv);
 	if (rtn != -1)
 		(ft_get_all(NULL, 0, 1), ft_destroytable(ft_envirement()), rl_clear_history(), exit(rtn));
 	return (rtn);

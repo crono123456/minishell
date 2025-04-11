@@ -21,6 +21,7 @@ int		ft_addrow(t_table **table, char *key, char *value, int visibility);
 t_table	*ft_getrow(t_table *table, char *key);
 char	*ft_get_value(t_table *env, char *key);
 void	ft_destroytable(t_table **table);
+void	ft_removerow(t_table **table, char *key);
 
 long	ft_atol(char *str);
 
