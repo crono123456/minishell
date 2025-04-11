@@ -2,6 +2,8 @@
 
 int	ft_space_in(char *str, size_t i, char c)
 {
+	if (!str)
+		return (0);
 	while (str[i])
 	{
 		c = ft_get_qout(str[i]);

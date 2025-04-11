@@ -301,6 +301,8 @@ int	ft_add_parsing(t_data_chunk *chunc)
 	t_data	*befor;
 	t_data	*after;
 
+	if (!ft_get_new_data(&chunc->chunk))
+		return (0);
 	data = chunc->chunk;
 	befor = NULL;
 	while (data)

@@ -42,10 +42,8 @@ int	ft_true_f(char *str, int i)
 	return (1);
 }
 
-int	ft_mstru(t_data **ndata, t_others **nothers, t_data **l)
+int	ft_mstru(t_data **ndata, t_others **nothers)
 {
-	int	n;
-
 	*ndata = 0;
 	*nothers = 0;
 	if (!ft_get_all((void **)nothers, sizeof(t_others), 0))
@@ -72,9 +70,11 @@ int	ft_apply_parsing(t_data *l, t_data **befor, t_data *after, t_data **data)
 	t_data		*ndata;
 	char		*content;
 
-	if (!ft_mstru(&ndata, &nothers, &l))
+	if (!ft_mstru(&ndata, &nothers))
 		return (0);
 	content = l->content;
+	if (!content)
+		return (1);
 	if (ft_true_f(content, 0))
 	{
 		if (ft_is_it_in(content, '\'') || ft_is_it_in(content, '"'))

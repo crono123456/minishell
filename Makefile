@@ -31,6 +31,7 @@ FPRS =	parsing/str_pars/ft_get_commands.c \
 		parsing/str_pars/ft_get_comm_pa_utils.c \
 		parsing/str_pars/ft_get_comm_pa.c \
 		parsing/str_pars/ft_other_cheks.c \
+		parsing/str_pars/get_new_data.c \
 		parsing/str_pars/ft_add_between.c
 
 FEXEC = execution/c_command.c \
