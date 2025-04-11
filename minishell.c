@@ -38,15 +38,11 @@ void	ft_signal_event(int	signal, void (*handler) (int))
 	if (sigaction(signal, &sa, NULL) == -1)
 		exit(1);
 }
-
-int	ft_routine(t_others *o)
+int	ft_treat_prompt(char *str)
 {
-	char		*str;
 	t_data		*data;
+	t_others 	*o;
 
-	g_trigger = -1;
-	str = readline(ft_get_value(*ft_envirement(), "PS1"));
-	g_trigger = 0;
 	if (!str)
 		return (ft_printf(1, "exit\n"), 0);
 	if (*str)
@@ -61,10 +57,20 @@ int	ft_routine(t_others *o)
 	ft_get_all(NULL, 0, 1);
 	return (1);
 }
+int	ft_routine()
+{
+	char		*str;
+
+	g_trigger = -1;
+	str = readline(ft_get_value(*ft_envirement(), "PS1"));
+	g_trigger = 0;
+	if (!ft_treat_prompt(str))
+		return (0);
+	return (1);
+}
 
 int main(int argc, char *argv[], char *arge[])
 {
-	t_others	*o;
 	int			result;
 	int			rtn;
 	
@@ -76,10 +82,9 @@ int main(int argc, char *argv[], char *arge[])
 	g_trigger = 0;
 	if (!ft_get_envirement(arge) || !ft_adddefault(ft_envirement(), argv[0]))
 		return (ft_destroytable(ft_envirement()), 1);
-	o = NULL;
 	while (1)
 	{
-		result = ft_routine(o);
+		result = ft_routine();
 		if (result <= 0)
 		{
 			if (result == -1)
