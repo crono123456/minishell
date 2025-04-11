@@ -52,14 +52,6 @@ int	ft_mstru(t_data **ndata, t_others **nothers, t_data **l)
 		return (0);
 	if (!ft_init(nothers, ft_envirement()))
 		return (0);
-	if (ft_is_it_in((*l)->content, '$'))
-	{
-		n = ft_get_env((*l)->content, nothers, &(*l)->content, 1);
-		if (!n)
-			return (0);
-		else if (n == 5)
-			(*l)->content = NULL;
-	}
 	return (1);
 }
 
@@ -80,9 +72,9 @@ int	ft_apply_parsing(t_data *l, t_data **befor, t_data *after, t_data **data)
 	t_data		*ndata;
 	char		*content;
 
-	content = l->content;
 	if (!ft_mstru(&ndata, &nothers, &l))
 		return (0);
+	content = l->content;
 	if (ft_true_f(content, 0))
 	{
 		if (ft_is_it_in(content, '\'') || ft_is_it_in(content, '"'))
