@@ -67,8 +67,7 @@ int	ft_apply_remove(t_data *l, t_data **befor)
 {
 	char	*content;
 
-	content = ft_strdup_str_env(l->content, ft_strlen(l->content), 0, 0);
-	if (!content)
+	if (!ft_strdup_str_env(l->content, ft_strlen(l->content), 0, &content))
 		return (0);
 	l->content = content;
 	*befor = l;
@@ -87,9 +86,8 @@ int	ft_apply_parsing(t_data *l, t_data **befor, t_data *after, t_data **data)
 	if (ft_true_f(content, 0))
 	{
 		if (ft_is_it_in(content, '\'') || ft_is_it_in(content, '"'))
-			content = ft_strdup_str_env(content, ft_strlen(content), 0, 0);
-		if (!content)
-			return (0);
+			if (!ft_strdup_str_env(content, ft_strlen(content), 0, &content))
+				return (0);
 		l->content = content;
 		if (ft_get_wildcard(0, content, &content) == 0)
 			return (0);

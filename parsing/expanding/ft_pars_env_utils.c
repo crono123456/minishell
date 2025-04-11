@@ -66,12 +66,14 @@ static void	ft_remove_qoutes(char *str, size_t size, char **dest, size_t i)
 	(*dest)[l] = 0;
 }
 
-char	*ft_strdup_str_env(char *str, size_t size, size_t i, int l)
+int	ft_strdup_str_env(char *str, size_t size, size_t i, char **dest)
 {
 	char	c;
-	char	*dest;
+	int		l;
 
-	c = 0;
+	l = 0;
+	if (!str)
+		return (*dest = 0, 1);
 	while (str[i + l] && i + l < size)
 	{
 		c = ft_get_qout(str[i + l]);
@@ -88,10 +90,9 @@ char	*ft_strdup_str_env(char *str, size_t size, size_t i, int l)
 		else
 			i++;
 	}
-	if (!ft_get_all((void **)&dest, ((ft_strlen(str) - l) + 1), 0))
+	if (!ft_get_all((void **)dest, ((ft_strlen(str) - l) + 1), 0))
 		return (0);
-	ft_remove_qoutes(str, size, &dest, 0);
-	return (dest);
+	return (ft_remove_qoutes(str, size, dest, 0), 1);
 }
 
 int	ft_get_str_env(char	*rtn, t_data **data, size_t n, t_others **others)
