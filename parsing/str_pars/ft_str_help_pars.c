@@ -42,7 +42,8 @@ static int	ft_get_help(t_others **others, char *text, t_data **data)
 		&& !(*others)->c && (*others)->i != 0)
 	{
 		if (ft_get_string(data, text, others) == -1)
-			return (ft_print_errors(&text[(*others)->i], 1), ft_get_all(0, 0, 1), -1);
+			return (ft_print_errors(&text[(*others)->i], 1),
+				ft_get_all(0, 0, 1), -1);
 	}
 	if ((ft_space(text[(*others)->i])
 			|| ft_get_token(&text[(*others)->i], 1, 0, 0))
@@ -59,18 +60,18 @@ static int	ft_get_from_type(int j, char *text
 	t_data		*new;
 
 	str = 0;
-	if (j == -1)
-		return (ft_print_errors(&text[(*others)->i], 1),
-			ft_get_all(0, 0, 1), -1);
-	(*others)->type = (ft_get_type(text[(*others)->i], 0) * 2) + j;
+	(*others)->type = (ft_get_type(text[0], 0) * 2) + j;
 	if ((*others)->type == 4)
 		(*others)->hd++;
+	if ((*others)->hd > 16)
+		return ((ft_print_errors("maximum here-document count exceeded", 0),
+				ft_get_all(0, 0, 1), -1));
 	if (!(*data) && ((*others)->type == 10
 			|| (*others)->type == 8 || (*others)->type == 7))
-		return ((ft_print_errors(&text[(*others)->i], 1), ft_get_all(0, 0, 1), -1));
+		return ((ft_print_errors(text, 1), ft_get_all(0, 0, 1), -1));
 	if ((*others)->type == 10 || (*others)->type == 8 || (*others)->type == 7)
 	{
-		str = ft_strdup_e(&text[(*others)->i], j, 0, (*others)->c);
+		str = ft_strdup_e(text, j, 0, (*others)->c);
 		if (!str)
 			return (0);
 		new = ft_new_list(str, (*others)->type);
@@ -91,11 +92,12 @@ int	ft_get(t_others **others, char *text, t_data **data, int j)
 	j = ft_get_token(&text[(*others)->i], 0, 0, 0);
 	if (j != 0)
 	{
-		n = ft_get_from_type(j, text, others, data);
-		if (n == -1)
-			return (-1);
-		else if (n == 0)
-			return (0);
+		if (j == -1)
+			return (ft_print_errors(&text[(*others)->i], 1),
+				ft_get_all(0, 0, 1), -1);
+		n = ft_get_from_type(j, &text[(*others)->i], others, data);
+		if (n != 1)
+			return (n);
 		(*others)->i += j - 1;
 		(*others)->first = -1;
 	}
@@ -104,7 +106,8 @@ int	ft_get(t_others **others, char *text, t_data **data, int j)
 		&& !ft_space(text[(*others)->i - 1]))
 	{
 		if (ft_get_string(data, text, others) == -1)
-			return (ft_print_errors(&text[(*others)->i], 1), ft_get_all(0, 0, 1), -1);
+			return (ft_print_errors(&text[(*others)->i], 1),
+				ft_get_all(0, 0, 1), -1);
 	}
 	return (1);
 }
