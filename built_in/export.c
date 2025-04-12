@@ -86,7 +86,7 @@ int	ft_export(char **argv)
 	rtn = 0;
 	while (argv[i])
 	{
-		if (ft_check_key(argv[1]))
+		if (ft_check_key(argv[i]))
 		{
 			if (!ft_export_variable(argv[i]))
 				return (2);

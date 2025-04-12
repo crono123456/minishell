@@ -21,5 +21,5 @@ int	ft_check_flag(char flag, char **argv, char ***setargv)
 		rtn = 1;
 		i++;
 	}
-	return (rtn);
+	return (*setargv = &argv[i], rtn);
 }
