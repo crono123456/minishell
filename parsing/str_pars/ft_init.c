@@ -33,5 +33,6 @@ int	ft_init(t_others **others, t_table **item)
 	(*others)->type = 0;
 	(*others)->item = *item;
 	(*others)->init = init;
+	(*others)->hd = 0;
 	return (1);
 }

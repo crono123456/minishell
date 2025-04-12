@@ -40,6 +40,7 @@ typedef struct s_others
 	char			*string;
 	int				i;
 	int				type;
+	int				hd;
 	int				position;
 	char			*str;
 	t_table			*item;
