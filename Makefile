@@ -10,6 +10,7 @@ FBUIN =	built_in/ft_execve_built_in.c \
 		built_in/cd.c \
 		built_in/export.c \
 		built_in/unset.c \
+		built_in/parenthesis.c \
 		built_in/echo.c
 
 FPRS =	parsing/str_pars/ft_get_commands.c \

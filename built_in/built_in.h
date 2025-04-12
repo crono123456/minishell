@@ -16,6 +16,8 @@ int		ft_cd(char **arv);
 int		ft_export(char **argv);
 int		ft_unset(char **argv);
 int		ft_execute_built_in(char *name, char **argv);
+int		ft_treat_prompt(char *str);
+int		ft_parenthesis(char *name);
 int		ft_execve_built_in_child(const char *name, char * const *argv, char * const *env);
 
 #endif

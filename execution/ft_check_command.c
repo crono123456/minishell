@@ -39,7 +39,8 @@ int	ft_is_built_in(char *cmd)
 		|| !ft_strcmp_str(cmd, "export", 7)
 		|| !ft_strcmp_str(cmd, "unset", 6)
 		|| !ft_strcmp_str(cmd, "env", 4)
-		|| !ft_strcmp_str(cmd, "exit", 5));
+		|| !ft_strcmp_str(cmd, "exit", 5)
+		|| cmd[0] == '(');
 }
 
 int	ft_checkcmd(char	*cmd, char **path, char **result)

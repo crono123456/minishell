@@ -214,7 +214,7 @@ int	ft_reset_io(int og_io[2])
 	if (dup2(og_io[0], 0) == -1)
 		return (close(og_io[0]), close(og_io[1]), 0);
 	close(og_io[0]);
-	if (dup2(og_io[1], 0) == -1)
+	if (dup2(og_io[1], 1) == -1)
 		return (close(og_io[1]), 0);
 	return (close(og_io[1]), 1);
 }
@@ -253,6 +253,8 @@ int	ft_execute_a(t_data **data, int integers[2][2], int hd[17], char *envc[])
 	p = integers[1];
 	if (!ft_openio(io, hd, *data))
 			return (0);
+	if (io[0] == -1)
+		return (-1);
 	if (!ft_get_to_pipe(&command, data, ft_get_value(*ft_envirement(), "PATH"), envc))
 		return (0);
 	if ((*data) && (*data)->type == 7)
@@ -280,12 +282,14 @@ int	ft_choose_method(t_data *data)
 	{
 		if (data->type == 7)
 			return (0);
-		else if (!first && data->type == 0 && !ft_is_built_in(data->content))
+		else if (!first && data->type == 0 && (!ft_is_built_in(data->content) || (data->content && (data->content)[0] == '(')) )
 			return (0);
 		else if (!first && data->type == 0)
 			first = data->content;
 		data = data->next;
 	}
+	if (!first)
+		return (0);
 	return (1);
 }
 
@@ -294,6 +298,7 @@ int	ft_execute_chunk(t_data_chunk *chunk, char *envc[])
 	t_data		*data;
 	int			hd[17];
 	int			integers[2][2];
+	int			res;
 
 	data = chunk->chunk;
 	ft_init_fd(integers[0]);
@@ -303,16 +308,13 @@ int	ft_execute_chunk(t_data_chunk *chunk, char *envc[])
 	while (data)
 	{
 		if (ft_choose_method(data))
-		{
-			if (!ft_execute_b(&data, integers, hd, envc))
-				return (0);
-		}
+			res = ft_execute_b(&data, integers, hd, envc);
 		else
-		{
-
-			if (!ft_execute_a(&data, integers, hd, envc))
-				return (0);
-		}
+			res = ft_execute_a(&data, integers, hd, envc);
+		if (!res)
+			return (0);
+		if (res == -1)
+			return (1);
 	}
 	return (1);
 }
@@ -362,8 +364,13 @@ int	ft_add_parsing(t_data_chunk *chunc)
 	while (data)
 	{
 		after = data->next;
-		if (!ft_apply_parsing(data, &befor, after, &chunc->chunk))
-			return (0);
+		if (data->type != 4)
+		{
+			if (!ft_apply_parsing(data, &befor, after, &chunc->chunk))
+				return (0);
+		}
+		else
+			befor = data;
 		data = data->next;
 	}
 	return (1);

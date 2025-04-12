@@ -53,6 +53,8 @@ int	ft_openio(int io[2], int hd[17], t_data *data)
 			res = ft_openout(data->content, data->type - 5, &io[1]);
 		if (!res)
 			return (0);
+		if (io[0] == -1)
+			return (1);
 		data = data->next;
 	}
 	return (1);

@@ -5,7 +5,9 @@ int	ft_execute_built_in(char *name, char **argv)
 	int	rtn;
 
 	rtn = -1;
-	if (!ft_strcmp_str(name, "echo", 5))
+	if (!name)
+		return (0);
+	else if (!ft_strcmp_str(name, "echo", 5))
 		rtn = ft_echo(argv);
 	else if (!ft_strcmp_str(name, "env", 4))
 		rtn = ft_env(argv);
@@ -28,6 +30,8 @@ int	ft_execve_built_in_child(const char *name, char * const *argv, char * const 
 
 	(void)env;
 	rtn = ft_execute_built_in((char *)name, (char **)argv);
+	if (rtn == -1 && name[0] == '(')
+		rtn = ft_parenthesis((char *)name);
 	if (rtn != -1)
 		(ft_get_all(NULL, 0, 1), ft_destroytable(ft_envirement()), rl_clear_history(), exit(rtn));
 	return (rtn);

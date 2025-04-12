@@ -14,20 +14,6 @@ void	ft_handler(int sig)
 	rl_redisplay();
 }
 
-int	ft_execute(t_data *data)
-{
-	t_collector	*collector;
-
-	collector = ft_get_collector();
-	if (!ft_convert_to_chunks(data, &collector->chunks))
-		return (0);
-	if (!ft_execute_chunks())
-		return (ft_destroy_chunks(collector->chunks), 0);
-	ft_destroy_chunks(collector->chunks);
-	collector->chunks = NULL;
-	return (1);
-}
-
 void	ft_signal_event(int	signal, void (*handler) (int))
 {
 	static struct sigaction	sa;
@@ -38,25 +24,7 @@ void	ft_signal_event(int	signal, void (*handler) (int))
 	if (sigaction(signal, &sa, NULL) == -1)
 		exit(1);
 }
-int	ft_treat_prompt(char *str)
-{
-	t_data		*data;
-	t_others 	*o;
 
-	if (!str)
-		return (ft_printf(1, "exit\n"), 0);
-	if (*str)
-		add_history(str);
-	if (!ft_get_comands(str, &data, ft_envirement(), &o))
-		return (free(str), -1);
-	free(str);
-	if (!data)
-		return (1);
-	if (!ft_execute(data))
-		return (0);
-	ft_get_all(NULL, 0, 1);
-	return (1);
-}
 int	ft_routine()
 {
 	char		*str;
@@ -65,7 +33,8 @@ int	ft_routine()
 	str = readline(ft_get_value(*ft_envirement(), "PS1"));
 	g_trigger = 0;
 	if (!ft_treat_prompt(str))
-		return (0);
+		return (free(str), 0);
+	free(str);
 	return (1);
 }
 
