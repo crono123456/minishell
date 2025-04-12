@@ -22,10 +22,22 @@ char	*ft_setup_pso(char *dir)
 {
 	char	*tmp;
 	char	*home;
+	size_t	size;
 
 	home = ft_get_value(*ft_envirement(), "HOME");
-	if (home && !ft_strcmp_str(dir, home, ft_strlen_str(home, 0) + 1))
-		dir = "~";
+	if (home)
+	{
+		size = ft_strlen_str(home, 0);
+		if (size != 1)
+		{
+			while (home[size - 1] != '/')
+				size--;
+		}
+		else
+			size = 0;
+		if (!ft_strcmp_str(dir, &home[size], ft_strlen_str(home, 0) + 1))
+			dir = "~";
+	}
 	tmp = ft_strjoin_str("\x1b[32m➜  \x1b[36m", dir, 15, ft_strlen_str(dir, 0));
 	if (!tmp)
 		return (NULL);

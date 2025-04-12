@@ -63,7 +63,7 @@ int	ft_addcopy_to_env(char *key, char *value, int visbility)
 	exist = ft_getrow(*table, key);
 	if (exist)
 	{
-		if (!ft_strcmp_str(exist->value, value, ft_strlen_str(value, 0)))
+		if (!ft_strcmp_str(exist->value, value, ft_strlen_str(value, 0) + 1))
 			return (exist->visibility = visbility, 1);
 		new_key = exist->key;
 	}

@@ -138,7 +138,7 @@ int	ft_execute_in_child(t_command command)
 	{
 		exec = execve;
 		if (command.is_built_in)
-			exec = ft_execve_built_in;
+			exec = ft_execve_built_in_child;
 		status = ft_execute_cmd(command, exec);
 		exit(status);
 	}
@@ -198,20 +198,47 @@ int	ft_dupio(int io[2])
 	return (1);
 }
 
+int	ft_get_backup(int og_io[2])
+{
+	og_io[0] = dup(0);
+	if (og_io[0] == -1)
+		return (0);
+	og_io[1] = dup(1);
+	if (og_io[1] == -1)
+		return (close(og_io[0]), 0);
+	return (1);
+}
+
+int	ft_reset_io(int og_io[2])
+{
+	if (dup2(og_io[0], 0) == -1)
+		return (close(og_io[0]), close(og_io[1]), 0);
+	close(og_io[0]);
+	if (dup2(og_io[1], 0) == -1)
+		return (close(og_io[1]), 0);
+	return (close(og_io[1]), 1);
+}
+
 int	ft_execute_b(t_data **data, int integers[2][2], int hd[17], char *envc[])
 {
 	t_command	command;
 	int			*io;
-	// int			*og_io;
+	int			*og_io;
 
-	// og_io = integers[1];
+	og_io = integers[1];
 	io = integers[0];
 	if (!ft_openio(io, hd, *data))
 			return (0);
 	if (!ft_get_to_pipe(&command, data, ft_get_value(*ft_envirement(), "PATH"), envc))
 		return (0);
 	ft_set_command_io(&command, io[0], io[1], -1);
-	if (!ft_execute_in_child(command))
+	if (!ft_get_backup(og_io))
+		return (0);
+	if (!ft_redirect(io[0], 0) || !ft_redirect(io[1], 1))
+		return (close(io[0]), close(io[1]), 0);
+	if (ft_execute_built_in(command.name, command.argv) == -1)
+		return (0);
+	if (!ft_reset_io(og_io))
 		return (0);
 	return (1);
 }
@@ -244,6 +271,24 @@ int	ft_execute_a(t_data **data, int integers[2][2], int hd[17], char *envc[])
 	return (ft_init_fd(p), io[1] = -2, 1);
 }
 
+int	ft_choose_method(t_data *data)
+{
+	char	*first;
+
+	first = NULL;
+	while (data)
+	{
+		if (data->type == 7)
+			return (0);
+		else if (!first && data->type == 0 && !ft_is_built_in(data->content))
+			return (0);
+		else if (!first && data->type == 0)
+			first = data->content;
+		data = data->next;
+	}
+	return (1);
+}
+
 int	ft_execute_chunk(t_data_chunk *chunk, char *envc[])
 {
 	t_data		*data;
@@ -257,8 +302,17 @@ int	ft_execute_chunk(t_data_chunk *chunk, char *envc[])
 		return (0);
 	while (data)
 	{
-		if (!ft_execute_a(&data, integers, hd, envc))
-			return (0);
+		if (ft_choose_method(data))
+		{
+			if (!ft_execute_b(&data, integers, hd, envc))
+				return (0);
+		}
+		else
+		{
+
+			if (!ft_execute_a(&data, integers, hd, envc))
+				return (0);
+		}
 	}
 	return (1);
 }

@@ -67,7 +67,6 @@ int	ft_export_variable(char *key)
 		if (!row[1])
 			return (free(row[0]), 0);
 	}
-	printf("%s=%s\n", row[0], row[1]);
 	if (!ft_addcopy_to_env(row[0], row[1], 2))
 		return (free(row[0]), free(row[1]), 0);
 	return (free(row[0]), free(row[1]), 1);

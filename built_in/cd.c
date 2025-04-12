@@ -40,6 +40,7 @@ int	ft_cd(char **arv)
 		ndir = ft_get_value(item, "OLDPWD");
 		if (!ndir)
 			return (ft_printf(2, "bash: cd: OLDPWD not set\n"), 1);
+		ft_printf(1, "%s\n", ndir);
 		dir = chdir(ndir);
 	}
 	else
