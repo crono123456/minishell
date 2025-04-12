@@ -65,7 +65,7 @@ static int	ft_get_from_type(int j, char *text
 		(*others)->hd++;
 	if ((*others)->hd > 16)
 		return ((ft_print_errors("maximum here-document count exceeded", 0),
-				ft_get_all(0, 0, 1), -1));
+				ft_get_all(0, 0, 1), 0));
 	if (!(*data) && ((*others)->type == 10
 			|| (*others)->type == 8 || (*others)->type == 7))
 		return ((ft_print_errors(text, 1), ft_get_all(0, 0, 1), -1));
