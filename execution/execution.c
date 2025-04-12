@@ -293,7 +293,7 @@ int	ft_choose_method(t_data *data)
 	return (1);
 }
 
-int	ft_execute_chunk(t_data_chunk *chunk, char *envc[])
+int	ft_execute_chunk(t_data_chunk *chunk, char *envc[], int (*executer)(t_data **, int [2][2], int [17], char *[]))
 {
 	t_data		*data;
 	int			hd[17];
@@ -307,10 +307,7 @@ int	ft_execute_chunk(t_data_chunk *chunk, char *envc[])
 		return (0);
 	while (data)
 	{
-		if (ft_choose_method(data))
-			res = ft_execute_b(&data, integers, hd, envc);
-		else
-			res = ft_execute_a(&data, integers, hd, envc);
+		res = executer(&data, integers, hd, envc);
 		if (!res)
 			return (0);
 		if (res == -1)
@@ -381,6 +378,8 @@ int	ft_execute_chunks(void)
 	char			**arge;
 	int				result;
 	t_data_chunk	*chunks;
+	int 			(*executer)(t_data **, int [2][2], int [17], char *[]);
+
 
 	chunks = (ft_get_collector())->chunks;
 	while (chunks)
@@ -393,7 +392,11 @@ int	ft_execute_chunks(void)
 				return (0);
 			if (!ft_add_parsing(chunks))
 				return (ft_free_str(arge), 0);
-			if (!ft_execute_chunk(chunks, arge))
+			if (ft_choose_method(chunks->chunk))
+				executer = ft_execute_b;
+			else
+				executer = ft_execute_a;
+			if (!ft_execute_chunk(chunks, arge, executer))
 				return (ft_free_str(arge), 0);
 			ft_free_str(arge);
 			if (!ft_get_exit(ft_envirement()))
