@@ -63,7 +63,7 @@ static int	ft_get_from_type(int j, char *text
 		return (ft_print_errors(&text[(*others)->i], 1),
 			ft_get_all(0, 0, 1), -1);
 	(*others)->type = (ft_get_type(text[(*others)->i], 0) * 2) + j;
-	if ((*others)->type = 4)
+	if ((*others)->type == 4)
 		(*others)->hd++;
 	if (!(*data) && ((*others)->type == 10
 			|| (*others)->type == 8 || (*others)->type == 7))
