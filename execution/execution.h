@@ -31,16 +31,21 @@ typedef struct s_command
 	int		to_close;
 	int		is_built_in;
 }			t_command;
-
+typedef struct s_child_process
+{
+	int	pid;
+	struct s_child_process	*next;
+}							t_child_process;
 /*A struct to collect data in one spot for easy deallocation*/
 typedef	struct s_collector
 {
 	t_data_chunk	*chunks;
+	t_child_process	*child_processes;
 }					t_collector;
 
 /*Adds a new chunk to the end of the chunks list*/
 int			ft_addchunk(t_data_chunk **chunks, t_data *start, t_data *finish, int type);
-void		ft_destroy_chunks(t_data_chunk *chunks);
+void		ft_destroy_chunks(t_data_chunk **chunks);
 
 int			ft_convert_to_chunks(t_data *data, t_data_chunk **chunks);
 int			ft_execute_chunks(void);
@@ -58,7 +63,13 @@ int			ft_openio(int io[2], int hd[17], t_data *data);
 int			ft_checkcmd(char	*cmd, char **path, char **result);
 
 t_collector	*ft_get_collector(void);
+void		ft_clean_collector(int degree);
 
 int			ft_is_built_in(char *cmd);
+
+int			ft_exit_status(int status);
+
+int			ft_add_new_child(t_child_process **children, int pid);
+void		ft_destroychildren(t_child_process **children);
 
 #endif

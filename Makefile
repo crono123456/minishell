@@ -44,7 +44,9 @@ FEXEC = execution/c_command.c \
 		execution/ft_in_and_out.c \
 		execution/ft_check_command.c \
 		execution/execution_utils_a.c \
-		execution/c_collector.c
+		execution/c_collector.c \
+		execution/ft_exit_status.c \
+		execution/ft_child_list.c
 
 FENV =	envirement/c_table.c \
 		envirement/c_table_utils.c \

@@ -8,16 +8,15 @@ int	ft_execute(t_data *data)
 	if (!ft_convert_to_chunks(data, &collector->chunks))
 		return (0);
 	if (!ft_execute_chunks())
-		return (ft_destroy_chunks(collector->chunks), 0);
-	ft_destroy_chunks(collector->chunks);
-	collector->chunks = NULL;
+		return (ft_destroy_chunks(&collector->chunks), 0);
+	ft_clean_collector(1);
 	return (1);
 }
 
 int	ft_treat_prompt(char *str)
 {
 	t_data		*data;
-	t_others 	*o;
+	t_others	*o;
 
 	if (!str)
 		return (ft_printf(1, "exit\n"), 0);
@@ -26,7 +25,7 @@ int	ft_treat_prompt(char *str)
 	if (!ft_get_comands(str, &data, ft_envirement(), &o))
 		return (0);
 	if (!data)
-		return (1);
+		return (ft_exit_status(2));
 	if (!ft_execute(data))
 		return (0);
 	ft_get_all(NULL, 0, 1);
@@ -50,7 +49,9 @@ int	ft_check_for_double_recursion(char *str)
 			lvl++;
 		else if (str[i] == ')')
 			lvl--;
-		if (!lvl && (str[i] == '|' || (str[i] == '|' && str[i + 1] == '|') || (str[i] == '&' && str[i + 1] == '&')))
+		if (!lvl && (str[i] == '|'
+				|| (str[i] == '|' && str[i + 1] == '|')
+				|| (str[i] == '&' && str[i + 1] == '&')))
 			issep = 1;
 		i++;
 	}
@@ -59,14 +60,11 @@ int	ft_check_for_double_recursion(char *str)
 
 int	ft_parenthesis(char *name)
 {
-	size_t	size;
-	char	*prompt;
-	t_collector	*collector;
+	size_t		size;
+	char		*prompt;
 
 	ft_get_all(NULL, 0, 1);
-	collector = ft_get_collector();
-	ft_destroy_chunks(collector->chunks);
-	collector->chunks = NULL;
+	ft_clean_collector(3);
 	size = ft_strlen_str(name, 0) - 2;
 	prompt = ft_strdup_str(&name[1], size);
 	if (!ft_check_for_double_recursion(prompt))

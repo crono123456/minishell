@@ -1,14 +1,14 @@
 #include "execution.h"
 
-void	ft_destroy_chunks(t_data_chunk *chunks)
+void	ft_destroy_chunks(t_data_chunk **chunks)
 {
 	t_data_chunk	*tmp;
 
-	while (chunks)
+	while (*chunks)
 	{
-		tmp = chunks->next;
-		free(chunks);
-		chunks = tmp;
+		tmp = (*chunks)->next;
+		free((*chunks));
+		(*chunks) = tmp;
 	}
 }
 

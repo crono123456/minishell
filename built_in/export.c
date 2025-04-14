@@ -1,6 +1,6 @@
 #include "built_in.h"
 
-size_t	ft_get_idetifiersize(char *key)
+static size_t	ft_get_idetifiersize(char *key)
 {
 	size_t	i;
 
@@ -14,27 +14,35 @@ size_t	ft_get_idetifiersize(char *key)
 	return (i);
 }
 
-int	ft_check_key(char *key)
+static int	ft_check_key(char *key)
 {
 	size_t	size;
 	size_t	i;
 
 	size = ft_get_idetifiersize(key);
 	if (key[size] == '+' && key[size + 1] != '=')
-	return (ft_printf(2, "bash: export: `"), write(2, key, ft_strlen_str(key, 0)), ft_printf(2, "': not a valid identifier\n"), 0);
+		return (ft_printf(2, "bash: export: `"),
+			write(2, key, ft_strlen_str(key, 0)),
+			ft_printf(2, "': not a valid identifier\n"), 0);
 	i = 0;
 	while (i < size)
 	{
 		if (i == 0 && (key[i] >= '0' && key[i] <= '9'))
-		return (ft_printf(2, "bash: export: `"), write(2, key, ft_strlen_str(key, 0)), ft_printf(2, "': not a valid identifier\n"), 0);
-		if (!((key[i] >= '0' && key[i] <= '9') || (key[i] >= 'A' && key[i] <= 'Z') || key[i] == '_' || (key[i] >= 'a' && key[i] <= 'z')))
-			return (ft_printf(2, "bash: export: `"), write(2, key, ft_strlen_str(key, 0)), ft_printf(2, "': not a valid identifier\n"), 0);
+			return (ft_printf(2, "bash: export: `"),
+				write(2, key, ft_strlen_str(key, 0)),
+				ft_printf(2, "': not a valid identifier\n"), 0);
+		if (!((key[i] >= '0' && key[i] <= '9')
+				|| (key[i] >= 'A' && key[i] <= 'Z') || key[i] == '_'
+				|| (key[i] >= 'a' && key[i] <= 'z')))
+			return (ft_printf(2, "bash: export: `"),
+				write(2, key, ft_strlen_str(key, 0)),
+				ft_printf(2, "': not a valid identifier\n"), 0);
 		i++;
 	}
 	return (1);
 }
 
-int	ft_export_variable(char *key)
+static int	ft_export_variable(char *key)
 {
 	char	*row[2];
 	char	*tmp;

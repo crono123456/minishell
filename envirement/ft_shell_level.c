@@ -68,7 +68,7 @@ int	ft_update_shell_lvl(t_table **env)
 		else if (nbr >= 999 && nbr < 2147483647)
 		{
 			value[0] = '1';
-			printf("minishell: warning: shell level (%ld)\
+			ft_printf(2, "minishell: warning: shell level (%ld)\
  too high, resetting to 1\n", nbr + 1);
 		}
 		else

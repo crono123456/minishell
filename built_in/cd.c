@@ -33,7 +33,6 @@ int	ft_cd(char **arv)
 		ndir = ft_get_value(item, "HOME");
 		if (!ndir)
 			return (ft_printf(2, "bash: cd: HOME not set\n"), 1);
-		dir = chdir(ndir);
 	}
 	else if (!ft_strcmp_str(arv[1], "-", 2))
 	{
@@ -41,10 +40,10 @@ int	ft_cd(char **arv)
 		if (!ndir)
 			return (ft_printf(2, "bash: cd: OLDPWD not set\n"), 1);
 		ft_printf(1, "%s\n", ndir);
-		dir = chdir(ndir);
 	}
 	else
-		dir = chdir(arv[1]);
+		ndir = arv[1];
+	dir = chdir(ndir);
 	if (ft_get_return(dir, pwd, arv[1]))
 		return (0);
 	return (1);

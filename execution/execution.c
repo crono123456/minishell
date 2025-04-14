@@ -146,6 +146,8 @@ int	ft_execute_in_child(t_command command)
 	close(command.out);
 	free(command.name);
 	free(command.argv);
+	if (!ft_add_new_child(&ft_get_collector()->child_processes, pid))
+		return (0);
 	return (1);
 }
 
@@ -224,6 +226,7 @@ int	ft_execute_b(t_data **data, int integers[2][2], int hd[17], char *envc[])
 	t_command	command;
 	int			*io;
 	int			*og_io;
+	int			exit_status;
 
 	og_io = integers[1];
 	io = integers[0];
@@ -236,9 +239,12 @@ int	ft_execute_b(t_data **data, int integers[2][2], int hd[17], char *envc[])
 		return (0);
 	if (!ft_redirect(io[0], 0) || !ft_redirect(io[1], 1))
 		return (close(io[0]), close(io[1]), 0);
-	if (ft_execute_built_in(command.name, command.argv) == -1)
-		return (0);
+	exit_status = ft_execute_built_in(command.name, command.argv, 0);
 	if (!ft_reset_io(og_io))
+		return (0);
+	if (exit_status == -1)
+		return (0);
+	if (!ft_exit_status(exit_status))
 		return (0);
 	return (1);
 }
@@ -293,7 +299,34 @@ int	ft_choose_method(t_data *data)
 	return (1);
 }
 
-int	ft_execute_chunk(t_data_chunk *chunk, char *envc[], int (*executer)(t_data **, int [2][2], int [17], char *[]))
+int	ft_get_exit(void)
+{
+	t_child_process	*child;
+	int				status;
+	int				exit_status;
+	
+	child = ft_get_collector()->child_processes;
+	while (child)
+	{
+		g_trigger = -1;
+		waitpid(child->pid, &status, 0);
+		if (WIFSIGNALED(status))
+		{
+			write(2, "\n", 1);
+			exit_status = g_trigger;
+		}
+		else
+			exit_status = WEXITSTATUS(status);
+		g_trigger = 0;
+		child = child->next;
+	}
+	ft_clean_collector(2);
+	if (!ft_exit_status(exit_status))
+		return (0);
+	return (1);
+}
+
+int	ft_execute_chunk(t_data_chunk *chunk, char *envc[], int (*executer)(t_data **, int [2][2], int [17], char *[]), int is_child)
 {
 	t_data		*data;
 	int			hd[17];
@@ -313,37 +346,10 @@ int	ft_execute_chunk(t_data_chunk *chunk, char *envc[], int (*executer)(t_data *
 		if (res == -1)
 			return (1);
 	}
-	return (1);
-}
-
-int	ft_get_exit()
-{
-	int		i;
-	int		rtn;
-	int		result;
-	char	str[4];
-	
-	i = 0;
-	rtn = wait(&i);
-	if (rtn == -1 && g_trigger > 0)
-		rtn = 0;
-	while (rtn != -1)
+	if (is_child)
 	{
-		if (rtn == 0)
-		{
-			write(0, "\n", 1);
-			result = 128 + g_trigger;
-			g_trigger = 0;
-			rtn = -1;
-		}
-		else
-			result = WEXITSTATUS(i);
-		ft_itoa(result, str, ft_nbrlen(result));
-		if (!ft_addcopy_to_env("?", str, 0))
+		if (!ft_get_exit())
 			return (0);
-		if (rtn != -1)
-			rtn = wait(&i);
-			
 	}
 	return (1);
 }
@@ -378,7 +384,6 @@ int	ft_execute_chunks(void)
 	char			**arge;
 	int				result;
 	t_data_chunk	*chunks;
-	int 			(*executer)(t_data **, int [2][2], int [17], char *[]);
 
 
 	chunks = (ft_get_collector())->chunks;
@@ -393,14 +398,12 @@ int	ft_execute_chunks(void)
 			if (!ft_add_parsing(chunks))
 				return (ft_free_str(arge), 0);
 			if (ft_choose_method(chunks->chunk))
-				executer = ft_execute_b;
+				result = ft_execute_chunk(chunks, arge, ft_execute_b, 0);
 			else
-				executer = ft_execute_a;
-			if (!ft_execute_chunk(chunks, arge, executer))
+				result = ft_execute_chunk(chunks, arge, ft_execute_a, 1);
+			if (!result)
 				return (ft_free_str(arge), 0);
 			ft_free_str(arge);
-			if (!ft_get_exit(ft_envirement()))
-				return (0);
 		}
 		chunks = chunks->next;
 	}
