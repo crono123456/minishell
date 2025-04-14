@@ -96,7 +96,6 @@ int	ft_join_with_string(t_others **others
 	n = (*others)->init->first - 1;
 	if (n < 0)
 		n = 0;
-	printf("str first == %c\n", str[((*others)->init)->first]);
 	size = (((*others)->init->i - 1) - ((*others)->init)->first);
 	((*others)->init)->string = ft_strdup(&str[((*others)->init)->first], size);
 	if (!((*others)->init)->string)
