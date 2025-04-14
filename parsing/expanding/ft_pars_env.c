@@ -107,7 +107,7 @@ int	ft_join_with_string(t_others **others
 		|| (ft_is_alpha(((*others)->init)->string[0])
 			&& ((*others)->init)->string[1]
 			&& !ft_special_chars(((*others)->init)->string[1]))
-		|| (*others)->init->i == 2)
+		|| !*rtn)
 		j = 0;
 	if (!ft_dont_expand(others, j, rtn))
 		return (0);
