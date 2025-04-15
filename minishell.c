@@ -4,10 +4,10 @@ int	g_trigger;
 
 void	ft_handler(int sig)
 {
-	if (sig == SIGQUIT)
-		return ;
 	if (g_trigger == -1)
 		return ((void)(g_trigger = 128 + sig));
+	if (sig == SIGQUIT)
+		return ;
 	if (g_trigger == -2)
 	{
 		rl_replace_line("", 0);

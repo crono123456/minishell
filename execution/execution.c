@@ -119,9 +119,9 @@ int	ft_execute_cmd(t_command command, int (*exec)(const char *, char * const *, 
 	if (!command.argv)
 		return (ft_clean_command(command), 0);
 	if (!command.name)
-		return (127);
+		return (g_trigger);
 	if (exec(command.name, command.argv, command.env) == -1)
-		return (ft_clean_command(command), 127);
+		return (ft_clean_command(command), g_trigger);
 	return (1);
 }
 

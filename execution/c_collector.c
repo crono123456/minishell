@@ -11,10 +11,11 @@ void	ft_clean_collector(int degree)
 {
 	t_collector *c;
 	c = ft_get_collector();
-	degree--;
-	if (degree > 1 || degree == 0)
-		ft_destroy_chunks(&c->chunks);
-	degree--;
-	if (degree > 2 || degree == 0)
+	if (degree - 2 >= 0)
+	{
 		ft_destroychildren(&c->child_processes);
+		degree -= 2;
+	}
+	if (degree - 1 >= 0)
+		ft_destroy_chunks(&c->chunks);
 }

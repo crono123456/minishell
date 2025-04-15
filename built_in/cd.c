@@ -3,10 +3,14 @@
 static int	ft_get_return(int dir, char *pwd, char *arv)
 {
 	t_table	*row;
+	char	*tmp;
 
 	if (dir == -1)
 		return (ft_printf(2, "cd: no such file or directory: %s\n", arv), 1);
-	if (!ft_addcopy_to_env("OLDPWD", ft_get_value(*ft_envirement(), "PWD"), 2))
+	tmp = ft_get_value(*ft_envirement(), "PWD");
+	if (!tmp)
+		tmp = "";
+	if (!ft_addcopy_to_env("OLDPWD", tmp, 2))
 		return (0);
 	if (!getcwd(pwd, PATH_MAX))
 		return (0);
