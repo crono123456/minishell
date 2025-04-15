@@ -89,7 +89,7 @@ char	*ft_strdup_e(char *str, size_t size, char c, size_t i)
 	j = 0;
 	l = ft_fill_dest(str, size, c);
 	dest = 0;
-	if (ft_get_all((void **)&dest, (size - l + 1), 0) == 0)
+	if (ft_get_all((void **)&dest, (size - l + 2), 0) == 0)
 		return (0);
 	l = 0;
 	l += ft_skip_space(str);
