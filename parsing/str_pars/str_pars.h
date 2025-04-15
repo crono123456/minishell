@@ -34,7 +34,7 @@ int		ft_space_in(char *str, size_t i, char c);
 int		ft_get(t_others **others, char *text, t_data **data, int j);
 char	*ft_remove_token(char *str, int i, int j);
 size_t	ft_strlen(const char *str);
-int		ft_strdup_env(char *str, size_t size, size_t i, char **dest);
+int		ft_strdup_env(char *str, size_t size, size_t i, char **dest, int boo);
 char	*ft_strdup(char *str, size_t size);
 int		ft_get_string(t_data **data, char *text, t_others **others);
 char	ft_get_rv(char chr);

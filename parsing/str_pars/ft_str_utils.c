@@ -30,7 +30,7 @@ size_t	ft_strlen(const char *str)
 	return (i);
 }
 
-int	ft_strdup_env(char *str, size_t size, size_t i, char **dest)
+int	ft_strdup_env(char *str, size_t size, size_t i, char **dest, int boo)
 {
 	int	n;
 
@@ -43,7 +43,7 @@ int	ft_strdup_env(char *str, size_t size, size_t i, char **dest)
 	{
 		if (str[i] >= '0' && str[i] <= '9')
 			n++;
-		if (!ft_alpha_num(str[i]) || n == 2)
+		if (boo % 2 == 0 && (!ft_alpha_num(str[i]) || n == 2))
 			break ;
 		(*dest)[i] = str[i];
 		i++;

@@ -8,7 +8,7 @@ static int	ft_get_result(char *text, t_others **others
 	int		l;
 
 	l = 0;
-	j = ft_get_size_result(text, others);
+	j = ft_get_size_result(text, others, (*others)->init->boo, 0);
 	if (j == -1)
 		return (-1);
 	while (str[l] && l < ((*others)->init)->i + 1)
@@ -17,7 +17,7 @@ static int	ft_get_result(char *text, t_others **others
 		&& (!str[l]
 			|| !ft_strcmp_pars(&str[l])) && j != 0)
 		(*others)->init->i--;
-	n = ft_strdup_env(text, j, 0, result);
+	n = ft_strdup_env(text, j, 0, result, (*others)->init->boo);
 	if (!n)
 		return (0);
 	else if (n == -1)
@@ -33,6 +33,7 @@ static int	ft_get_text(char *str, t_others **others, char **text, char **dest)
 	int		l;
 	char	*result;
 
+	result = 0;
 	b = ft_special_chars(str[((*others)->init)->i]);
 	if ((((*others)->init->end + 1) % 2 != 0
 			&& (!str[((*others)->init)->i] || b != 0)))
