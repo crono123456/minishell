@@ -1,5 +1,23 @@
 #include "str_pars.h"
 
+int	ft_num_qout(char *str, char c)
+{
+	int	i;
+	int	n;
+
+	i = 0;
+	n = 0;
+	if (c != '\'' && c != '"')
+		return (1);
+	while (str[i])
+	{
+		if (ft_get_qout(str[i]) != 0 && str[i] != '(' && str[i] != ')')
+			n++;
+		i++;
+	}
+	return (n);
+}
+
 size_t	ft_strlen(const char *str)
 {
 	size_t	i;
@@ -14,18 +32,20 @@ size_t	ft_strlen(const char *str)
 
 int	ft_strdup_env(char *str, size_t size, size_t i, char **dest)
 {
-	int		j;
+	int	n;
 
-	j = 0;
+	n = 0;
 	if (!str)
 		return (0);
 	if (!ft_get_all((void **)dest, (size + 1), 0))
 		return (0);
-	while (str[i + j] && i < size)
+	while (str[i] && i < size)
 	{
-		if (!ft_is_alpha(str[i + j]))
+		if (str[i] >= '0' && str[i] <= '9')
+			n++;
+		if (!ft_alpha_num(str[i]) || n == 2)
 			break ;
-		(*dest)[i] = str[i + j];
+		(*dest)[i] = str[i];
 		i++;
 	}
 	(*dest)[i] = 0;

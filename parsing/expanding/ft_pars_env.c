@@ -35,13 +35,14 @@ static int	ft_get_text(char *str, t_others **others, char **text, char **dest)
 
 	b = ft_special_chars(str[((*others)->init)->i]);
 	if ((((*others)->init->end + 1) % 2 != 0
-			&& (!str[((*others)->init)->i] || b != 0))
-		|| ((*others)->init->boo % 2 != 0
-			&& (*others)->init->boo != 0))
+			&& (!str[((*others)->init)->i] || b != 0)))
 	{
-		*dest = ft_join_with_char("$", b);
-		if (!*dest)
-			return (0);
+		if (ft_num_qout(&str[((*others)->init)->i], b) % 2 != 0)
+		{
+			*dest = ft_join_with_char("$", b);
+			if (!*dest)
+				return (0);
+		}
 	}
 	l = ft_get_result(&str[(*others)->init->i], others, str, &result);
 	if (l == 0)
@@ -101,10 +102,10 @@ int	ft_join_with_string(t_others **others
 	if (!((*others)->init)->string)
 		return (0);
 	if (((str[n]) != '$'
-			&& !ft_is_alpha(((*others)->init)->string[0]))
+			&& !ft_alpha_num(((*others)->init)->string[0]))
 		|| ((((*others)->init)->end + 1) % 2 == 0
-			&& !ft_is_alpha(((*others)->init)->string[0]))
-		|| (ft_is_alpha(((*others)->init)->string[0])
+			&& !ft_alpha_num(((*others)->init)->string[0]))
+		|| (ft_alpha_num(((*others)->init)->string[0])
 			&& ((*others)->init)->string[1]
 			&& !ft_special_chars(((*others)->init)->string[1]))
 		|| !*rtn)

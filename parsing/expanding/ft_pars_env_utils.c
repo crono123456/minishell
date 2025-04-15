@@ -3,12 +3,19 @@
 int	ft_get_size_result(char *text, t_others **others)
 {
 	int	j;
+	int	n;
 
 	j = 0;
+	n = 0;
 	if (text[0] == '(' || text[0] == ')')
 		return (-1);
-	while (text[j] && ft_is_alpha(text[j]))
+	while (text[j] && ft_alpha_num(text[j]))
 	{
+		if (text[j] >= '0' && text[j] <= '9')
+		{
+			if (n++ != 0)
+				break ;
+		}
 		j++;
 		((*others)->init)->i++;
 	}

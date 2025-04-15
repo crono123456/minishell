@@ -23,7 +23,7 @@ char	ft_special_chars(char c)
 	int		i;
 
 	i = 0;
-	str = "+/=.,%^~:};']\\";
+	str = "+/=.,%^~:};']\\ \"";
 	while (str[i])
 	{
 		if (str[i] == c)
@@ -36,6 +36,14 @@ char	ft_special_chars(char c)
 int	check_node_count(int type)
 {
 	return (type == 8 || type == 10 || type == 7);
+}
+
+int	ft_alpha_num(char c)
+{
+	return (((c >= 'a' && c <= 'z')
+			|| (c >= 'A' && c <= 'Z')
+			|| c == '_' || (c >= '0' && c <= '9'))
+	);
 }
 
 int	ft_is_alpha(char c)

@@ -4,8 +4,7 @@
 # include "../parsing.h"
 # include "../expanding/expanding.h"
 
-// int 	ft_exit(t_data *data);
-// int 	ft_echo(t_data **data);
+int		ft_num_qout(char *str, char c);
 t_data	*ft_get_last(t_data *data);
 int		ft_check(char *text);
 int		ft_is_it_in(char *str, char c);
