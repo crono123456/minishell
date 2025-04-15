@@ -14,6 +14,8 @@ int	ft_check_flag(char flag, char **argv, char ***setargv)
 		if (*current != '-')
 			return (*setargv = &argv[i], rtn);
 		current++;
+		if (!*current)
+			return (*setargv = &argv[i], rtn);
 		while (*current && *current == flag)
 			current++;
 		if (*current)
