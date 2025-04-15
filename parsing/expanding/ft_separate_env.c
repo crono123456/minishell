@@ -11,7 +11,8 @@ static void	ft_get_end(size_t *first, size_t *i, char *rtn, char c)
 		c = ft_get_qout(rtn[(*i)]);
 		if (c != '\0')
 		{
-			position = ft_get_position(&rtn[++(*i)], c, 0);
+			++(*i);
+			position = ft_get_position(&rtn[*i], c, *i, rtn);
 			while (rtn[(*i)] && position > 0)
 			{
 				(*i)++;

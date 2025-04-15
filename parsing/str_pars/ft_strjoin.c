@@ -8,11 +8,19 @@ char	ft_get_rv(char chr)
 		return ('(');
 	return (0);
 }
-
-int	ft_get_position(char *text, char c, int i)
+int	ft_get_position(char *text, char c, size_t l, char *str)
 {
+	size_t	i;
+	size_t	n;
+
+	i = 0;
+	n = 0;
+	if (l >= 2)
+		n = 2;
 	if (c == ')')
 	{
+		if (n != 0 && ft_is_alpha(str[l - n]))
+			return (-1);
 		if (ft_get_p(text, 0, 0, 0) == -1)
 			return (-1);
 		else
