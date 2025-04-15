@@ -111,7 +111,8 @@ int	ft_redirect(int new_fd, int og_fd)
 
 int	ft_execute_cmd(t_command command, int (*exec)(const char *, char * const *, char * const *))
 {
-	close(command.to_close);
+	if (command.to_close >= 0)
+		close(command.to_close);
 	if (command.in == -1 || command.out == -1)
 		return (close(command.in), close(command.out), ft_clean_command(command), 1);
 	if (!ft_redirect(command.in, 0) || !ft_redirect(command.out, 1))
@@ -304,17 +305,16 @@ int	ft_get_exit(void)
 	t_child_process	*child;
 	int				status;
 	int				exit_status;
+	int				received;
 	
+	received = 0;
 	child = ft_get_collector()->child_processes;
 	while (child)
 	{
 		g_trigger = -1;
 		waitpid(child->pid, &status, 0);
-		if (WIFSIGNALED(status))
-		{
-			write(2, "\n", 1);
-			exit_status = g_trigger;
-		}
+		if (!received && WIFSIGNALED(status))
+			(write(2, "\n", 1), received = 1, exit_status = g_trigger);
 		else
 			exit_status = WEXITSTATUS(status);
 		g_trigger = 0;

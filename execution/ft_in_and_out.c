@@ -1,5 +1,29 @@
 #include "execution.h"
 
+int	ft_open(char *file, int flag, int permition, int check)
+{
+	int	fd;
+	int	is_dir;
+	int	to_create;
+
+	is_dir = 0;
+	to_create = 0;
+	if (check != R_OK && ft_isdir(file))
+		return (ft_printf(2, "minishell: %s: Is a directory\n", file), -1);
+	else if (check == R_OK && ft_isdir(file))
+		is_dir = 1;
+	if (check != W_OK && !is_dir && access(file, F_OK) == -1)
+		return (ft_printf(2, "minishell: %s: No such file or directory\n", file), -1);
+	else if (check == W_OK && access(file, F_OK) == -1)
+		to_create = 1;
+	if (!to_create && access(file, check) == -1)
+		return (ft_printf(2, "minishell: %s: Permission denied\n", file), -1);
+	fd = open(file, flag, permition);
+	if (fd == -1 && check == W_OK)
+		return (ft_printf(2, "minishell: %s: No such file or directory\n", file), -1);
+	return (fd);
+}
+
 int	ft_openin(char *file, int isdoc, int *in, int hd)
 {
 	int		fd;
@@ -9,9 +33,7 @@ int	ft_openin(char *file, int isdoc, int *in, int hd)
 	if (isdoc)
 		fd = hd;
 	else
-		fd = open(file, O_RDONLY);
-	if (fd == -1)
-		ft_printf(2, "minishell: %s: No such file or directory\n", file);
+		fd = ft_open(file, O_RDONLY, 0, R_OK);
 	return (*in = fd, 1);
 }
 
@@ -20,13 +42,11 @@ int	ft_openout(char *file, int isappend, int *out)
 	if (*out >= 0)
 		close(*out);
 	if (isappend)
-		*out = open(file, O_WRONLY | O_CREAT | O_APPEND,
-				S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
+		*out = ft_open(file, O_WRONLY | O_CREAT | O_APPEND,
+				S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH, W_OK);
 	else
-		*out = open(file, O_WRONLY | O_CREAT | O_TRUNC,
-				S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
-	if (*out == -1)
-		ft_printf(2, "minishell: %s: No such file or directory\n", file);
+		*out = ft_open(file, O_WRONLY | O_CREAT | O_TRUNC,
+				S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH, W_OK);
 	return (1);
 }
 
@@ -53,7 +73,7 @@ int	ft_openio(int io[2], int hd[17], t_data *data)
 			res = ft_openout(data->content, data->type - 5, &io[1]);
 		if (!res)
 			return (0);
-		if (io[0] == -1)
+		if (io[0] == -1 || io[1] == -1)
 			return (1);
 		data = data->next;
 	}

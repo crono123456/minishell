@@ -2,7 +2,7 @@
 
 extern int	g_trigger;
 
-static int	ft_isdir(char *dir)
+int	ft_isdir(char *dir)
 {
 	struct stat	s;
 

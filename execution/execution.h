@@ -72,4 +72,6 @@ int			ft_exit_status(int status);
 int			ft_add_new_child(t_child_process **children, int pid);
 void		ft_destroychildren(t_child_process **children);
 
+int			ft_isdir(char *dir);
+
 #endif
