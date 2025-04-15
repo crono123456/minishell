@@ -23,7 +23,7 @@ char	ft_special_chars(char c)
 	int		i;
 
 	i = 0;
-	str = "+/=.,%^~:};']\\ \"";
+	str = "+/=.,%^~:};']\\";
 	while (str[i])
 	{
 		if (str[i] == c)
