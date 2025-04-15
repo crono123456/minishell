@@ -13,13 +13,10 @@ static int	ft_get_result(char *text, t_others **others
 		return (-1);
 	while (str[l] && l < ((*others)->init)->i + 1)
 		l++;
-	// if (!ft_is_alpha(str[((*others)->init)->i])
-	// 	&& (!str[l]
-	// 		|| !ft_strcmp_pars(&str[l])) && j != 0)
-	// 	(*others)->init->i--;
-
-
-	//ft_join with char
+	if (!ft_is_alpha(str[((*others)->init)->i])
+		&& (!str[l]
+			|| !ft_strcmp_pars(&str[l])) && j != 0)
+		(*others)->init->i--;
 	n = ft_strdup_env(text, j, 0, result);
 	if (!n)
 		return (0);
