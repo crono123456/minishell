@@ -14,6 +14,8 @@ int	ft_get_size_result(char *text, t_others **others, int boo, int n)
 			j++;
 			((*others)->init)->i++;
 		}
+		if (text[j] && text[j + 1] && text[j + 1] == '$')
+			j--;
 		return (j);
 	}
 	while (text[j] && ft_alpha_num(text[j]))

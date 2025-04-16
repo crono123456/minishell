@@ -15,9 +15,9 @@ static int	ft_get_result(char *text, t_others **others
 		return (-1);
 	while (str[l] && l < ((*others)->init)->i + 1)
 		l++;
-	if (!ft_is_alpha(str[((*others)->init)->i])
-		&& (!str[l]
-			|| !ft_strcmp_pars(&str[l])) && j != 0)
+	if ((!ft_is_alpha(str[((*others)->init)->i])
+		&& (!str[l] 
+			|| !ft_strcmp_pars(&str[l])) && j != 0))
 		(*others)->init->i--;
 	n = ft_strdup_env(text, j, 0, result, (*others)->init->boo);
 	if (!n)
@@ -57,6 +57,7 @@ static int	ft_get_text(char *str, t_others **others, char **text, char **dest)
 		*text = ft_get_value((*others)->item, result);
 	else
 		*text = result;
+	(*others)->init->boo = 0;
 	return (1);
 }
 
