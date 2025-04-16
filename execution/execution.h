@@ -41,6 +41,8 @@ typedef	struct s_collector
 {
 	t_data_chunk	*chunks;
 	t_child_process	*child_processes;
+	int				here_doc[17];
+	char			*tmp_files[17];
 }					t_collector;
 
 /*Adds a new chunk to the end of the chunks list*/
@@ -57,9 +59,9 @@ void		ft_clean_command(t_command	command);
 
 int			ft_get_next_line(int fd, char **line);
 
-int			ft_here_doc(char *limitter, int *in, t_table *env, size_t i);
+int			ft_here_doc(char *limitter, int *in, char **tmp, size_t i);
 
-int			ft_openio(int io[2], int hd[17], t_data *data);
+int			ft_openio(int io[2], t_data *data);
 int			ft_checkcmd(char	*cmd, char **path, char **result);
 
 t_collector	*ft_get_collector(void);
@@ -73,5 +75,7 @@ int			ft_add_new_child(t_child_process **children, int pid);
 void		ft_destroychildren(t_child_process **children);
 
 int			ft_isdir(char *dir);
+
+void		ft_free_int();
 
 #endif

@@ -2,17 +2,25 @@
 
 extern int	g_trigger;
 
-void	ft_free_int(int array[17])
+void	ft_free_int()
 {
-	size_t	i;
-
+	t_collector	*c;
+	int			*hd_fd;
+	char		**hd_tmp;
+	size_t		i;
+	
+	c = ft_get_collector();
+	hd_fd = c->here_doc;
+	hd_tmp = c->tmp_files;
 	i = 0;
-	if (!array)
-		return ;
-	while (array[i] != -1)
+	while (hd_fd[i] != -1)
 	{
-		if (array[i] >= 0)
-			close(array[i]);
+		if (hd_fd[i] >= 0)
+			close(hd_fd[i]);
+		hd_fd[i] = -2;
+		unlink(hd_tmp[i]);
+		free(hd_tmp[i]);
+		hd_tmp[i] = NULL;
 		i++;
 	}
 }
@@ -172,17 +180,22 @@ size_t	ft_herdoclen(t_data *data)
 	return (i);
 }
 
-int	ft_open_herdocs(t_data *data, int hd[17], t_table	*env)
+int	ft_open_herdocs(t_data *data)
 {
 	size_t	i;
+	int		*hd;
+	char	**hd_name;
 
 	i = 0;
+	hd = ft_get_collector()->here_doc;
+	hd_name = ft_get_collector()->tmp_files;
 	while (data)
 	{
 		if (data->type == 4)
 		{
-			if (!ft_here_doc(data->content, &hd[i], env, i + 1))
-				return (ft_free_int(hd), 0);
+			hd_name[i + 1] = NULL;
+			if (!ft_here_doc(data->content, &hd[i], &hd_name[i], i))
+				return (ft_free_int(), 0);
 			i++;
 		}
 		data = data->next;
@@ -222,7 +235,7 @@ int	ft_reset_io(int og_io[2])
 	return (close(og_io[1]), 1);
 }
 
-int	ft_execute_b(t_data **data, int integers[2][2], int hd[17], char *envc[])
+int	ft_execute_b(t_data **data, int integers[2][2], char *envc[])
 {
 	t_command	command;
 	int			*io;
@@ -231,7 +244,7 @@ int	ft_execute_b(t_data **data, int integers[2][2], int hd[17], char *envc[])
 
 	og_io = integers[1];
 	io = integers[0];
-	if (!ft_openio(io, hd, *data))
+	if (!ft_openio(io, *data))
 			return (0);
 	if (!ft_get_to_pipe(&command, data, ft_get_value(*ft_envirement(), "PATH"), envc))
 		return (0);
@@ -250,7 +263,7 @@ int	ft_execute_b(t_data **data, int integers[2][2], int hd[17], char *envc[])
 	return (1);
 }
 
-int	ft_execute_a(t_data **data, int integers[2][2], int hd[17], char *envc[])
+int	ft_execute_a(t_data **data, int integers[2][2], char *envc[])
 {
 	t_command	command;
 	int			*io;
@@ -258,7 +271,7 @@ int	ft_execute_a(t_data **data, int integers[2][2], int hd[17], char *envc[])
 
 	io = integers[0];
 	p = integers[1];
-	if (!ft_openio(io, hd, *data))
+	if (!ft_openio(io, *data))
 			return (0);
 	if (io[0] == -1)
 		return (-1);
@@ -326,30 +339,30 @@ int	ft_get_exit(void)
 	return (1);
 }
 
-int	ft_execute_chunk(t_data_chunk *chunk, char *envc[], int (*executer)(t_data **, int [2][2], int [17], char *[]), int is_child)
+int	ft_execute_chunk(t_data_chunk *chunk, char *envc[], int (*executer)(t_data **, int [2][2], char *[]), int is_child)
 {
 	t_data		*data;
-	int			hd[17];
 	int			integers[2][2];
 	int			res;
 
 	data = chunk->chunk;
 	ft_init_fd(integers[0]);
 	ft_init_fd(integers[1]);
-	if (!ft_open_herdocs(data, hd, *ft_envirement()))
+	if (!ft_open_herdocs(data))
 		return (0);
 	while (data)
 	{
-		res = executer(&data, integers, hd, envc);
+		res = executer(&data, integers, envc);
 		if (!res)
 			return (0);
 		if (res == -1)
 			return (1);
 	}
+	ft_clean_collector(4);
 	if (is_child)
 	{
 		if (!ft_get_exit())
-			return (0);
+		return (0);
 	}
 	return (1);
 }

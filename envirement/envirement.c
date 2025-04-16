@@ -48,7 +48,7 @@ char	*ft_setup_pso(char *dir)
 	return (dir);
 }
 
-int	ft_get_prompt()
+int	ft_get_prompt(void)
 {
 	char	*pwd;
 	size_t	size;

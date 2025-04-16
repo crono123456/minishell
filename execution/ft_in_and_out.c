@@ -50,21 +50,23 @@ int	ft_openout(char *file, int isappend, int *out)
 	return (1);
 }
 
-int	ft_openio(int io[2], int hd[17], t_data *data)
+int	ft_openio(int io[2], t_data *data)
 {
-	int res;
-	size_t	i;
+	int 		res;
+	t_collector	*c;
+	size_t		i;
 
-	i = 0;
-	while (hd[i] == -2)
-		i++;
 	res = 1;
+	c = ft_get_collector();
+	i = 0;
+	while ((c->here_doc)[i] == -2)
+		i++;
 	while (data && data->type != 7)
 	{
 		if (data->type == 4)
 		{
-			res = ft_openin(data->content, data->type - 3, &io[0], hd[i]);
-			hd[i] = -2;
+			res = ft_openin(data->content, data->type - 3, &io[0], (c->here_doc)[i]);
+			(c->here_doc)[i] = -2;
 			i++;
 		}
 		else if (data->type == 3)

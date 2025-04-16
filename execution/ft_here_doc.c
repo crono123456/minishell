@@ -40,7 +40,7 @@ long	ft_expand(t_table *env, int fd, char *line)
 	return (skip);
 }
 
-int	ft_write_and_expand(t_table *env, int fd, char *line)
+int	ft_write_and_expand(t_table *env, int fd, char *line, int expand)
 {
 	size_t	i;
 	long	skip;
@@ -48,7 +48,7 @@ int	ft_write_and_expand(t_table *env, int fd, char *line)
 	i = 0;
 	while (line[i])
 	{
-		if (line[i] == '$')
+		if (expand && line[i] == '$')
 		{
 			skip = ft_expand(env, fd, &line[i + 1]);
 			if (skip == -1)
@@ -59,59 +59,59 @@ int	ft_write_and_expand(t_table *env, int fd, char *line)
 			write(fd, &line[i], 1);
 		i++;
 	}
+	write(fd, "\n", 1);
 	return (1);
 }
 
-static size_t	ft_getlen(char *line, char *file)
+int	ft_remove_quotes(char **limitter)
 {
-	size_t	i;
-	size_t	j;
-
-	i = ft_strlen_str(line, '\n');
-	j = ft_strlen_str(file, 0);
-	if (i >= j)
-		return (i);
-	return (j);
-}
-
-int	ft_open_tmp_file(int fd[2], size_t i)
-{
-	char	number[11];
-	char	*file;
 	size_t	size;
 
-	size = ft_nbrlen(i);
-	ft_itoa(i, number, size);
-	file = ft_strjoin_str("/tmp/minishell_heredoc", number, 22, size);
-	if (!file)
-		return (0);
-	fd[1] = open(file, O_RDWR | O_CREAT | O_TRUNC, 0666);
-	if (fd[1] == -1)
-		return (free(file), 0);
-	fd[0] = open(file, O_RDONLY);
-	if (fd[0] == -1)
-		return (close(fd[1]), free(file), 0);
-	return (free(file), 1);
+	size = ft_strlen_str(*limitter, 0);
+	if (!ft_strchr_str(*limitter, size, '"') && !ft_strchr_str(*limitter, size, '\''))
+		return (1);
+	if (!ft_strdup_str_env(*limitter, size, 0, limitter))
+		return (-1);
+	return (0);
 }
 
-int	ft_here_doc(char *limitter, int *in, t_table *env, size_t i)
+int	ft_open_tmp_file(int fd[2], char **tmp, size_t i)
+{
+	char	number[11];
+	size_t	size;
+
+	size = ft_nbrlen(i + 1);
+	ft_itoa(i + 1, number, size);
+	*tmp = ft_strjoin_str("/tmp/minishell_heredoc", number, 22, size);
+	if (!*tmp)
+		return (0);
+	fd[1] = open(*tmp, O_RDWR | O_CREAT | O_TRUNC, 0644);
+	if (fd[1] == -1)
+		return (0);
+	fd[0] = open(*tmp, O_RDONLY);
+	if (fd[0] == -1)
+		return (close(fd[1]), 0);
+	return (1);
+}
+
+int	ft_here_doc(char *limitter, int *in, char **tmp, size_t i)
 {
 	int		fd[2];
 	char	*line;
+	int		expand;
 
-	if (!ft_open_tmp_file(fd, i))
+	expand = ft_remove_quotes(&limitter);
+	if (expand == -1)
 		return (*in = -1, 0);
-	write(1, "> ", 2);
-	if (!ft_get_next_line(0, &line))
-		return (close(fd[0]), close(fd[1]), *in = -1, 0);
-	while (line && ft_strcmp_str(line, limitter, ft_getlen(line, limitter)))
+	if (!ft_open_tmp_file(fd, tmp, i))
+		return (*in = -1, 0);
+	line = readline("> ");
+	while (line && ft_strcmp_str(line, limitter, ft_strlen_str(line, 0) + 1))
 	{
-		if (!ft_write_and_expand(env, fd[1], line))
+		if (!ft_write_and_expand(*ft_envirement(), fd[1], line, expand))
 			return (free(line), close(fd[0]), close(fd[1]), *in = -1, 0);
 		free(line);
-		write(1, "> ", 2);
-		if (!ft_get_next_line(0, &line))
-			return (close(fd[0]), close(fd[1]), *in = -1, 0);
+		line = readline("> ");
 	}
 	return (free(line), close(fd[1]), *in = fd[0], 1);
 }
