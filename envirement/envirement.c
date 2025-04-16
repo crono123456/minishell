@@ -94,7 +94,7 @@ int	ft_adddefault(t_table **env, char *name)
 		return (0);
 	if (!ft_addcopy_to_env("OLDPWD", "", 1))
 		return (0);
-	if (!ft_get_prompt(*env))
+	if (!ft_get_prompt())
 		return (0);
 	return (1);
 }
