@@ -1,6 +1,6 @@
 #include "str_pars.h"
 
-int	ft_num_qout(char *str, char c)
+int	ft_num_qout(char *str, char c, int boo)
 {
 	int	i;
 	int	n;
@@ -9,9 +9,13 @@ int	ft_num_qout(char *str, char c)
 	n = 0;
 	if (c != '\'' && c != '"')
 		return (1);
+	if (boo % 2 != 0)
+		c = '\'';
+	else
+		c = '"';
 	while (str[i])
 	{
-		if (ft_get_qout(str[i]) != 0 && str[i] != '(' && str[i] != ')')
+		if (str[i] == c)
 			n++;
 		i++;
 	}
@@ -41,9 +45,8 @@ int	ft_strdup_env(char *str, size_t size, size_t i, char **dest, int boo)
 		return (0);
 	if (boo % 2 != 0)
 		size++;
-	if (!ft_get_all((void **)dest, (size-- + 1), 0))
+	if (!ft_get_all((void **)dest, (size + 1), 0))
 		return (0);
-
 	while (str[i] && i < size)
 	{
 		if (str[i] >= '0' && str[i] <= '9' && i == 0)
