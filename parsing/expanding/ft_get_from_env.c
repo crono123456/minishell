@@ -126,6 +126,5 @@ int	ft_get_env(char *str, t_others **others, char **rtn, size_t j)
 	ft_re_init(&(*others)->init);
 	if (!*rtn[0])
 		return (5);
-	printf("rtn %s\n", *rtn);
 	return (1);
 }

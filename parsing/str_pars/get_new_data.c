@@ -47,12 +47,19 @@ int	ft_apply_expanding_new(t_data *l, t_data **befor, t_data *after, t_data **da
 	t_others	*nothers;
 	t_data		*ndata;
 	char		*content;
+	int			n;
 
+	n = 0;
 	if (!ft_mstru_new(&ndata, &nothers, &l))
 		return (0);
 	content = l->content;
 	if (ft_space_in(content, 0, 0))
 	{
+		if (*befor)
+		{
+			if (!ft_strcmp_str("export", (*befor)->content, ft_strlen((*befor)->content)))
+				n = 1;
+		}
 		if (!ft_separate_env(content, &ndata, &nothers, 0))
 			return (0);
 		if (!ft_add_between_new(befor, after, ndata, data))
