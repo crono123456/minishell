@@ -33,22 +33,29 @@ size_t	ft_strlen(const char *str)
 int	ft_strdup_env(char *str, size_t size, size_t i, char **dest, int boo)
 {
 	int	n;
+	int	j;
 
 	n = 0;
+	j = 0;
 	if (!str)
 		return (0);
-	if (!ft_get_all((void **)dest, (size + 1), 0))
+	if (boo % 2 != 0)
+		size++;
+	if (!ft_get_all((void **)dest, (size-- + 1), 0))
 		return (0);
+
 	while (str[i] && i < size)
 	{
-		if (str[i] >= '0' && str[i] <= '9')
+		if (str[i] >= '0' && str[i] <= '9' && i == 0)
 			n++;
-		if (boo % 2 == 0 && (!ft_alpha_num(str[i]) || n == 2))
+		if (boo % 2 == 0 && !ft_alpha_num(str[i]))
 			break ;
-		(*dest)[i] = str[i];
+		(*dest)[j++] = str[i];
 		i++;
+		if (n != 0)
+			break ;
 	}
-	(*dest)[i] = 0;
+	(*dest)[j] = 0;
 	return (1);
 }
 

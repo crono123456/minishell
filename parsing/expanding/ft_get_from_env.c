@@ -58,7 +58,6 @@ static int	ft_get_env_help(t_others **others, char *str, char **rtn, int j)
 		((*others)->init)->i++;
 		((*others)->init)->end++;
 	}
-	// ft_get_boo(others, str, 0);
 	j = ft_get_rtn(others, str, rtn);
 	if (j == 0)
 		return (0);

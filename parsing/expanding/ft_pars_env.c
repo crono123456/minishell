@@ -8,6 +8,8 @@ static int	ft_get_result(char *text, t_others **others
 	int		l;
 
 	l = 0;
+	if ((*others)->init->boo % 2 != 0)
+	text = &str[((*others)->init)->i - 1];
 	j = ft_get_size_result(text, others, (*others)->init->boo, 0);
 	if (j == -1)
 		return (-1);
@@ -38,7 +40,8 @@ static int	ft_get_text(char *str, t_others **others, char **text, char **dest)
 	if ((((*others)->init->end + 1) % 2 != 0
 			&& (!str[((*others)->init)->i] || b != 0)))
 	{
-		if (ft_num_qout(&str[((*others)->init)->i], b) % 2 != 0)
+		if (ft_num_qout(&str[((*others)->init)->i], b) % 2 != 0
+				&& ((*others)->init)->boo % 2 == 0)
 		{
 			*dest = ft_join_with_char("$", b);
 			if (!*dest)
@@ -54,6 +57,7 @@ static int	ft_get_text(char *str, t_others **others, char **text, char **dest)
 		*text = ft_get_value((*others)->item, result);
 	else
 		*text = result;
+	(*others)->init->boo = 0;
 	return (1);
 }
 
