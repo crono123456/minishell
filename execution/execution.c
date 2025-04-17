@@ -77,8 +77,10 @@ int	ft_get_to_pipe(t_command *command, t_data **data, char	*p, char **env)
 	if (!ft_get_argv(data, &argv))
 		return (0);
 	path = NULL;
-	if (argv && p)
+	if (argv)
 	{
+		if (!p)
+			p = ".";
 		path = ft_split_str(p, ':', "/");
 		if (!path)
 			return (free(argv), 1);
@@ -326,7 +328,7 @@ int	ft_get_exit(void)
 	{
 		g_trigger = -1;
 		waitpid(child->pid, &status, 0);
-		if (!received && WIFSIGNALED(status))
+		if (!received && WIFSIGNALED(status) && g_trigger != -1)
 			(write(2, "\n", 1), received = 1, exit_status = g_trigger);
 		else
 			exit_status = WEXITSTATUS(status);
@@ -362,7 +364,7 @@ int	ft_execute_chunk(t_data_chunk *chunk, char *envc[], int (*executer)(t_data *
 	if (is_child)
 	{
 		if (!ft_get_exit())
-		return (0);
+			return (0);
 	}
 	return (1);
 }
@@ -395,14 +397,14 @@ int	ft_add_parsing(t_data_chunk *chunc)
 int	ft_execute_chunks(void)
 {
 	char			**arge;
-	int				result;
+	long			result;
 	t_data_chunk	*chunks;
 
 
 	chunks = (ft_get_collector())->chunks;
 	while (chunks)
 	{
-		result = ft_atol(ft_get_value(*ft_envirement(), "?"));
+		ft_stol_ptr(ft_get_value(*ft_envirement(), "?"), &result);
 		if (chunks->type == -1 || (!chunks->type && result) || (chunks->type && !result))
 		{
 			arge = ft_get_argenv(*ft_envirement());

@@ -15,10 +15,10 @@ int	ft_isnbr(char *str)
 	return (1);
 }
 
-long	ft_atol(char *str)
+int	ft_stol_ptr(char *str, long *nbr)
 {
-	long	t;
-	int		s;
+	unsigned long	t;
+	int				s;
 
 	t = 0;
 	s = 1;
@@ -30,12 +30,13 @@ long	ft_atol(char *str)
 	}
 	while (*str >= '0' && *str <= '9')
 	{
+		if (t > (unsigned long long)
+		((9223372036854775807 - (*str - 48)) / 10))
+			return (0);
 		t = t * 10 + *str - '0';
-		if (t >= 2147483647)
-			return (2147483647 * s);
 		str++;
 	}
-	return (t * s);
+	return (*nbr = t * s, 1);
 }
 
 static void	ft_bzero(char *str, size_t size)
@@ -62,7 +63,7 @@ int	ft_update_shell_lvl(t_table **env)
 		value[0] = '1';
 	else if (!value[0])
 	{
-		nbr = ft_atol(slv->value);
+		ft_stol_ptr(slv->value, &nbr);
 		if (nbr < 0 || nbr >= 2147483647)
 			value[0] = '0';
 		else if (nbr >= 999 && nbr < 2147483647)

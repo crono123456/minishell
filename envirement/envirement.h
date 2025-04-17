@@ -6,6 +6,7 @@
 # include <stdio.h>
 # include <unistd.h>
 # include "../str/ft_str.h"
+# define LONG_MAX __LONG_MAX__
 
 typedef struct s_table
 {
@@ -23,7 +24,7 @@ char	*ft_get_value(t_table *env, char *key);
 void	ft_destroytable(t_table **table);
 void	ft_removerow(t_table **table, char *key);
 
-long	ft_atol(char *str);
+int	ft_stol_ptr(char *str, long *nbr);
 
 int		ft_update_shell_lvl(t_table **env);
 int		ft_addcopy_to_env(char *key,

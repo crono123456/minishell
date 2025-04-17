@@ -14,6 +14,8 @@ void	ft_handler(int sig)
 		write(0, "^C\n", 3);
 		rl_on_new_line();
 		rl_redisplay();
+		if (!ft_addcopy_to_env("?", "130", 0))
+			exit(2);
 	}
 }
 
@@ -44,7 +46,7 @@ int	ft_routine()
 int main(int argc, char *argv[], char *arge[])
 {
 	int			result;
-	int			rtn;
+	long		rtn;
 	
 	(void)argc;
 	ft_clean_collector(3);
@@ -59,12 +61,8 @@ int main(int argc, char *argv[], char *arge[])
 	{
 		result = ft_routine();
 		if (result <= 0)
-		{
-			if (result == -1)
-				rtn = 1;
 			break;
-		}
 	}
-	return (rl_clear_history(), ft_get_all(NULL, 0, 1),
-			ft_destroytable(ft_envirement()), rtn);
+	return (rl_clear_history(), ft_stol_ptr(ft_get_value(*ft_envirement(), "?"), &rtn), ft_get_all(NULL, 0, 1),
+			ft_destroytable(ft_envirement()), rtn % 255);
 }
