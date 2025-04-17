@@ -9,14 +9,12 @@ static int	ft_get_c(t_others **others, t_data *data, char *text)
 	{
 		data = ft_get_last(data);
 		if ((data != 0 && !ft_special(data->type, 0)) || (*others)->type != 0)
-			return (ft_print_errors(&text[(*others)->i], 1)
-				, ft_get_all(0, 0, 1), -1);
+			return (ft_print_errors(&text[(*others)->i], 1) -1);
 	}
 	(*others)->position = ft_get_position(&text[(*others)->i],
 			(*others)->c, (*others)->i, text);
 	if ((*others)->position == -1)
-		return (ft_print_errors(text, 1),
-			ft_get_all(0, 0, 1), -1);
+		return (ft_print_errors(text, 1), -1);
 	return (1);
 }
 
@@ -85,7 +83,7 @@ int	ft_get_chr(char chr, t_others **others, char *text, int n)
 		(*others)->position = ft_get_position(&text[(*others)->i],
 				(*others)->c, (*others)->i, text);
 		if ((*others)->position == -1)
-			return (ft_print_errors(text, 1), ft_get_all(0, 0, 1), -1);
+			return (ft_print_errors(text, 1), -1);
 		if ((*others)->position > 0 || ((*others)->c == '\'' || chr == '\"'))
 			while ((*others)->position > 0 && text[(*others)->i++])
 				(*others)->position--;

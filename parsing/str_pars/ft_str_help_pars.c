@@ -42,8 +42,7 @@ static int	ft_get_help(t_others **others, char *text, t_data **data)
 		&& !(*others)->c && (*others)->i != 0)
 	{
 		if (ft_get_string(data, text, others) == -1)
-			return (ft_print_errors(&text[(*others)->i], 1),
-				ft_get_all(0, 0, 1), -1);
+			return (ft_print_errors(&text[(*others)->i], 1), -1);
 	}
 	if ((ft_space(text[(*others)->i])
 			|| ft_get_token(&text[(*others)->i], 1, 0, 0))
