@@ -9,18 +9,18 @@ int	ft_open(char *file, int flag, int permition, int check)
 	is_dir = 0;
 	to_create = 0;
 	if (check != R_OK && ft_isdir(file))
-		return (ft_printf(2, "minishell: %s: Is a directory\n", file), -1);
+		return (ft_printf(2, "minishell: %s: Is a directory\n", &file), -1);
 	else if (check == R_OK && ft_isdir(file))
 		is_dir = 1;
 	if (check != W_OK && !is_dir && access(file, F_OK) == -1)
-		return (ft_printf(2, "minishell: %s: No such file or directory\n", file), -1);
+		return (ft_printf(2, "minishell: %s: No such file or directory\n", &file), -1);
 	else if (check == W_OK && access(file, F_OK) == -1)
 		to_create = 1;
 	if (!to_create && access(file, check) == -1)
-		return (ft_printf(2, "minishell: %s: Permission denied\n", file), -1);
+		return (ft_printf(2, "minishell: %s: Permission denied\n", &file), -1);
 	fd = open(file, flag, permition);
 	if (fd == -1 && check == W_OK)
-		return (ft_printf(2, "minishell: %s: No such file or directory\n", file), -1);
+		return (ft_printf(2, "minishell: %s: No such file or directory\n", &file), -1);
 	return (fd);
 }
 

@@ -6,7 +6,7 @@ static int	ft_get_return(int dir, char *pwd, char *arv)
 	char	*tmp;
 
 	if (dir == -1)
-		return (ft_printf(2, "cd: no such file or directory: %s\n", arv), 1);
+		return (ft_printf(2, "cd: no such file or directory: %s\n", &arv), 1);
 	tmp = ft_get_value(*ft_envirement(), "PWD");
 	if (!tmp)
 		tmp = "";
@@ -36,14 +36,14 @@ int	ft_cd(char **arv)
 	{
 		ndir = ft_get_value(item, "HOME");
 		if (!ndir)
-			return (ft_printf(2, "bash: cd: HOME not set\n"), 1);
+			return (ft_printf(2, "bash: cd: HOME not set\n", NULL), 1);
 	}
 	else if (!ft_strcmp_str(arv[1], "-", 2))
 	{
 		ndir = ft_get_value(item, "OLDPWD");
 		if (!ndir)
-			return (ft_printf(2, "bash: cd: OLDPWD not set\n"), 1);
-		ft_printf(1, "%s\n", ndir);
+			return (ft_printf(2, "bash: cd: OLDPWD not set\n", NULL), 1);
+		ft_printf(1, "%s\n", &ndir);
 	}
 	else
 		ndir = arv[1];

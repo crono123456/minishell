@@ -25,6 +25,7 @@ long	ft_expand(t_table *env, int fd, char *line)
 {
 	size_t	skip;
 	char	*tmp;
+	char	*msg;
 
 	skip = ft_get_shortest(line);
 	if (skip)
@@ -32,7 +33,8 @@ long	ft_expand(t_table *env, int fd, char *line)
 		tmp = ft_strdup_str(line, skip);
 		if (!tmp)
 			return (-1);
-		ft_printf(fd, "%s", ft_get_value(env, tmp));
+		msg = ft_get_value(env, tmp);
+		ft_printf(fd, "%s", &msg);
 		free(tmp);
 	}
 	else

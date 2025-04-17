@@ -1,18 +1,17 @@
 #include "ft_str.h"
 
-void	ft_printf(int fd, char *str, ...)
+void	ft_printf(int fd, char *str, char **args)
 {
-	va_list	l;
-	char	*tmp;
+	size_t	i;
 
-	va_start(l, str);
+	i = 0;
 	while (*str)
 	{
 		if (*str == '%' && *(str + 1) == 's')
 		{
 			str++;
-			tmp = va_arg(l, char *);
-			write (fd, tmp, ft_strlen_str(tmp, 0));
+			write (fd, args[i], ft_strlen_str(args[i], 0));
+			i++;
 		}
 		else
 			write(fd, str, 1);

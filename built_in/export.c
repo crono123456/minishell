@@ -21,22 +21,22 @@ static int	ft_check_key(char *key)
 
 	size = ft_get_idetifiersize(key);
 	if (key[size] == '+' && key[size + 1] != '=')
-		return (ft_printf(2, "bash: export: `"),
+		return (ft_printf(2, "bash: export: `", NULL),
 			write(2, key, ft_strlen_str(key, 0)),
-			ft_printf(2, "': not a valid identifier\n"), 0);
+			ft_printf(2, "': not a valid identifier\n", NULL), 0);
 	i = 0;
 	while (i < size)
 	{
 		if (i == 0 && (key[i] >= '0' && key[i] <= '9'))
-			return (ft_printf(2, "bash: export: `"),
+			return (ft_printf(2, "bash: export: `", NULL),
 				write(2, key, ft_strlen_str(key, 0)),
-				ft_printf(2, "': not a valid identifier\n"), 0);
+				ft_printf(2, "': not a valid identifier\n", NULL), 0);
 		if (!((key[i] >= '0' && key[i] <= '9')
 				|| (key[i] >= 'A' && key[i] <= 'Z') || key[i] == '_'
 				|| (key[i] >= 'a' && key[i] <= 'z')))
-			return (ft_printf(2, "bash: export: `"),
+			return (ft_printf(2, "bash: export: `", NULL),
 				write(2, key, ft_strlen_str(key, 0)),
-				ft_printf(2, "': not a valid identifier\n"), 0);
+				ft_printf(2, "': not a valid identifier\n", NULL), 0);
 		i++;
 	}
 	return (1);
@@ -54,6 +54,8 @@ static int	ft_export_variable(char *key)
 	{
 		data = ft_getrow(*ft_envirement(), key);
 		if (!data && !ft_addcopy_to_env(key, "", 1))
+			return (0);
+		if (data && !ft_addcopy_to_env(key, data->value, 2))
 			return (0);
 		return (1);
 	}

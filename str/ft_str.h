@@ -2,7 +2,6 @@
 # define FT_STR_H
 
 # include <stdlib.h>
-# include <stdarg.h>
 # include <unistd.h>
 
 size_t	ft_strlen_str(char *str, int c);
@@ -16,7 +15,7 @@ char	*ft_strstr(char *haystack, char *needle, size_t h_size, size_t n_size);
 char	**ft_split_str(char *str, char target, char *addon);
 void	ft_free_str(char **words);
 
-void	ft_printf(int fd, char *str, ...);
+void	ft_printf(int fd, char *str, char **args);
 
 size_t	ft_nbrlen(int nbr);
 void	ft_itoa(int nbr, char *result, size_t size);

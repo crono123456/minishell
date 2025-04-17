@@ -19,7 +19,7 @@ int	ft_treat_prompt(char *str)
 	t_others	*o;
 
 	if (!str)
-		return (ft_printf(1, "exit\n"), 0);
+		return (ft_printf(1, "exit\n", NULL), 0);
 	if (*str)
 		add_history(str);
 	if (!ft_get_comands(str, &data, ft_envirement(), &o))

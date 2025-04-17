@@ -38,10 +38,10 @@ char	*ft_setup_pso(char *dir)
 		if (!ft_strcmp_str(dir, &home[size], ft_strlen_str(home, 0) + 1))
 			dir = "~";
 	}
-	tmp = ft_strjoin_str("\x1b[32m➜  \x1b[36m", dir, 15, ft_strlen_str(dir, 0));
+	tmp = ft_strjoin_str("\001\x1b[32m\002➜  \001\x1b[36;1m\002", dir, 21, ft_strlen_str(dir, 0));
 	if (!tmp)
 		return (NULL);
-	dir = ft_strjoin_str(tmp, "\x1b[33m✗\x1b[0m ", ft_strlen_str(tmp, 0), 13);
+	dir = ft_strjoin_str(tmp, "\001\x1b[33m\002✗\001\x1b[0m\002 ", ft_strlen_str(tmp, 0), 17);
 	free(tmp);
 	if (!dir)
 		return (NULL);

@@ -68,8 +68,7 @@ int	ft_update_shell_lvl(t_table **env)
 		else if (nbr >= 999 && nbr < 2147483647)
 		{
 			value[0] = '1';
-			ft_printf(2, "minishell: warning: shell level (%ld)\
- too high, resetting to 1\n", nbr + 1);
+			write(2, "minishell: warning: shell level (", 33),  write(2, ") too high, resetting to 1\n", 27);
 		}
 		else
 			ft_itoa(nbr + 1, value, ft_nbrlen(nbr + 1));

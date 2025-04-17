@@ -11,10 +11,10 @@ int	ft_echo(char **arv)
 	j = 0;
 	while (arv[j] && arv[j + 1])
 	{
-		ft_printf(1, "%s ", arv[j]);
+		ft_printf(1, "%s ", &arv[j]);
 		j++;
 	}
-	ft_printf(1, "%s", arv[j]);
+	ft_printf(1, "%s", &arv[j]);
 	if (!i)
 		write(1, "\n", 1);
 	return (0);
