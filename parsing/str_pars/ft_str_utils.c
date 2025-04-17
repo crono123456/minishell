@@ -51,7 +51,6 @@ int	ft_strdup_env(char *str, size_t size, size_t i, char **dest, int boo)
 			n++;
 		if (boo % 2 == 0 && !ft_alpha_num(str[i]))
 			break ;
-		printf("{%c}\n", str[i]);
 		(*dest)[i] = str[i];
 		i++;
 		if (n != 0)

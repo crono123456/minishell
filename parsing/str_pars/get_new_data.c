@@ -4,7 +4,6 @@ int	ft_add_between_new(t_data **befor, t_data *after, t_data *ndata, t_data **da
 {
 	t_data	*last;
 
-	printf("{{%s}}\n", ndata->content);
 	last = ft_get_last(ndata);
 	if (*befor != 0)
 		(*befor)->next = ndata;
@@ -18,28 +17,30 @@ int	ft_add_between_new(t_data **befor, t_data *after, t_data *ndata, t_data **da
 int	ft_mstru_new(t_data **ndata, t_others **nothers, t_data **l)
 {
 	int		n;
+	int		m;
 	char	*content;
 
 	*ndata = 0;
+	m = 1;
 	*nothers = 0;
 	content = (*l)->content;
 	if (!ft_get_all((void **)nothers, sizeof(t_others), 0))
 		return (0);
 	if (!ft_init(nothers, ft_envirement()))
 		return (0);
+	if (content[0] == '$')
+		m = 2;
 	if ((*l)->type != 4 && ft_is_it_in((*l)->content, '$'))
 	{
 		n = ft_get_env((*l)->content, nothers, &(*l)->content, 1);
 		if (!n)
 			return (0);
 		else if (n == 5)
-		{
-			if ((*l)->type == 5 || (*l)->type == 6 || (*l)->type == 3)
-				ft_printf(2, "bash: %s: ambiguous redirect\n", content);
-			return ((*l)->content = NULL, 11);
-		}
+			(*l)->content = NULL;
+		if (n != 1 && ((*l)->type == 5 || (*l)->type == 6 || (*l)->type == 3))
+			ft_printf(2, "bash: %s: ambiguous redirect\n", &content);
 	}
-	return (1);
+	return (m);
 }
 
 int	ft_apply_remove_new(t_data *l, t_data **befor)
@@ -54,19 +55,26 @@ int	ft_apply_expanding_new(t_data *l, t_data **befor, t_data *after, t_data **da
 	t_others	*nothers;
 	t_data		*ndata;
 	char		*content;
+	t_data		*head;
 	int			n;
 
 	n = ft_mstru_new(&ndata, &nothers, &l);
-	if (n != 1)
+	if (!n)
 		return (n);
-	n = 0;
+	head = *data;
 	content = l->content;
 	if (*befor)
 	{
-		if (!ft_strcmp_str("export", (*befor)->content, ft_strlen((*befor)->content)))
-			n = 1;
+		while (head)
+		{
+			if (head->type == 0)
+				break ;
+			head = head->next;
+		}
+		if (n != 2 && !ft_strcmp_str("export", head->content, ft_strlen(head->content)))
+			n = 3;
 	}
-	if (ft_space_in(content, 0, 0) && n == 0)
+	if (ft_space_in(content, 0, 0) && n != 3)
 	{
 		if (!ft_separate_env(content, &ndata, &nothers, 0))
 			return (0);
