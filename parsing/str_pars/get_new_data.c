@@ -63,14 +63,14 @@ int	ft_apply_expanding_new(t_data *l, t_data **befor, t_data *after, t_data **da
 		return (n);
 	head = *data;
 	content = l->content;
-	if (*befor)
+	while (head)
 	{
-		while (head)
-		{
-			if (head->type == 0)
-				break ;
-			head = head->next;
-		}
+		if (head->type == 0)
+			break ;
+		head = head->next;
+	}
+	if (head)
+	{
 		if (n != 2 && !ft_strcmp_str("export", head->content, ft_strlen(head->content)))
 			n = 3;
 	}
@@ -85,6 +85,7 @@ int	ft_apply_expanding_new(t_data *l, t_data **befor, t_data *after, t_data **da
 	}
 	if (!ft_apply_remove_new(l, befor))
 		return (0);
+	// printf("%s\n", content);
 	return (1);
 }
 
