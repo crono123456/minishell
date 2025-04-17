@@ -30,6 +30,8 @@ int	ft_openin(char *file, int isdoc, int *in, int hd)
 
 	if (*in >= 0)
 		close(*in);
+	if (!file)
+		return (*in = -1, 1);
 	if (isdoc)
 		fd = hd;
 	else
@@ -41,6 +43,8 @@ int	ft_openout(char *file, int isappend, int *out)
 {
 	if (*out >= 0)
 		close(*out);
+	if (!file)
+		return (*out = -1, 1);
 	if (isappend)
 		*out = ft_open(file, O_WRONLY | O_CREAT | O_APPEND,
 				S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH, W_OK);

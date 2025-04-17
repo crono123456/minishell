@@ -64,7 +64,7 @@ int	ft_checkcmd(char	*cmd, char **path, char **result)
 				ft_strlen_str(path[i], 0), ft_strlen_str(cmd, 0));
 		if (!tmp)
 			return (0);
-		if (access(tmp, X_OK) == 0)
+		if (!ft_isdir(tmp) && access(tmp, X_OK) == 0)
 			return (*result = tmp, 1);
 		free(tmp);
 		i++;
