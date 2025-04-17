@@ -8,17 +8,18 @@ static int	ft_get_result(char *text, t_others **others
 	int		l;
 
 	l = 0;
+	n = 0;
 	if ((*others)->init->boo % 2 != 0)
 		text = &str[((*others)->init)->i - 1];
-	j = ft_get_size_result(text, others, (*others)->init->boo, 0);
+	j = ft_get_size_result(text, others, (*others)->init->boo, &n);
 	if (j == -1)
 		return (-1);
 	while (str[l] && l < ((*others)->init)->i + 1)
 		l++;
 	if ((!ft_is_alpha(str[((*others)->init)->i])
 		&& (!str[l] 
-			|| !ft_strcmp_pars(&str[l])) && j != 0))
-		(*others)->init->i--;
+			|| !ft_strcmp_pars(&str[l])) && j != 0) || n != 0)
+			(*others)->init->i--;
 	n = ft_strdup_env(text, j, 0, result, (*others)->init->boo);
 	if (!n)
 		return (0);

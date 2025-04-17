@@ -1,6 +1,6 @@
 #include "expanding.h"
 
-int	ft_get_size_result(char *text, t_others **others, int boo, int n)
+int	ft_get_size_result(char *text, t_others **others, int boo, int *n)
 {
 	int	j;
 
@@ -21,10 +21,10 @@ int	ft_get_size_result(char *text, t_others **others, int boo, int n)
 	while (text[j] && ft_alpha_num(text[j]))
 	{
 		if (text[j] >= '0' && text[j] <= '9' && j == 0)
-			n++;
+			(*n)++;
 		j++;
 		((*others)->init)->i++;
-		if (n != 0)
+		if (*n != 0)
 			break ;
 	}
 	return (j);
