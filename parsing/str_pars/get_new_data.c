@@ -76,6 +76,7 @@ int	ft_apply_expanding_new(t_data *l, t_data **befor, t_data *after, t_data **da
 	}
 	if (ft_space_in(content, 0, 0) && n != 3)
 	{
+		nothers->type = l->type;
 		if (!ft_separate_env(content, &ndata, &nothers, 0))
 			return (0);
 		if (!ft_add_between_new(befor, after, ndata, data))
