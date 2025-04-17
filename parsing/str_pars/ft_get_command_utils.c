@@ -43,8 +43,7 @@ int	ft_separate_with_char_help(t_others **others, char *text, t_data *data)
 		j = ft_skip_space(&text[(*others)->i]);
 		if (!ft_other_token(text[(*others)->i + j])
 			&& text[(*others)->i + j] != '\0')
-			return (ft_print_errors(&text[(*others)->i], 1)
-				, ft_get_all(0, 0, 1), -1);
+			return (ft_print_errors(&text[(*others)->i], 1), -1);
 	}
 	return (1);
 }
@@ -73,7 +72,7 @@ int	ft_get_chr(char chr, t_others **others, char *text, int n)
 	{
 		n = ft_get_s(text, others, 1);
 		if (n != 1 && n != 4)
-			return (n);
+			return (ft_print_errors(&text[(*others)->i], 1), n);
 		(*others)->string = ft_strjoin((*others)->string,
 				(*others)->str, 0, 0);
 		if (!(*others)->string)

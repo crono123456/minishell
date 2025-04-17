@@ -24,7 +24,7 @@ static int	ft_get_result(char *text, t_others **others
 	if (!n)
 		return (0);
 	else if (n == -1)
-		return (ft_print_errors(&str[((*others)->init)->i], 1), -1);
+		return (-1);
 	if (text[0] == '?' && ((*others)->init->end + 1) % 2 != 0)
 		*result = ft_strdup("?", 1);
 	return (1);

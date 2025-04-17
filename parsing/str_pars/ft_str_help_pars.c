@@ -64,11 +64,10 @@ static int	ft_get_from_type(int j, char *text
 	if ((*others)->type == 4)
 		(*others)->hd++;
 	if ((*others)->hd > 16)
-		return ((ft_print_errors("maximum here-document count exceeded", 0),
-				ft_get_all(0, 0, 1), 0));
+		return (ft_print_errors("maximum here-document count exceeded", 0), -1);
 	if (!(*data) && ((*others)->type == 10
 			|| (*others)->type == 8 || (*others)->type == 7))
-		return ((ft_print_errors(text, 1), ft_get_all(0, 0, 1), -1));
+		return ((ft_print_errors(text, 1), -1));
 	if ((*others)->type == 10 || (*others)->type == 8 || (*others)->type == 7)
 	{
 		str = ft_strdup_e(text, j, 0, (*others)->c);
@@ -93,8 +92,7 @@ int	ft_get(t_others **others, char *text, t_data **data, int j)
 	if (j != 0)
 	{
 		if (j == -1)
-			return (ft_print_errors(&text[(*others)->i], 1),
-				ft_get_all(0, 0, 1), -1);
+			return (ft_print_errors(&text[(*others)->i], 1), -1);
 		n = ft_get_from_type(j, &text[(*others)->i], others, data);
 		if (n != 1)
 			return (n);
@@ -106,8 +104,7 @@ int	ft_get(t_others **others, char *text, t_data **data, int j)
 		&& !ft_space(text[(*others)->i - 1]))
 	{
 		if (ft_get_string(data, text, others) == -1)
-			return (ft_print_errors(&text[(*others)->i], 1),
-				ft_get_all(0, 0, 1), -1);
+			return (ft_print_errors(&text[(*others)->i], 1), -1);
 	}
 	return (1);
 }

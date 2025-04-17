@@ -85,7 +85,6 @@ int	ft_apply_expanding_new(t_data *l, t_data **befor, t_data *after, t_data **da
 	}
 	if (!ft_apply_remove_new(l, befor))
 		return (0);
-	// printf("%s\n", content);
 	return (1);
 }
 
