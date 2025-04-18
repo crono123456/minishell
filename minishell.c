@@ -11,11 +11,17 @@ void	ft_handler(int sig)
 	if (g_trigger == -2)
 	{
 		rl_replace_line("", 0);
-		write(0, "^C\n", 3);
+		write(2, "^C\n", 3);
 		rl_on_new_line();
 		rl_redisplay();
 		if (!ft_addcopy_to_env("?", "130", 0))
 			exit(2);
+	}
+	if (g_trigger == -3)
+	{
+		write(2, "^C\n", 3);
+		g_trigger = 130;
+		close(0);
 	}
 }
 
@@ -30,12 +36,95 @@ void	ft_signal_event(int	signal, void (*handler) (int))
 		exit(1);
 }
 
+int	ft_getcwd(char cwd[PATH_MAX])
+{
+	char	dir[PATH_MAX];
+	size_t	size;
+	size_t	i;
+
+	if (!getcwd(dir, PATH_MAX))
+		return (0);
+	size = ft_strlen_str(dir, 0);
+	if (size != 1)
+	{
+		while (dir[size - 1] != '/')
+			size--;
+	}
+	else
+		size = 0;
+	i = 0;
+	while (dir[size + i])
+	{
+		cwd[i] = dir[size + i];
+		i++;
+	}
+	cwd[i] = 0;
+	return (1);
+}
+
+int	ft_setup_pso(char prompt[PATH_MAX], size_t *i)
+{
+	char	*home;
+	size_t	size;
+	char	dir[PATH_MAX];
+
+	if (!ft_getcwd(dir))
+		return (0);
+	home = ft_get_value(*ft_envirement(), "HOME");
+	if (home)
+	{
+		size = ft_strlen_str(home, 0);
+		if (size != 1)
+		{
+			while (home[size - 1] != '/')
+				size--;
+		}
+		else
+			size = 0;
+		if (!ft_strcmp_str(dir, &home[size], ft_strlen_str(home, 0) + 1))
+			ft_strcpy(dir, "~", 1);
+	}
+	size = ft_strlen_str(dir, 0);
+	ft_strcpy(&prompt[*i], dir, size);
+	*i += size;
+	return (1);
+}
+
+int	ft_treat_ps(char *data, char *prompt)
+{
+	size_t	i;
+	size_t	j;
+
+	i = 0;
+	j = 0;
+	while (data[i])
+	{
+		if (data[i] == '\\' && data[i + 1] == 'W')
+		{
+			if (!ft_setup_pso(prompt, &j))
+				return (0);
+			i++;
+		}
+		else
+		{
+			prompt[j] = data[i];
+			j++;
+		}
+		i++;
+	}
+	prompt[j] = 0;
+	return (1);
+}
+
 int	ft_routine()
 {
 	char		*str;
+	char		prompt[PATH_MAX];
 
+	if (!ft_treat_ps(ft_get_value(*ft_envirement(), "PS1"), prompt))
+		return (0);
 	g_trigger = -2;
-	str = readline(ft_get_value(*ft_envirement(), "PS1"));
+	str = readline(prompt);
 	g_trigger = 0;
 	if (!ft_treat_prompt(str))
 		return (free(str), 0);

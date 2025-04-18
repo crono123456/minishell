@@ -30,13 +30,13 @@ int	ft_stol_ptr(char *str, long *nbr)
 	}
 	while (*str >= '0' && *str <= '9')
 	{
-		if (t > (unsigned long long)
-		((9223372036854775807 - (*str - 48)) / 10))
-			return (0);
 		t = t * 10 + *str - '0';
+		if (t > 9223372036854775807UL
+			|| (s == -1 && t > 9223372036854775808UL))
+			return (0);
 		str++;
 	}
-	return (*nbr = t * s, 1);
+	return (*nbr = (long)t * s, 1);
 }
 
 static void	ft_bzero(char *str, size_t size)
@@ -59,17 +59,16 @@ int	ft_update_shell_lvl(t_table **env)
 
 	ft_bzero(value, 4);
 	slv = ft_getrow(*env, "SHLVL");
-	if (!slv || !ft_isnbr(slv->value))
+	if (!slv || !ft_isnbr(slv->value) || !ft_stol_ptr(slv->value, &nbr))
 		value[0] = '1';
 	else if (!value[0])
 	{
-		ft_stol_ptr(slv->value, &nbr);
 		if (nbr < 0 || nbr >= 2147483647)
 			value[0] = '0';
 		else if (nbr >= 999 && nbr < 2147483647)
 		{
 			value[0] = '1';
-			write(2, "minishell: warning: shell level (", 33),  write(2, ") too high, resetting to 1\n", 27);
+			write(2, "minishell: warning: shell level (", 33), ft_printnbr(2, nbr + 1),  write(2, ") too high, resetting to 1\n", 27);
 		}
 		else
 			ft_itoa(nbr + 1, value, ft_nbrlen(nbr + 1));

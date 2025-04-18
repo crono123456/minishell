@@ -42,6 +42,29 @@ static int	ft_check_key(char *key)
 	return (1);
 }
 
+static int	ft_export_complete_task(char *row[2], char *key, size_t size)
+{
+	char	*tmp;
+	t_table	*data;
+
+	data = NULL;
+	if (key[size] == '+')
+		data = ft_getrow(*ft_envirement(), row[0]);
+	if (data)
+	{
+		tmp = row[1];
+		row[1] = ft_strjoin_str(data->value, tmp,
+				ft_strlen_str(data->value, 0),
+				ft_strlen_str(tmp, 0));
+		free(tmp);
+		if (!row[1])
+			return (free(row[0]), 0);
+	}
+	if (!ft_addcopy_to_env(row[0], row[1], 2))
+		return (free(row[0]), free(row[1]), 0);
+	return (free(row[0]), free(row[1]), 1);
+}
+
 static int	ft_export_variable(char *key)
 {
 	char	*row[2];
@@ -55,7 +78,7 @@ static int	ft_export_variable(char *key)
 		data = ft_getrow(*ft_envirement(), key);
 		if (!data && !ft_addcopy_to_env(key, "", 1))
 			return (0);
-		if (data && !ft_addcopy_to_env(key, data->value, 2))
+		if (data && data->value[0] && !ft_addcopy_to_env(key, data->value, 2))
 			return (0);
 		return (1);
 	}
@@ -66,20 +89,9 @@ static int	ft_export_variable(char *key)
 	row[1] = ft_strdup_str(tmp, ft_strlen_str(tmp, 0));
 	if (!row[1])
 		return (free(row[0]), 0);
-	data = NULL;
-	if (key[size] == '+')
-		data = ft_getrow(*ft_envirement(), row[0]);
-	if (data)
-	{
-		tmp = row[1];
-		row[1] = ft_strjoin_str(tmp, data->value, ft_strlen_str(tmp, 0), ft_strlen_str(data->value, 0));
-		free(tmp);
-		if (!row[1])
-			return (free(row[0]), 0);
-	}
-	if (!ft_addcopy_to_env(row[0], row[1], 2))
-		return (free(row[0]), free(row[1]), 0);
-	return (free(row[0]), free(row[1]), 1);
+	if (!ft_export_complete_task(row, key, size))
+		return (0);
+	return (1);
 }
 
 int	ft_export(char **argv)

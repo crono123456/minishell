@@ -1,32 +1,45 @@
 #include "built_in.h"
 
-static int	ft_get_return(int dir, char *pwd, char *arv)
+static int ft_setoldpwd(t_table *pwd)
 {
-	t_table	*row;
-	char	*tmp;
+	t_table	*oldpwd;
+	char	*pwd_str;
+	int		visibility;
 
+	pwd_str = "";
+	if (pwd)
+		pwd_str = pwd->value;
+	oldpwd = ft_getrow(*ft_envirement(), "OLDPWD");
+	visibility = 2;
+	if (oldpwd && !pwd_str[0])
+		visibility = oldpwd->visibility;
+	if (visibility != 1 && !ft_addcopy_to_env("OLDPWD", pwd_str, visibility))
+		return (0);
+	return (1);
+}
+
+static int	ft_get_return(char *ndir, char *pwd, char *arv)
+{
+	t_table	*tmp;
+	int		dir;
+
+	dir = chdir(ndir);
 	if (dir == -1)
 		return (ft_printf(2, "cd: no such file or directory: %s\n", &arv), 1);
-	tmp = ft_get_value(*ft_envirement(), "PWD");
-	if (!tmp)
-		tmp = "";
-	if (!ft_addcopy_to_env("OLDPWD", tmp, 2))
+	tmp = ft_getrow(*ft_envirement(), "PWD");
+	if (!ft_setoldpwd(tmp))
 		return (0);
 	if (!getcwd(pwd, PATH_MAX))
 		return (0);
-	if (!ft_addcopy_to_env("PWD", pwd, 2))
+	if (!tmp && !ft_addcopy_to_env("PWD", pwd, 0))
 		return (0);
-	row = ft_getrow(*ft_envirement(), "PS1");
-	if (!row || row->visibility == 2)
-		return (1);
-	if (!ft_get_prompt())
+	else if (tmp && !ft_addcopy_to_env("PWD", pwd, tmp->visibility))
 		return (0);
 	return (1);
 }
 
 int	ft_cd(char **arv)
 {
-	int		dir;
 	char	*ndir;
 	char	pwd[PATH_MAX];
 	t_table	*item;
@@ -47,8 +60,9 @@ int	ft_cd(char **arv)
 	}
 	else
 		ndir = arv[1];
-	dir = chdir(ndir);
-	if (ft_get_return(dir, pwd, arv[1]))
+	if (!ndir[0])
+		ndir = ".";
+	if (ft_get_return(ndir, pwd, arv[1]))
 		return (0);
 	return (1);
 }

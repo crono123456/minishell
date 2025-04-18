@@ -1,5 +1,14 @@
 #include "ft_str.h"
 
+void	ft_printnbr(int fd, long nbr)
+{
+	if (nbr > 9)
+		ft_printnbr(fd, nbr / 10);
+	nbr = nbr % 10;
+	nbr += '0';
+	write(fd, &nbr, 1);
+}
+
 void	ft_printf(int fd, char *str, char **args)
 {
 	size_t	i;

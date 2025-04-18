@@ -1,5 +1,7 @@
 #include "execution.h"
 
+extern int	g_trigger;
+
 size_t	ft_get_shortest(char *line)
 {
 	size_t	i;
@@ -101,19 +103,38 @@ int	ft_here_doc(char *limitter, int *in, char **tmp, size_t i)
 	int		fd[2];
 	char	*line;
 	int		expand;
+	int		pid;
+	int		result;
 
 	expand = ft_remove_quotes(&limitter);
 	if (expand == -1)
 		return (*in = -1, 0);
 	if (!ft_open_tmp_file(fd, tmp, i))
 		return (*in = -1, 0);
-	line = readline("> ");
-	while (line && ft_strcmp_str(line, limitter, ft_strlen_str(line, 0) + 1))
+	pid = fork();
+	if (pid == -1)
+		return (0);
+	if (pid == 0)
 	{
-		if (!ft_write_and_expand(*ft_envirement(), fd[1], line, expand))
-			return (free(line), close(fd[0]), close(fd[1]), *in = -1, 0);
-		free(line);
+		close(fd[0]);
+		g_trigger = -3;
 		line = readline("> ");
+		while (line && ft_strcmp_str(line, limitter, ft_strlen_str(line, 0) + 1))
+		{
+			if (!ft_write_and_expand(*ft_envirement(), fd[1], line, expand))
+				return (free(line), close(fd[0]), close(fd[1]), *in = -1, 0);
+			free(line);
+			line = readline("> ");
+		}
+		if (g_trigger == 130)
+			exit(130);
+		if (!line)
+			ft_printf(2, "bash: warning: here-document delimited by end-of-file (wanted `%s')\n", &limitter);
+		close(fd[1]), exit(0);
 	}
-	return (free(line), close(fd[1]), *in = fd[0], 1);
+	wait(&result);
+	result = WIFEXITED(result);
+	if (result == 130)
+		return (close(fd[0]), close(fd[1]), *in = -1, 1);
+	return (close(fd[1]), *in = fd[0], 1);
 }

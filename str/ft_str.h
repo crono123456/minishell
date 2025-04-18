@@ -16,6 +16,7 @@ char	**ft_split_str(char *str, char target, char *addon);
 void	ft_free_str(char **words);
 
 void	ft_printf(int fd, char *str, char **args);
+void	ft_printnbr(int fd, long nbr);
 
 size_t	ft_nbrlen(int nbr);
 void	ft_itoa(int nbr, char *result, size_t size);

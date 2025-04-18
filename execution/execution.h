@@ -12,8 +12,6 @@
 #include "../parsing/str_pars/str_pars.h"
 #include "../built_in/built_in.h"
 
-#define BUFFER_SIZE 1024
-
 /*A struct to split portions of t_data's*/
 typedef struct s_data_chunk
 {
@@ -56,8 +54,6 @@ size_t		ft_cmdlen(t_data *data);
 void		ft_set_command_env(t_command *command, char *name, char **argv, char **env);
 void		ft_set_command_io(t_command *command, int in, int out, int to_close);
 void		ft_clean_command(t_command	command);
-
-int			ft_get_next_line(int fd, char **line);
 
 int			ft_here_doc(char *limitter, int *in, char **tmp, size_t i);
 
