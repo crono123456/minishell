@@ -3,7 +3,7 @@
 
 # include <linux/limits.h>
 # include "../execution/execution.h"
-# include "../parsing/str_pars/str_pars.h"
+# include "../parsing/parsing.h"
 # include "../envirement/envirement.h"
 # include <linux/limits.h>
 

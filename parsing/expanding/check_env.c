@@ -1,4 +1,4 @@
-#include "expanding.h"
+#include "../parsing.h"
 
 int	ft_strcmp_pars(char *str)
 {

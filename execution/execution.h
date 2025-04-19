@@ -9,7 +9,7 @@
 #include <signal.h>
 #include "../envirement/envirement.h"
 #include "../parsing/parsing.h"
-#include "../parsing/str_pars/str_pars.h"
+#include "../parsing/parsing.h"
 #include "../built_in/built_in.h"
 
 /*A struct to split portions of t_data's*/
