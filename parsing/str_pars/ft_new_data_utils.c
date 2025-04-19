@@ -1,0 +1,32 @@
+#include "../parsing.h"
+
+int	ft_other_returns(t_data **l, int n, char *content)
+{
+	if (!n)
+		return (0);
+	else if (n == 5)
+		(*l)->content = NULL;
+	if (n != 1 && ((*l)->type == 5 || (*l)->type == 6 || (*l)->type == 3))
+		ft_printf(2, "bash: %s: ambiguous redirect\n", &content);
+	return (1);
+}
+
+int	ft_applay_separate(t_data *data, int *n)
+{
+	t_data	*head;
+
+	head = data;
+	while (head)
+	{
+		if (head->type == 0)
+			break ;
+		head = head->next;
+	}
+	if (head)
+	{
+		if (*n != 2 && !ft_strcmp_str("export",
+				head->content, ft_strlen(head->content)))
+			*n = 3;
+	}
+	return (1);
+}
