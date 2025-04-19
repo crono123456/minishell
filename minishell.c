@@ -128,8 +128,7 @@ int	ft_routine()
 	str = readline(prompt);
 	g_trigger = 0;
 	if (!ft_treat_prompt(str))
-		return (free(str), 0);
-	free(str);
+		return (0);
 	return (1);
 }
 
@@ -156,5 +155,5 @@ int main(int argc, char *argv[], char *arge[])
 			break;
 	}
 	return (rl_clear_history(), ft_stol_ptr(ft_get_value(*ft_envirement(), "?"), &rtn), ft_get_all(NULL, 0, 1),
-			ft_destroytable(ft_envirement()), rtn % 255);
+			ft_destroytable(ft_envirement()), ft_clean_collector(3), rtn % 255);
 }

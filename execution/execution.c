@@ -100,6 +100,7 @@ int	ft_get_to_pipe(t_command *command, t_data **data, char	*p, char **env)
 	name = NULL;
 	if (argv && !ft_checkcmd(argv[0], path, &name))
 		return (ft_free_str(path), free(argv), 0);
+	ft_free_str(path);
 	ft_set_command_env(command, name, argv, env);
 	return (1);
 }
@@ -159,14 +160,17 @@ int	ft_execute_in_child(t_command command)
 		return (0);
 	if (pid == 0)
 	{
+		ft_get_all(NULL, 0, 1), rl_clear_history();
 		exec = execve;
 		if (command.is_built_in)
 			exec = ft_execve_built_in_child;
 		status = ft_execute_cmd(command, exec);
 		exit(status);
 	}
-	close(command.in);
-	close(command.out);
+	if (command.in >= 0)
+		close(command.in);
+	if (command.out >= 0)
+		close(command.out);
 	free(command.name);
 	free(command.argv);
 	if (!ft_add_new_child(&ft_get_collector()->child_processes, pid))
@@ -413,7 +417,7 @@ int	ft_add_parsing(t_data_chunk *chunc)
 	while (data)
 	{
 		after = data->next;
-		if (data && data->type != 4 && data->content[0] != '(')
+		if (data->content && data->type != 4 && (data->content)[0] != '(')
 		{
 			if (!ft_apply_parsing(data, &befor, after, &chunc->chunk))
 				return (0);

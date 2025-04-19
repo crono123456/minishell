@@ -25,7 +25,7 @@ static int	ft_get_return(char *ndir, char *pwd, char *arv)
 
 	dir = chdir(ndir);
 	if (dir == -1)
-		return (ft_printf(2, "cd: no such file or directory: %s\n", &arv), 1);
+		return (ft_printf(2, "cd: no such file or directory: %s\n", &arv), 0);
 	tmp = ft_getrow(*ft_envirement(), "PWD");
 	if (!ft_setoldpwd(tmp))
 		return (0);

@@ -8,7 +8,7 @@ int	ft_execute(t_data *data)
 	if (!ft_convert_to_chunks(data, &collector->chunks))
 		return (0);
 	if (!ft_execute_chunks())
-		return (ft_destroy_chunks(&collector->chunks), 0);
+		return (ft_clean_collector(1), 0);
 	ft_clean_collector(1);
 	return (1);
 }
@@ -23,7 +23,8 @@ int	ft_treat_prompt(char *str)
 	if (*str)
 		add_history(str);
 	if (!ft_get_comands(str, &data, ft_envirement(), &o))
-		return (0);
+		return (free(str), 0);
+	free(str);
 	if (!data)
 		return (ft_exit_status(2));
 	if (!ft_execute(data))
