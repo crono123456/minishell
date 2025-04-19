@@ -41,6 +41,7 @@ typedef	struct s_collector
 	t_child_process	*child_processes;
 	int				here_doc[17];
 	char			*tmp_files[17];
+	int				get_us;
 }					t_collector;
 
 /*Adds a new chunk to the end of the chunks list*/

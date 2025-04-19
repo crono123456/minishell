@@ -116,8 +116,9 @@ int	ft_here_doc(char *limitter, int *in, char **tmp, size_t i)
 		return (0);
 	if (pid == 0)
 	{
-		close(fd[0]);
+		rl_catch_signals = 1;
 		g_trigger = -3;
+		close(fd[0]);
 		line = readline("> ");
 		while (line && ft_strcmp_str(line, limitter, ft_strlen_str(line, 0) + 1))
 		{
@@ -127,14 +128,14 @@ int	ft_here_doc(char *limitter, int *in, char **tmp, size_t i)
 			line = readline("> ");
 		}
 		if (g_trigger == 130)
-			exit(130);
+			(close(fd[1]), exit(130));
 		if (!line)
 			ft_printf(2, "bash: warning: here-document delimited by end-of-file (wanted `%s')\n", &limitter);
-		close(fd[1]), exit(0);
+		(close(fd[1]), exit(0));
 	}
 	wait(&result);
-	result = WIFEXITED(result);
+	result = WEXITSTATUS(result);
 	if (result == 130)
-		return (close(fd[0]), close(fd[1]), *in = -1, 1);
+		return (close(fd[0]), close(fd[1]), *in = -1, result);
 	return (close(fd[1]), *in = fd[0], 1);
 }

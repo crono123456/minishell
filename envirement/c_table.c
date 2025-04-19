@@ -85,8 +85,3 @@ void	ft_removerow(t_table **table, char *key)
 	else
 		*table = after;
 }
-//$var=$var
-//var=one two
-//=>one
-//two=one
-//two

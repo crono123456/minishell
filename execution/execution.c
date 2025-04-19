@@ -17,7 +17,7 @@ void	ft_free_int()
 	{
 		if (hd_fd[i] >= 0)
 			close(hd_fd[i]);
-		hd_fd[i] = -2;
+		hd_fd[i] = -1;
 		unlink(hd_tmp[i]);
 		free(hd_tmp[i]);
 		hd_tmp[i] = NULL;
@@ -68,6 +68,16 @@ int	ft_get_argv(t_data **data, char ***argv)
 	return (1);
 }
 
+size_t	ft_charlistlen(char **list)
+{
+	size_t	i;
+
+	i = 0;
+	while (list[i])
+		i++;
+	return (i);
+}
+
 int	ft_get_to_pipe(t_command *command, t_data **data, char	*p, char **env)
 {
 	char	**argv;
@@ -76,6 +86,8 @@ int	ft_get_to_pipe(t_command *command, t_data **data, char	*p, char **env)
 
 	if (!ft_get_argv(data, &argv))
 		return (0);
+	if (argv && ft_get_collector()->get_us && !ft_addcopy_to_env("_", argv[ft_charlistlen(argv) - 1], 3))
+		return (ft_free_str(argv), 0);
 	path = NULL;
 	if (argv)
 	{
@@ -187,6 +199,7 @@ int	ft_open_herdocs(t_data *data)
 	size_t	i;
 	int		*hd;
 	char	**hd_name;
+	int		result;
 
 	i = 0;
 	hd = ft_get_collector()->here_doc;
@@ -196,8 +209,11 @@ int	ft_open_herdocs(t_data *data)
 		if (data->type == 4)
 		{
 			hd_name[i + 1] = NULL;
-			if (!ft_here_doc(data->content, &hd[i], &hd_name[i], i))
+			result = ft_here_doc(data->content, &hd[i], &hd_name[i], i);
+			if (!result)
 				return (ft_free_int(), 0);
+			if (result == 130)
+				return (ft_free_int(), ft_addcopy_to_env("?", "130", 0) * 2);
 			i++;
 		}
 		data = data->next;
@@ -327,7 +343,8 @@ int	ft_get_exit(void)
 	while (child)
 	{
 		g_trigger = -1;
-		waitpid(child->pid, &status, 0);
+		if (waitpid(child->pid, &status, 0) == -1)
+			break;
 		if (!received && WIFSIGNALED(status) && g_trigger != -1)
 			(write(2, "\n", 1), received = 1, exit_status = g_trigger);
 		else
@@ -341,6 +358,17 @@ int	ft_get_exit(void)
 	return (1);
 }
 
+int	ft_has_pipe(t_data *data)
+{
+	while (data)
+	{
+		if (data->type == 7)
+			return (1);
+		data = data->next;
+	}
+	return (0);
+}
+
 int	ft_execute_chunk(t_data_chunk *chunk, char *envc[], int (*executer)(t_data **, int [2][2], char *[]), int is_child)
 {
 	t_data		*data;
@@ -350,8 +378,11 @@ int	ft_execute_chunk(t_data_chunk *chunk, char *envc[], int (*executer)(t_data *
 	data = chunk->chunk;
 	ft_init_fd(integers[0]);
 	ft_init_fd(integers[1]);
-	if (!ft_open_herdocs(data))
+	res = ft_open_herdocs(data);
+	if (!res)
 		return (0);
+	if (res == 2)
+		return (2);
 	while (data)
 	{
 		res = executer(&data, integers, envc);
@@ -412,12 +443,15 @@ int	ft_execute_chunks(void)
 				return (0);
 			if (!ft_add_parsing(chunks))
 				return (ft_free_str(arge), 0);
+			ft_get_collector()->get_us = !ft_has_pipe(chunks->chunk);
 			if (ft_choose_method(chunks->chunk))
 				result = ft_execute_chunk(chunks, arge, ft_execute_b, 0);
 			else
 				result = ft_execute_chunk(chunks, arge, ft_execute_a, 1);
 			if (!result)
 				return (ft_free_str(arge), 0);
+			if (result == 2)
+				return (ft_free_str(arge), 1);
 			ft_free_str(arge);
 		}
 		chunks = chunks->next;

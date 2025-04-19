@@ -19,8 +19,9 @@ void	ft_handler(int sig)
 	}
 	if (g_trigger == -3)
 	{
-		write(2, "^C\n", 3);
 		g_trigger = 130;
+		write(2, "\n", 1);
+		rl_on_new_line();
 		close(0);
 	}
 }
@@ -138,6 +139,8 @@ int main(int argc, char *argv[], char *arge[])
 	long		rtn;
 	
 	(void)argc;
+	if (!isatty(0))
+		return (ft_printf(2, "minishell: can't detect a tty in stdin\n", NULL), 2);
 	ft_clean_collector(3);
 	rtn = 0;
 	rl_catch_signals = 0;
