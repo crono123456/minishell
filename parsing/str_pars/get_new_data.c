@@ -30,7 +30,7 @@ int	ft_mstru_new(t_data **ndata, t_others **nothers, t_data **l)
 		return (0);
 	if (content[0] == '$')
 		m = 2;
-	if ((*l)->type != 4 && ft_is_it_in((*l)->content, '$'))
+	if ((*l)->type != 4 && ft_is_it_in((*l)->content, '$') && !ft_is_it_in((*l)->content, '('))
 	{
 		n = ft_get_env((*l)->content, nothers, &(*l)->content, 1);
 		if (!n)
