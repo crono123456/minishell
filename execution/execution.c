@@ -413,7 +413,7 @@ int	ft_add_parsing(t_data_chunk *chunc)
 	while (data)
 	{
 		after = data->next;
-		if (data->type != 4)
+		if (data && data->type != 4 && data->content[0] != '(')
 		{
 			if (!ft_apply_parsing(data, &befor, after, &chunc->chunk))
 				return (0);
