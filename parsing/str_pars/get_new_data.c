@@ -1,6 +1,7 @@
-#include "str_pars.h"
+#include "../parsing.h"
 
-int	ft_add_between_new(t_data **befor, t_data *after, t_data *ndata, t_data **data)
+int	ft_add_between_new(t_data **befor,
+		t_data *after, t_data *ndata, t_data **data)
 {
 	t_data	*last;
 
@@ -30,15 +31,12 @@ int	ft_mstru_new(t_data **ndata, t_others **nothers, t_data **l)
 		return (0);
 	if (content[0] == '$')
 		m = 2;
-	if ((*l)->type != 4 && ft_is_it_in((*l)->content, '$') && !ft_is_it_in((*l)->content, '('))
+	if ((*l)->type != 4 && ft_is_it_in((*l)->content, '$')
+		&& !ft_is_it_in((*l)->content, '('))
 	{
 		n = ft_get_env((*l)->content, nothers, &(*l)->content, 1);
-		if (!n)
+		if (!ft_other_returns(l, n, content))
 			return (0);
-		else if (n == 5)
-			(*l)->content = NULL;
-		if (n != 1 && ((*l)->type == 5 || (*l)->type == 6 || (*l)->type == 3))
-			ft_printf(2, "bash: %s: ambiguous redirect\n", &content);
 	}
 	return (m);
 }
@@ -50,30 +48,19 @@ int	ft_apply_remove_new(t_data *l, t_data **befor)
 	return (1);
 }
 
-int	ft_apply_expanding_new(t_data *l, t_data **befor, t_data *after, t_data **data)
+int	ft_apply_expanding_new(t_data *l, t_data **befor,
+		t_data *after, t_data **data)
 {
 	t_others	*nothers;
 	t_data		*ndata;
 	char		*content;
-	t_data		*head;
 	int			n;
 
 	n = ft_mstru_new(&ndata, &nothers, &l);
 	if (!n)
 		return (n);
-	head = *data;
 	content = l->content;
-	while (head)
-	{
-		if (head->type == 0)
-			break ;
-		head = head->next;
-	}
-	if (head)
-	{
-		if (n != 2 && !ft_strcmp_str("export", head->content, ft_strlen(head->content)))
-			n = 3;
-	}
+	ft_applay_separate(*data, &n);
 	if (ft_space_in(content, 0, 0) && n != 3)
 	{
 		nothers->type = l->type;

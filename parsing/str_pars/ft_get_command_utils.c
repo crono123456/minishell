@@ -1,4 +1,4 @@
-#include "str_pars.h"
+#include "../parsing.h"
 
 static int	ft_get_c(t_others **others, t_data *data, char *text)
 {
@@ -9,7 +9,7 @@ static int	ft_get_c(t_others **others, t_data *data, char *text)
 	{
 		data = ft_get_last(data);
 		if ((data != 0 && !ft_special(data->type, 0)) || (*others)->type != 0)
-			return (ft_print_errors(&text[(*others)->i], 1) -1);
+			return (ft_print_errors(&text[(*others)->i], 1), -1);
 	}
 	(*others)->position = ft_get_position(&text[(*others)->i],
 			(*others)->c, (*others)->i, text);

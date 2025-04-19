@@ -1,4 +1,4 @@
-#include "str_pars.h"
+#include "../parsing.h"
 
 char	ft_get_rv(char chr)
 {
@@ -8,6 +8,7 @@ char	ft_get_rv(char chr)
 		return ('(');
 	return (0);
 }
+
 int	ft_get_position(char *text, char c, size_t l, char *str)
 {
 	size_t	i;

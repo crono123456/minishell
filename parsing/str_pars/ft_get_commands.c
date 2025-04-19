@@ -1,16 +1,4 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_get_commands.c                                  :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/03/02 18:05:23 by osouadi           #+#    #+#             */
-/*   Updated: 2025/04/09 18:12:07 by ebabkran         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-#include "str_pars.h"
+#include "../parsing.h"
 
 static int	ft_get_from_position(char *text, t_others **others, char chr)
 {
@@ -20,7 +8,8 @@ static int	ft_get_from_position(char *text, t_others **others, char chr)
 	while (text[(*others)->i] && !ft_space(text[(*others)->i])
 		&& !ft_other_token(text[(*others)->i]))
 	{
-		if (ft_get_position(&text[(*others)->i], (*others)->c, (*others)->i, text) == -1
+		if (ft_get_position(&text[(*others)->i],
+				(*others)->c, (*others)->i, text) == -1
 			&& ((*others)->c != '\'' && (*others)->c != '"'))
 			return (ft_print_errors(&text[(*others)->i], 1), -1);
 		chr = ft_get_qout(text[(*others)->i]);

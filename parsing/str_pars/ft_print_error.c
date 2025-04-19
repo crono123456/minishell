@@ -1,4 +1,4 @@
-#include "str_pars.h"
+#include "../parsing.h"
 
 static void	ft_print(char *str)
 {

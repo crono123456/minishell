@@ -1,4 +1,4 @@
-#include "str_pars.h"
+#include "../parsing.h"
 
 t_data	*ft_new_list(char *param, int type)
 {
