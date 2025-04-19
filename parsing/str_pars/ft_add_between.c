@@ -1,4 +1,4 @@
-#include "../expanding/expanding.h"
+#include "../parsing.h"
 
 int	ft_add_between(t_data **befor, t_data *after, t_data *ndata, t_data **data)
 {
@@ -89,7 +89,5 @@ int	ft_apply_parsing(t_data *l, t_data **befor, t_data *after, t_data **data)
 			return (free(content), 0);
 		return (free(content), ft_add_between(befor, after, ndata, data));
 	}
-	if (!ft_apply_remove(l, befor))
-		return (0);
-	return (1);
+	return (ft_apply_remove(l, befor));
 }

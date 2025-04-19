@@ -1,4 +1,4 @@
-#include "str_pars.h"
+#include "../parsing.h"
 
 int	ft_check(char *text)
 {

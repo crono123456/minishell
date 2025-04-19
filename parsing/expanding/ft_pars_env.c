@@ -1,4 +1,4 @@
-#include "expanding.h"
+#include "../parsing.h"
 
 static int	ft_get_result(char *text, t_others **others
 		, char *str, char **result)
@@ -20,7 +20,7 @@ static int	ft_get_result(char *text, t_others **others
 		&& (!str[l] 
 			|| !ft_strcmp_pars(&str[l])) && j != 0) || n != 0)
 			(*others)->init->i--;
-	n = ft_strdup_env(text, j, 0, result, (*others)->init->boo);
+	n = ft_strdup_env(text, j, result, (*others)->init->boo);
 	if (!n)
 		return (0);
 	else if (n == -1)

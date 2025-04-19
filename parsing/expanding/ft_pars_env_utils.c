@@ -1,4 +1,4 @@
-#include "expanding.h"
+#include "../parsing.h"
 
 int	ft_get_size_result(char *text, t_others **others, int boo, int *n)
 {
