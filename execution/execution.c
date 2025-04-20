@@ -164,6 +164,7 @@ int	ft_execute_in_child(t_command command)
 		if (command.is_built_in)
 			exec = ft_execve_built_in_child;
 		status = ft_execute_cmd(command, exec);
+		ft_get_all(NULL, 0, 1), ft_clean_collector(3);
 		exit(status);
 	}
 	if (command.in >= 0)
@@ -275,6 +276,7 @@ int	ft_execute_b(t_data **data, int integers[2][2], char *envc[])
 	if (!ft_redirect(io[0], 0) || !ft_redirect(io[1], 1))
 		return (close(io[0]), close(io[1]), 0);
 	exit_status = ft_execute_built_in(command.name, command.argv, 0);
+	free(command.name), free(command.argv);
 	if (!ft_reset_io(og_io))
 		return (0);
 	if (exit_status == -1)
