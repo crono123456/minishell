@@ -160,7 +160,6 @@ int	ft_execute_in_child(t_command command)
 		return (0);
 	if (pid == 0)
 	{
-		ft_get_all(NULL, 0, 1), rl_clear_history();
 		exec = execve;
 		if (command.is_built_in)
 			exec = ft_execve_built_in_child;
