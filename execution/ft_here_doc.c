@@ -116,6 +116,7 @@ int	ft_here_doc(char *limitter, int *in, char **tmp, size_t i)
 		return (0);
 	if (pid == 0)
 	{
+		ft_clean_collector(3);
 		rl_catch_signals = 1;
 		g_trigger = -3;
 		close(fd[0]);
@@ -127,6 +128,7 @@ int	ft_here_doc(char *limitter, int *in, char **tmp, size_t i)
 			free(line);
 			line = readline("> ");
 		}
+		ft_get_all(NULL, 0, 1);
 		if (g_trigger == 130)
 			(close(fd[1]), exit(130));
 		if (!line)
