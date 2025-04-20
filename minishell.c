@@ -44,7 +44,10 @@ int	ft_getcwd(char cwd[PATH_MAX])
 	size_t	i;
 
 	if (!getcwd(dir, PATH_MAX))
-		return (0);
+		return (ft_printf(2,
+			"cd: error retrieving current directory:\
+ getcwd: cannot access parent directories: No such file\
+ or directory\n", NULL), ft_strcpy(cwd, "\\W", 2), 1);
 	size = ft_strlen_str(dir, 0);
 	if (size != 1)
 	{
