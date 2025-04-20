@@ -68,12 +68,11 @@ int	ft_parenthesis(char *name)
 	ft_clean_collector(3);
 	size = ft_strlen_str(name, 0) - 2;
 	prompt = ft_strdup_str(&name[1], size);
-	if (!ft_check_for_double_recursion(prompt))
-		return (free(prompt), 1);
 	if (!prompt)
 		return (1);
-	if (!ft_treat_prompt(prompt))
+	if (!ft_check_for_double_recursion(prompt))
 		return (free(prompt), 1);
-	free(prompt);
+	if (!ft_treat_prompt(prompt))
+		return (1);
 	return (0);
 }
