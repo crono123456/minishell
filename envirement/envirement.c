@@ -41,7 +41,8 @@ int	ft_adddefault(t_table **env, char *name)
 		return (0);
 	if (!ft_addcopy_to_env("OLDPWD", "", 1))
 		return (0);
-	if (!ft_addcopy_to_env("PS1", "\001\x1b[32m\002➜  \001\x1b[36;1m\002\\W\001\x1b[33m\002✗\001\x1b[0m\002 ", 0))
+	if (!ft_addcopy_to_env("PS1", "\001\x1b[32m\002➜\
+ \001\x1b[36;1m\002\\W\001\x1b[33m\002✗\001\x1b[0m\002 ", 0))
 		return (0);
 	return (1);
 }

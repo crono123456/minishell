@@ -14,7 +14,7 @@ void	ft_clean_collector(int degree)
 	c = ft_get_collector();
 	if (degree - 4 >= 0)
 	{
-		ft_free_int(c->delete_hd);
+		ft_free_heredoc(c->delete_hd);
 		c->delete_hd = 1;
 		degree -= 4;
 	}

@@ -86,18 +86,17 @@ char	**ft_get_argenv(t_table *env)
 	char	*tmp;
 
 	argenv = malloc((ft_envlen() + 1) * sizeof(char *));
-	if (!argenv)
-		return (NULL);
 	i = 0;
-	while (env)
+	while (argenv && env)
 	{
 		if (env->visibility == 2)
 		{
-			argenv[i] = NULL;
+			argenv[i + 1] = NULL;
 			tmp = ft_strjoin_str(env->key, "=", ft_strlen_str(env->key, 0), 1);
 			if (!tmp)
-				return (ft_free_str(argenv), NULL);
-			argenv[i] = ft_strjoin_str(tmp, env->value, ft_strlen_str(tmp, 0), ft_strlen_str(env->value, 0));
+				return (argenv[i] = NULL, ft_free_str(argenv), NULL);
+			argenv[i] = ft_strjoin_str(tmp, env->value, ft_strlen_str(tmp, 0),
+					ft_strlen_str(env->value, 0));
 			free(tmp);
 			if (!argenv[i])
 				return (ft_free_str(argenv), NULL);
@@ -105,5 +104,5 @@ char	**ft_get_argenv(t_table *env)
 		}
 		env = env->next;
 	}
-	return (argenv[i] = NULL, argenv);
+	return (argenv);
 }

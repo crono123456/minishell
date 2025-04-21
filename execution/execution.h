@@ -74,6 +74,12 @@ void		ft_destroychildren(t_child_process **children);
 
 int			ft_isdir(char *dir);
 
-void		ft_free_int(int delete_hd);
+void		ft_free_heredoc(int delete_hd);
+size_t		ft_get_shortest(char *line);
+int			ft_write_and_expand(t_table *env, int fd, char *line, int expand);
+int			ft_remove_quotes(char **limitter);
+int			ft_open_herdocs(t_data *data);
+
+int			ft_get_to_pipe(t_command *command, t_data **data, char	*p, char **env);
 
 #endif

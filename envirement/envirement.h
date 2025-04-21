@@ -24,7 +24,7 @@ char	*ft_get_value(t_table *env, char *key);
 void	ft_destroytable(t_table **table);
 void	ft_removerow(t_table **table, char *key);
 
-int	ft_stol_ptr(char *str, long *nbr);
+int		ft_stol_ptr(char *str, long *nbr);
 
 int		ft_update_shell_lvl(t_table **env);
 int		ft_addcopy_to_env(char *key,
@@ -35,7 +35,6 @@ int		ft_adddefault(t_table **env, char *name);
 void	ft_printenv(void);
 void	ft_printexport(void);
 char	**ft_get_argenv(t_table *env);
-int		ft_get_prompt();
 int		ft_isnbr(char *str);
 
 #endif

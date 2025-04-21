@@ -1,6 +1,6 @@
 #include "built_in.h"
 
-static int ft_setoldpwd(t_table *pwd)
+static int	ft_setoldpwd(t_table *pwd)
 {
 	t_table	*oldpwd;
 	char	*pwd_str;

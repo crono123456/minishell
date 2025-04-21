@@ -2,81 +2,46 @@
 
 extern int	g_trigger;
 
-size_t	ft_get_shortest(char *line)
+size_t	ft_herdoclen(t_data *data)
 {
 	size_t	i;
 
 	i = 0;
-	while (line[i])
+	while (data)
 	{
-		if (i == 0 && ((line[i] >= '0' && line[i] <= '9')
-				|| line[i] == '-' || line[i] == '?'
-				|| line[i] == '*' || line[i] == '$'))
-			return (1);
-		if (!((line[i] >= '0' && line[i] <= '9')
-				|| (line[i] >= 'A' && line[i] <= 'Z')
-				|| (line[i] >= 'a' && line[i] <= 'z')
-				|| line[i] == '_'))
-			break ;
-		i++;
+		if (data->type == 4)
+			i++;
+		data = data->next;
 	}
 	return (i);
 }
 
-long	ft_expand(t_table *env, int fd, char *line)
-{
-	size_t	skip;
-	char	*tmp;
-	char	*msg;
-
-	skip = ft_get_shortest(line);
-	if (skip)
-	{
-		tmp = ft_strdup_str(line, skip);
-		if (!tmp)
-			return (-1);
-		msg = ft_get_value(env, tmp);
-		ft_printf(fd, "%s", &msg);
-		free(tmp);
-	}
-	else
-		write(fd, "$", 1);
-	return (skip);
-}
-
-int	ft_write_and_expand(t_table *env, int fd, char *line, int expand)
+int	ft_open_herdocs(t_data *data)
 {
 	size_t	i;
-	long	skip;
+	int		*hd;
+	char	**hd_name;
+	int		result;
 
 	i = 0;
-	while (line[i])
+	hd = ft_get_collector()->here_doc;
+	hd_name = ft_get_collector()->tmp_files;
+	while (data)
 	{
-		if (expand && line[i] == '$')
+		if (data->type == 4)
 		{
-			skip = ft_expand(env, fd, &line[i + 1]);
-			if (skip == -1)
-				return (0);
-			i += skip;
+			hd[i + 1] = -1;
+			hd_name[i + 1] = NULL;
+			result = ft_here_doc(data->content, &hd[i], &hd_name[i], i);
+			if (!result)
+				return (ft_free_heredoc(1), 0);
+			if (result == 130)
+				return (ft_free_heredoc(1), ft_addcopy_to_env("?", "130", 0) * 2);
+			i++;
 		}
-		else
-			write(fd, &line[i], 1);
-		i++;
+		data = data->next;
 	}
-	write(fd, "\n", 1);
-	return (1);
-}
-
-int	ft_remove_quotes(char **limitter)
-{
-	size_t	size;
-
-	size = ft_strlen_str(*limitter, 0);
-	if (!ft_strchr_str(*limitter, size, '"') && !ft_strchr_str(*limitter, size, '\''))
-		return (1);
-	if (!ft_strdup_str_env(*limitter, size, 0, limitter))
-		return (-1);
-	return (0);
+	return (hd[i] = -1, 1);
 }
 
 int	ft_open_tmp_file(int fd[2], char **tmp, size_t i)
@@ -98,10 +63,36 @@ int	ft_open_tmp_file(int fd[2], char **tmp, size_t i)
 	return (1);
 }
 
+int	ft_hd_child(int fd, int *in, char *limitter, int expand)
+{
+	char	*line;
+
+	*in = -2;
+	ft_clean_collector(3);
+	rl_catch_signals = 1;
+	g_trigger = -3;
+	line = readline("> ");
+	while (line && ft_strcmp_str(line, limitter, ft_strlen_str(line, 0) + 1))
+	{
+		if (!ft_write_and_expand(*ft_envirement(), fd, line, expand))
+			return (free(line), close(fd), 1);
+		free(line);
+		line = readline("> ");
+	}
+	(close(fd), ft_destroytable(ft_envirement()),
+		ft_get_collector()->delete_hd = 0,
+		ft_clean_collector(7), rl_clear_history());
+	if (g_trigger == 130)
+		return (ft_get_all(NULL, 0, 1), 130);
+	if (!line)
+		ft_printf(2, "minishell: warning: here\
+document delimited by end-of-file (wanted `%s')\n", &limitter);
+	return (ft_get_all(NULL, 0, 1), 0);
+}
+
 int	ft_here_doc(char *limitter, int *in, char **tmp, size_t i)
 {
 	int		fd[2];
-	char	*line;
 	int		expand;
 	int		pid;
 	int		result;
@@ -113,28 +104,11 @@ int	ft_here_doc(char *limitter, int *in, char **tmp, size_t i)
 		return (*in = -1, 0);
 	pid = fork();
 	if (pid == -1)
-		return (0);
+		return (close(fd[0]), close(fd[1]), *in = -1, 0);
 	if (pid == 0)
 	{
-		*in = -2;
-		ft_clean_collector(3);
-		rl_catch_signals = 1;
-		g_trigger = -3;
-		close(fd[0]);
-		line = readline("> ");
-		while (line && ft_strcmp_str(line, limitter, ft_strlen_str(line, 0) + 1))
-		{
-			if (!ft_write_and_expand(*ft_envirement(), fd[1], line, expand))
-				return (free(line), close(fd[1]), 0);
-			free(line);
-			line = readline("> ");
-		}
-		(close(fd[1]), ft_get_all(NULL, 0, 1), ft_destroytable(ft_envirement()), ft_get_collector()->delete_hd = 0, ft_clean_collector(7), rl_clear_history());
-		if (g_trigger == 130)
-			(exit(130));
-		if (!line)
-			ft_printf(2, "bash: warning: here-document delimited by end-of-file (wanted `%s')\n", &limitter);
-		exit(0);
+		(close(fd[0]), result = ft_hd_child(fd[1], in, limitter, expand));
+		exit(result);
 	}
 	wait(&result);
 	result = WEXITSTATUS(result);
