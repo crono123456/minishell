@@ -117,24 +117,20 @@ int	ft_reset_io(int og_io[2])
 int	ft_execute_in_shell(t_data **data, int integers[2][2], char *envc[])
 {
 	t_command	command;
-	int			*io;
-	int			*og_io;
 	int			exit_status;
 
-	og_io = integers[1];
-	io = integers[0];
-	if (!ft_openio(io, *data))
+	if (!ft_openio(integers[0], *data))
 			return (0);
 	if (!ft_get_to_pipe(&command, data, ft_get_value(*ft_envirement(), "PATH"), envc))
 		return (0);
-	ft_set_command_io(&command, io[0], io[1], -1);
-	if (!ft_get_backup(og_io))
+	ft_set_command_io(&command, integers[0][0], integers[0][1], -1);
+	if (!ft_get_backup(integers[1]))
 		return (0);
-	if (!ft_redirect(io[0], 0) || !ft_redirect(io[1], 1))
-		return (close(io[0]), close(io[1]), 0);
+	if (!ft_redirect(integers[0][0], 0) || !ft_redirect(integers[0][1], 1))
+		return (close(integers[0][0]), close(integers[0][1]), 0);
 	exit_status = ft_execute_built_in(command.name, command.argv, 0);
 	free(command.name), free(command.argv);
-	if (!ft_reset_io(og_io))
+	if (!ft_reset_io(integers[1]))
 		return (0);
 	if (exit_status == -1)
 		return (0);
@@ -146,31 +142,27 @@ int	ft_execute_in_shell(t_data **data, int integers[2][2], char *envc[])
 int	ft_execute_in_chp(t_data **data, int integers[2][2], char *envc[])
 {
 	t_command	command;
-	int			*io;
-	int			*p;
 
-	io = integers[0];
-	p = integers[1];
-	if (!ft_openio(io, *data))
+	if (!ft_openio(integers[0], *data))
 			return (0);
-	if (io[0] == -1)
+	if (integers[0][0] == -1)
 		return (-1);
 	if (!ft_get_to_pipe(&command, data, ft_get_value(*ft_envirement(), "PATH"), envc))
 		return (0);
 	if ((*data) && (*data)->type == 7)
 	{
-		if (pipe(p) == -1)
+		if (pipe(integers[1]) == -1)
 			return (0);
 		(*data) = (*data)->next;
 	}
-	if (io[1] == -2 && p[1] != -2)
-		io[1] = p[1];
-	ft_set_command_io(&command, io[0], io[1], p[0]);
+	if (integers[0][1] == -2 && integers[1][1] != -2)
+		integers[0][1] = integers[1][1];
+	ft_set_command_io(&command, integers[0][0], integers[0][1], integers[1][0]);
 	if (!ft_execute_in_child(command))
 		return (0);
-	if (p[0] != -2)
-		io[0] = p[0];
-	return (ft_init_fd(p), io[1] = -2, 1);
+	if (integers[1][0] != -2)
+		integers[0][0] = integers[1][0];
+	return (ft_init_fd(integers[1]), integers[0][1] = -2, 1);
 }
 
 int	ft_choose_method(t_data *data)
