@@ -11,7 +11,7 @@ int	ft_other_returns(t_data **l, int n, char *content)
 		(*l)->content = NULL;
 	if (n != 1 && ((*l)->type == 5 || (*l)->type == 6 || (*l)->type == 3))
 		return (ft_printf(2, "bash: %s: ambiguous redirect\n", &content), 1);
-	while ((*l)->content[i])
+	while (n != 5 && (*l)->content[i])
 	{
 		if (ft_space((*l)->content[i]))
 		{
