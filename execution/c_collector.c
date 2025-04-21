@@ -2,18 +2,20 @@
 
 t_collector	*ft_get_collector(void)
 {
-	static t_collector	collector;
+	static t_collector	collector = {NULL, NULL, { -1 }, {NULL}, 0, 1};
 
 	return (&collector);
 }
 
 void	ft_clean_collector(int degree)
 {
-	t_collector *c;
+	t_collector	*c;
+
 	c = ft_get_collector();
 	if (degree - 4 >= 0)
 	{
-		ft_free_int();
+		ft_free_int(c->delete_hd);
+		c->delete_hd = 1;
 		degree -= 4;
 	}
 	if (degree - 2 >= 0)

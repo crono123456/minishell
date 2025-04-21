@@ -42,6 +42,7 @@ typedef	struct s_collector
 	int				here_doc[17];
 	char			*tmp_files[17];
 	int				get_us;
+	int				delete_hd;
 }					t_collector;
 
 /*Adds a new chunk to the end of the chunks list*/
@@ -73,6 +74,6 @@ void		ft_destroychildren(t_child_process **children);
 
 int			ft_isdir(char *dir);
 
-void		ft_free_int();
+void		ft_free_int(int delete_hd);
 
 #endif

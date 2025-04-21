@@ -116,6 +116,7 @@ int	ft_here_doc(char *limitter, int *in, char **tmp, size_t i)
 		return (0);
 	if (pid == 0)
 	{
+		*in = -2;
 		ft_clean_collector(3);
 		rl_catch_signals = 1;
 		g_trigger = -3;
@@ -124,16 +125,16 @@ int	ft_here_doc(char *limitter, int *in, char **tmp, size_t i)
 		while (line && ft_strcmp_str(line, limitter, ft_strlen_str(line, 0) + 1))
 		{
 			if (!ft_write_and_expand(*ft_envirement(), fd[1], line, expand))
-				return (free(line), close(fd[0]), close(fd[1]), *in = -1, 0);
+				return (free(line), close(fd[1]), 0);
 			free(line);
 			line = readline("> ");
 		}
-		ft_get_all(NULL, 0, 1);
+		(close(fd[1]), ft_get_all(NULL, 0, 1), ft_destroytable(ft_envirement()), ft_get_collector()->delete_hd = 0, ft_clean_collector(7), rl_clear_history());
 		if (g_trigger == 130)
-			(close(fd[1]), exit(130));
+			(exit(130));
 		if (!line)
 			ft_printf(2, "bash: warning: here-document delimited by end-of-file (wanted `%s')\n", &limitter);
-		(close(fd[1]), exit(0));
+		exit(0);
 	}
 	wait(&result);
 	result = WEXITSTATUS(result);

@@ -143,7 +143,7 @@ int main(int argc, char *argv[], char *arge[])
 	(void)argc;
 	if (!isatty(0))
 		return (ft_printf(2, "minishell: can't detect a tty in stdin\n", NULL), 2);
-	ft_clean_collector(3);
+	ft_clean_collector(7);
 	rtn = 0;
 	rl_catch_signals = 0;
 	ft_signal_event(SIGINT, ft_handler);
