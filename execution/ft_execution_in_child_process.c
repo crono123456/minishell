@@ -18,7 +18,9 @@ int	ft_execute_cmd(t_command command,
 	if (!command.name)
 		return (g_trigger);
 	if (exec(command.name, command.argv, command.env) == -1)
-		return (ft_clean_command(command), g_trigger);
+		return (ft_get_all(NULL, 0, 1), ft_get_collector()->delete_hd = 0,
+			ft_clean_collector(7), ft_destroytable(ft_envirement()),
+			ft_clean_command(command), g_trigger);
 	return (1);
 }
 
@@ -38,7 +40,6 @@ int	ft_execute_in_child(t_command command)
 		if (command.is_built_in)
 			exec = ft_execve_built_in_child;
 		status = ft_execute_cmd(command, exec);
-		(ft_get_all(NULL, 0, 1), ft_clean_collector(3));
 		exit(status);
 	}
 	if (command.in >= 0)

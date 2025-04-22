@@ -65,7 +65,8 @@ int	ft_parenthesis(char *name)
 	char		*prompt;
 
 	ft_get_all(NULL, 0, 1);
-	ft_clean_collector(3);
+	ft_get_collector()->delete_hd = 0;
+	ft_clean_collector(7);
 	size = ft_strlen_str(name, 0) - 2;
 	prompt = ft_strdup_str(&name[1], size);
 	if (!prompt)

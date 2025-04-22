@@ -77,5 +77,5 @@ int	main(int argc, char *argv[], char *arge[])
 	}
 	return (rl_clear_history(), ft_stol_ptr(ft_get_value(*ft_envirement(), "?"),
 			&rtn), ft_get_all(NULL, 0, 1),
-		ft_destroytable(ft_envirement()), ft_clean_collector(3), rtn % 255);
+		ft_destroytable(ft_envirement()), ft_clean_collector(7), rtn % 255);
 }
