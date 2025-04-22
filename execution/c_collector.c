@@ -2,7 +2,7 @@
 
 t_collector	*ft_get_collector(void)
 {
-	static t_collector	collector = {NULL, NULL, { -1 }, {NULL}, 0, 1};
+	static t_collector	collector = {NULL, NULL, {-1}, {NULL}, 0, 1};
 
 	return (&collector);
 }

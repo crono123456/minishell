@@ -7,7 +7,8 @@ void	ft_clean_command(t_command	command)
 	ft_free_str(command.env);
 }
 
-void	ft_set_command_env(t_command *command, char *name, char **argv, char **env)
+void	ft_set_command_env(t_command *command,
+		char *name, char **argv, char **env)
 {
 	command->is_built_in = 0;
 	if (name && ft_is_built_in(name))

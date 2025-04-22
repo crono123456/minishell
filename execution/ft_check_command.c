@@ -26,7 +26,8 @@ static int	ft_is_relative_cmd(char *cmd, char **result, int built)
 				"minishell: %s: Is a directory\n", &cmd), g_trigger = 126, 1);
 	if (access(tmp, F_OK) == -1)
 		return (free(tmp), ft_printf(2,
-				"minishell: %s: No such file or directory\n", &cmd), g_trigger = 127, 1);
+				"minishell: %s: No such file or directory\n",
+				&cmd), g_trigger = 127, 1);
 	if (access(tmp, X_OK) == -1)
 		return (free(tmp), ft_printf(2,
 				"minishell: %s: Permission denied\n", &cmd), g_trigger = 126, 1);

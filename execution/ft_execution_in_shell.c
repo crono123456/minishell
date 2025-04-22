@@ -1,0 +1,59 @@
+#include "execution.h"
+
+int	ft_dupio(int io[2])
+{
+	io[0] = dup(0);
+	if (io[0] == -1)
+		return (0);
+	io[1] = dup(1);
+	if (io[1] == -1)
+		return (close(io[0]), 0);
+	return (1);
+}
+
+int	ft_get_backup(int og_io[2])
+{
+	og_io[0] = dup(0);
+	if (og_io[0] == -1)
+		return (0);
+	og_io[1] = dup(1);
+	if (og_io[1] == -1)
+		return (close(og_io[0]), 0);
+	return (1);
+}
+
+int	ft_reset_io(int og_io[2])
+{
+	if (dup2(og_io[0], 0) == -1)
+		return (close(og_io[0]), close(og_io[1]), 0);
+	close(og_io[0]);
+	if (dup2(og_io[1], 1) == -1)
+		return (close(og_io[1]), 0);
+	return (close(og_io[1]), 1);
+}
+
+int	ft_execute_in_shell(t_data **data, int integers[2][2], char *envc[])
+{
+	t_command	command;
+	int			exit_status;
+
+	if (!ft_openio(integers[0], *data))
+		return (0);
+	if (!ft_get_to_pipe(&command, data,
+			ft_get_value(*ft_envirement(), "PATH"), envc))
+		return (0);
+	ft_set_command_io(&command, integers[0][0], integers[0][1], -1);
+	if (!ft_get_backup(integers[1]))
+		return (0);
+	if (!ft_redirect(integers[0][0], 0) || !ft_redirect(integers[0][1], 1))
+		return (close(integers[0][0]), close(integers[0][1]), 0);
+	exit_status = ft_execute_built_in(command.name, command.argv, 0);
+	(free(command.name), free(command.argv));
+	if (!ft_reset_io(integers[1]))
+		return (0);
+	if (exit_status == -1)
+		return (0);
+	if (!ft_exit_status(exit_status))
+		return (0);
+	return (1);
+}

@@ -13,14 +13,16 @@ int	ft_open(char *file, int flag, int permition, int check)
 	else if (check == R_OK && ft_isdir(file))
 		is_dir = 1;
 	if (check != W_OK && !is_dir && access(file, F_OK) == -1)
-		return (ft_printf(2, "minishell: %s: No such file or directory\n", &file), -1);
+		return (ft_printf(2,
+				"minishell: %s: No such file or directory\n", &file), -1);
 	else if (check == W_OK && access(file, F_OK) == -1)
 		to_create = 1;
 	if (!to_create && access(file, check) == -1)
 		return (ft_printf(2, "minishell: %s: Permission denied\n", &file), -1);
 	fd = open(file, flag, permition);
 	if (fd == -1 && check == W_OK)
-		return (ft_printf(2, "minishell: %s: No such file or directory\n", &file), -1);
+		return (ft_printf(2,
+				"minishell: %s: No such file or directory\n", &file), -1);
 	return (fd);
 }
 
@@ -54,9 +56,31 @@ int	ft_openout(char *file, int isappend, int *out)
 	return (1);
 }
 
+int	ft_processing_io(t_data *data, int io[2], t_collector *c, size_t i)
+{
+	int			res;
+
+	if (data->type == 4)
+	{
+		res = ft_openin(data->content,
+				data->type - 3, &io[0], (c->here_doc)[i]);
+		(c->here_doc)[i] = -2;
+		i++;
+	}
+	else if (data->type == 3)
+		res = ft_openin(data->content, data->type - 3, &io[0], -1);
+	else if (data->type == 5 || data->type == 6)
+		res = ft_openout(data->content, data->type - 5, &io[1]);
+	if (!res)
+		return (0);
+	if (io[0] == -1 || io[1] == -1)
+		return (2);
+	return (1);
+}
+
 int	ft_openio(int io[2], t_data *data)
 {
-	int 		res;
+	int			res;
 	t_collector	*c;
 	size_t		i;
 
@@ -67,19 +91,10 @@ int	ft_openio(int io[2], t_data *data)
 		i++;
 	while (data && data->type != 7)
 	{
-		if (data->type == 4)
-		{
-			res = ft_openin(data->content, data->type - 3, &io[0], (c->here_doc)[i]);
-			(c->here_doc)[i] = -2;
-			i++;
-		}
-		else if (data->type == 3)
-			res = ft_openin(data->content, data->type - 3, &io[0], -1);
-		else if (data->type == 5 || data->type == 6)
-			res = ft_openout(data->content, data->type - 5, &io[1]);
+		res = ft_processing_io(data, io, c, i);
 		if (!res)
 			return (0);
-		if (io[0] == -1 || io[1] == -1)
+		if (res == 2)
 			return (1);
 		data = data->next;
 	}

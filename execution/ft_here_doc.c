@@ -36,7 +36,8 @@ int	ft_open_herdocs(t_data *data)
 			if (!result)
 				return (ft_free_heredoc(1), 0);
 			if (result == 130)
-				return (ft_free_heredoc(1), ft_addcopy_to_env("?", "130", 0) * 2);
+				return (ft_free_heredoc(1),
+					ft_addcopy_to_env("?", "130", 0) * 2);
 			i++;
 		}
 		data = data->next;
@@ -75,7 +76,9 @@ int	ft_hd_child(int fd, int *in, char *limitter, int expand)
 	while (line && ft_strcmp_str(line, limitter, ft_strlen_str(line, 0) + 1))
 	{
 		if (!ft_write_and_expand(*ft_envirement(), fd, line, expand))
-			return (free(line), close(fd), 1);
+			return (free(line), close(fd), ft_destroytable(ft_envirement()),
+				ft_get_collector()->delete_hd = 0,
+				ft_clean_collector(7), rl_clear_history(), 1);
 		free(line);
 		line = readline("> ");
 	}

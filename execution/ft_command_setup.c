@@ -61,7 +61,8 @@ int	ft_get_to_pipe(t_command *command, t_data **data, char	*p, char **env)
 
 	if (!ft_get_argv(data, &argv))
 		return (0);
-	if (argv && ft_get_collector()->get_us && !ft_addcopy_to_env("_", argv[ft_charlistlen(argv) - 1], 3))
+	if (argv && ft_get_collector()->get_us
+		&& !ft_addcopy_to_env("_", argv[ft_charlistlen(argv) - 1], 3))
 		return (ft_free_str(argv), 0);
 	path = NULL;
 	if (argv)

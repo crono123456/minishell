@@ -48,7 +48,11 @@ FEXEC = execution/c_command.c \
 		execution/ft_exit_status.c \
 		execution/ft_child_list.c \
 		execution/ft_here_doc_utils.c \
-		execution/ft_command_setup.c
+		execution/ft_command_setup.c \
+		execution/ft_execution_in_shell.c \
+		execution/ft_io_utils.c \
+		execution/ft_execution_in_child_process.c \
+		execution/ft_prompt.c
 
 FENV =	envirement/c_table.c \
 		envirement/c_table_utils.c \

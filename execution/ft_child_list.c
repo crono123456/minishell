@@ -2,7 +2,7 @@
 
 void	ft_destroychildren(t_child_process **children)
 {
-	t_child_process *child;
+	t_child_process	*child;
 
 	while (*children)
 	{
