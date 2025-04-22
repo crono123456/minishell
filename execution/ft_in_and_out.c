@@ -60,6 +60,7 @@ int	ft_processing_io(t_data *data, int io[2], t_collector *c, size_t i)
 {
 	int			res;
 
+	res = 1;
 	if (data->type == 4)
 	{
 		res = ft_openin(data->content,
@@ -74,7 +75,7 @@ int	ft_processing_io(t_data *data, int io[2], t_collector *c, size_t i)
 	if (!res)
 		return (0);
 	if (io[0] == -1 || io[1] == -1)
-		return (2);
+		return (ft_free_heredoc(1), 2);
 	return (1);
 }
 

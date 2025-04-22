@@ -74,6 +74,6 @@ int	ft_parenthesis(char *name)
 	if (!ft_check_for_double_recursion(prompt))
 		return (free(prompt), 1);
 	if (!ft_treat_prompt(prompt))
-		return (1);
-	return (0);
+		return (free(prompt), 1);
+	return (free(prompt), 0);
 }

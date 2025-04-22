@@ -57,10 +57,10 @@ int	ft_open_tmp_file(int fd[2], char **tmp, size_t i)
 		return (0);
 	fd[1] = open(*tmp, O_RDWR | O_CREAT | O_TRUNC, 0644);
 	if (fd[1] == -1)
-		return (0);
+		return (free(*tmp), *tmp = NULL, 0);
 	fd[0] = open(*tmp, O_RDONLY);
 	if (fd[0] == -1)
-		return (close(fd[1]), 0);
+		return (close(fd[1]), free(*tmp), *tmp = NULL, 0);
 	return (1);
 }
 
@@ -116,6 +116,6 @@ int	ft_here_doc(char *limitter, int *in, char **tmp, size_t i)
 	wait(&result);
 	result = WEXITSTATUS(result);
 	if (result == 130)
-		return (close(fd[0]), close(fd[1]), *in = -1, result);
+		return (close(fd[0]), close(fd[1]), *in = -2, result);
 	return (close(fd[1]), *in = fd[0], 1);
 }

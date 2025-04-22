@@ -1,6 +1,6 @@
 #include "built_in.h"
 
-int	ft_execute_built_in(char *name, char **argv, int in_child)
+int	ft_execute_built_in(char *name, char **argv, char **env, int in_child)
 {
 	int	rtn;
 
@@ -14,7 +14,7 @@ int	ft_execute_built_in(char *name, char **argv, int in_child)
 	else if (!ft_strcmp_str(name, "pwd", 4))
 		rtn = ft_pwd();
 	else if (!ft_strcmp_str(name, "exit", 6))
-		rtn = ft_exit(argv, in_child);
+		rtn = ft_exit(name, argv, env, in_child);
 	else if (!ft_strcmp_str(name, "cd", 3))
 		rtn = ft_cd(argv);
 	else if (!ft_strcmp_str(name, "export", 7))
@@ -30,11 +30,13 @@ int	ft_execve_built_in_child(const char *name,
 	int	rtn;
 
 	(void)env;
-	rtn = ft_execute_built_in((char *)name, (char **)argv, 1);
+	rtn = ft_execute_built_in((char *)name, (char **)argv, (char **)env, 1);
 	if (rtn == -1 && name[0] == '(')
 		rtn = ft_parenthesis((char *)name);
 	if (rtn != -1)
-		(ft_get_all(NULL, 0, 1), ft_destroytable(ft_envirement()),
+		(free((char *)name), free((char **)argv),
+			ft_free_str((char **)env), ft_get_all(NULL, 0, 1),
+			ft_destroytable(ft_envirement()),
 			rl_clear_history(), exit(rtn));
 	return (rtn);
 }

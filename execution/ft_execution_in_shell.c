@@ -47,7 +47,7 @@ int	ft_execute_in_shell(t_data **data, int integers[2][2], char *envc[])
 		return (0);
 	if (!ft_redirect(integers[0][0], 0) || !ft_redirect(integers[0][1], 1))
 		return (close(integers[0][0]), close(integers[0][1]), 0);
-	exit_status = ft_execute_built_in(command.name, command.argv, 0);
+	exit_status = ft_execute_built_in(command.name, command.argv, command.env, 0);
 	(free(command.name), free(command.argv));
 	if (!ft_reset_io(integers[1]))
 		return (0);
