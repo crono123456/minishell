@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:51:33 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:51:34 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/23 15:05:08 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@ char	*ft_mix(char *s1, char *s2)
 		if (!tmp)
 			return (NULL);
 	}
-	result = ft_strjoin_str(tmp, s2, ft_strlen_str(tmp, 0), ft_strlen_str(s2, 0));
+	result = ft_strjoin_str(tmp, s2,
+			ft_strlen_str(tmp, 0), ft_strlen_str(s2, 0));
 	free(tmp);
 	if (!result)
 		return (NULL);
@@ -56,7 +57,8 @@ static DIR	*ft_opendir(char *path, char **pattern, char **addon)
 	if (!path)
 		return (*addon = path, opendir("."));
 	else
-		return (*addon = ft_strdup_str(path, ft_strlen_str(path, 0)), opendir(path));
+		return (*addon = ft_strdup_str(path,
+				ft_strlen_str(path, 0)), opendir(path));
 }
 
 static int	ft_add_to_result(struct dirent *dir,
