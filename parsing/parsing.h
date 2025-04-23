@@ -2,20 +2,10 @@
 # define PARSING_H
 
 
-# include <stdio.h>
-# include <unistd.h>
 # include <readline/readline.h>
 # include <readline/history.h>
-# include <stdlib.h>
-# include <sys/wait.h>
 # include "../envirement/envirement.h"
 # include "../wildcard/wildcard.h"
-# include "../wildcard/wildcard.h"
-# include <fcntl.h>
-# include <dirent.h>
-
-# define GREEN   "\x1b[32m"
-# define RESET   "\x1b[0m"
 
 typedef struct s_data
 {
