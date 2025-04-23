@@ -3,9 +3,7 @@
 
 # include <dirent.h>
 # include <stdio.h>
-# include <stdlib.h>
 # include <sys/stat.h>
-# include <limits.h>
 # include "../str/ft_str.h"
 
 char	*ft_mix(char *s1, char *s2);
