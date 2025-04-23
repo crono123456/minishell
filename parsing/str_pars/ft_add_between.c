@@ -71,6 +71,7 @@ int	ft_apply_remove(t_data *l, t_data **befor)
 
 	if (!ft_strdup_str_env(l->content, ft_strlen(l->content), 0, &content))
 		return (0);
+	(ft_replace(content, -2, '"'), ft_replace(content, -1, '\''));
 	l->content = content;
 	*befor = l;
 	return (1);

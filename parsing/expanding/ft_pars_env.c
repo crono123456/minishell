@@ -56,7 +56,10 @@ static int	ft_get_text(char *str, t_others **others, char **text, char **dest)
 	else if (l == -1)
 		return (ft_print_errors(&str[(*others)->init->i], 1), -1);
 	if (((*others)->init->end + 1) % 2 != 0 && (*others)->init->boo % 2 == 0)
+	{
 		*text = ft_get_value((*others)->item, result);
+		(ft_replace(*text, '"', -2), ft_replace(*text, '\'', -1));
+	}
 	else
 		*text = result;
 	(*others)->init->boo = 0;

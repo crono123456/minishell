@@ -12,6 +12,21 @@
 
 #include "../parsing.h"
 
+void	ft_replace(char *str, char from, char to)
+{
+	size_t	i;
+
+	i = 0;
+	if (!str)
+		return ;
+	while (str[i])
+	{
+		if (str[i] == from)
+			str[i] = to;
+		i++;
+	}
+}
+
 int	ft_get_join_char(char *str, t_others **others, char **dest)
 {
 	char	b;
