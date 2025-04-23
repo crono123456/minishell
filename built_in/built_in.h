@@ -1,11 +1,7 @@
 #ifndef BUILT_IN_H
 # define BUILT_IN_H
 
-# include <linux/limits.h>
 # include "../execution/execution.h"
-# include "../parsing/parsing.h"
-# include "../envirement/envirement.h"
-# include <linux/limits.h>
 
 int		ft_check_flag(char flag, char **argv, char ***setargv);
 int		ft_env(char **argv);

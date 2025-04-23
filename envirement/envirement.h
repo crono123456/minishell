@@ -1,12 +1,8 @@
 #ifndef ENVIREMENT_H
 # define ENVIREMENT_H
 
-# include <stdlib.h>
 # include <linux/limits.h>
-# include <stdio.h>
-# include <unistd.h>
 # include "../str/ft_str.h"
-# define LONG_MAX __LONG_MAX__
 
 typedef struct s_table
 {

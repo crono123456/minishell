@@ -1,14 +1,9 @@
 #ifndef EXECUTION_H
 # define EXECUTION_H
 
-# include <stdlib.h>
-# include <stdio.h>
 # include <fcntl.h>
 # include <sys/stat.h>
 # include <sys/wait.h>
-# include <signal.h>
-# include "../envirement/envirement.h"
-# include "../parsing/parsing.h"
 # include "../parsing/parsing.h"
 # include "../built_in/built_in.h"
 
