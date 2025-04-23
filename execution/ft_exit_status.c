@@ -6,13 +6,36 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:31 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:49:32 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/23 18:19:33 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
 
 extern int	g_trigger;
+
+char	*ft_get_tmp_file_name(void)
+{
+	char	number[11];
+	char	*tmp;
+	size_t	i;
+	size_t	size;
+
+	i = 0;
+	while (i < 2147483647)
+	{
+		size = ft_nbrlen(i + 1);
+		ft_itoa(i + 1, number, size);
+		tmp = ft_strjoin_str("/tmp/minishell_heredoc", number, 22, size);
+		if (!tmp)
+			return (0);
+		if (access(tmp, F_OK) == -1)
+			return (tmp);
+		free(tmp);
+		i++;
+	}
+	return (NULL);
+}
 
 int	ft_get_exit(void)
 {

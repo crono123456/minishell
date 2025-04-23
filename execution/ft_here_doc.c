@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:37 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:49:38 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/23 18:17:24 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ int	ft_open_herdocs(t_data *data)
 		{
 			hd[i + 1] = -1;
 			hd_name[i + 1] = NULL;
-			result = ft_here_doc(data->content, &hd[i], &hd_name[i], i);
+			result = ft_here_doc(data->content, &hd[i], &hd_name[i]);
 			if (!result)
 				return (ft_free_heredoc(1), 0);
 			if (result == 130)
@@ -57,14 +57,9 @@ int	ft_open_herdocs(t_data *data)
 	return (hd[i] = -1, 1);
 }
 
-int	ft_open_tmp_file(int fd[2], char **tmp, size_t i)
-{
-	char	number[11];
-	size_t	size;
-
-	size = ft_nbrlen(i + 1);
-	ft_itoa(i + 1, number, size);
-	*tmp = ft_strjoin_str("/tmp/minishell_heredoc", number, 22, size);
+int	ft_open_tmp_file(int fd[2], char **tmp)
+{	
+	*tmp = ft_get_tmp_file_name();
 	if (!*tmp)
 		return (0);
 	fd[1] = open(*tmp, O_RDWR | O_CREAT | O_TRUNC, 0644);
@@ -105,7 +100,7 @@ document delimited by end-of-file (wanted `%s')\n", &limitter);
 	return (ft_get_all(NULL, 0, 1), 0);
 }
 
-int	ft_here_doc(char *limitter, int *in, char **tmp, size_t i)
+int	ft_here_doc(char *limitter, int *in, char **tmp)
 {
 	int		fd[2];
 	int		expand;
@@ -115,7 +110,7 @@ int	ft_here_doc(char *limitter, int *in, char **tmp, size_t i)
 	expand = ft_remove_quotes(&limitter);
 	if (expand == -1)
 		return (*in = -1, 0);
-	if (!ft_open_tmp_file(fd, tmp, i))
+	if (!ft_open_tmp_file(fd, tmp))
 		return (*in = -1, 0);
 	pid = fork();
 	if (pid == -1)

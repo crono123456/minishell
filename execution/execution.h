@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:11 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:49:12 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/23 18:19:27 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ void		ft_set_command_io(t_command *command,
 				int in, int out, int to_close);
 void		ft_clean_command(t_command	command);
 
-int			ft_here_doc(char *limitter, int *in, char **tmp, size_t i);
+int			ft_here_doc(char *limitter, int *in, char **tmp);
 
 int			ft_openio(int io[2], t_data *data);
 int			ft_checkcmd(char	*cmd, char **path, char **result);
@@ -89,6 +89,7 @@ void		ft_free_heredoc(int delete_hd);
 size_t		ft_get_shortest(char *line);
 int			ft_write_and_expand(t_table *env, int fd, char *line, int expand);
 int			ft_remove_quotes(char **limitter);
+char		*ft_get_tmp_file_name(void);
 int			ft_open_herdocs(t_data *data);
 
 int			ft_get_to_pipe(t_command *command,
