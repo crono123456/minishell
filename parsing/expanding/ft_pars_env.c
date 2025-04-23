@@ -17,9 +17,9 @@ static int	ft_get_result(char *text, t_others **others
 	while (str[l] && l < ((*others)->init)->i + 1)
 		l++;
 	if ((!ft_is_alpha(str[((*others)->init)->i])
-		&& (!str[l] 
-			|| !ft_strcmp_pars(&str[l])) && j != 0) || n != 0)
-			(*others)->init->i--;
+			&& (!str[l]
+				|| !ft_strcmp_pars(&str[l])) && j != 0) || n != 0)
+		(*others)->init->i--;
 	n = ft_strdup_env(text, j, result, (*others)->init->boo);
 	if (!n)
 		return (0);
@@ -32,23 +32,12 @@ static int	ft_get_result(char *text, t_others **others
 
 static int	ft_get_text(char *str, t_others **others, char **text, char **dest)
 {
-	char	b;
 	int		l;
 	char	*result;
 
 	result = 0;
-	b = ft_special_chars(str[((*others)->init)->i]);
-	if ((((*others)->init->end + 1) % 2 != 0
-			&& (!str[((*others)->init)->i] || b != 0)))
-	{
-		if (ft_num_qout(&str[((*others)->init)->i], b, ((*others)->init)->boo) % 2 != 0
-				&& ((*others)->init)->boo % 2 == 0)
-		{
-			*dest = ft_join_with_char("$", b);
-			if (!*dest)
-				return (0);
-		}
-	}
+	if (!ft_get_join_char(str, others, dest))
+		return (0);
 	l = ft_get_result(&str[(*others)->init->i], others, str, &result);
 	if (l == 0)
 		return (0);

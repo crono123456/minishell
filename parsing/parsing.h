@@ -1,7 +1,6 @@
 #ifndef PARSING_H
 # define PARSING_H
 
-
 # include "../wildcard/wildcard.h"
 # include <readline/readline.h>
 # include <readline/history.h>
@@ -47,6 +46,7 @@ typedef struct s_init
 	char	*string;
 }	t_init;
 
+int		ft_get_join_char(char *str, t_others **others, char **dest);
 int		ft_strcmp_pars(char *str);
 char	ft_special_chars(char c);
 int		check_node_count(int type);

@@ -18,14 +18,12 @@ int	ft_get_size_result(char *text, t_others **others, int boo, int *n)
 			j--;
 		return (j);
 	}
-	while (text[j] && ft_alpha_num(text[j]))
+	while (text[j] && ft_alpha_num(text[j]) && *n == 0)
 	{
 		if (text[j] >= '0' && text[j] <= '9' && j == 0)
 			(*n)++;
 		j++;
 		((*others)->init)->i++;
-		if (*n != 0)
-			break ;
 	}
 	return (j);
 }
