@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:37 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 18:17:24 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/24 13:58:08 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ int	ft_open_tmp_file(int fd[2], char **tmp)
 	*tmp = ft_get_tmp_file_name();
 	if (!*tmp)
 		return (0);
-	fd[1] = open(*tmp, O_RDWR | O_CREAT | O_TRUNC, 0644);
+	fd[1] = open(*tmp, O_RDWR | O_CREAT | O_TRUNC, S_IRUSR | S_IWUSR);
 	if (fd[1] == -1)
 		return (free(*tmp), *tmp = NULL, 0);
 	fd[0] = open(*tmp, O_RDONLY);
