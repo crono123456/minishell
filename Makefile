@@ -82,7 +82,7 @@ OBUIN = $(FBUIN:.c=.o)
 
 all: $(NAME)
 
-$(NAME): minishell.c $(OSTR) $(OWDCD) $(OENV) $(OEXEC) $(OPRS) $(OBUIN)
+$(NAME): minishell.h minishell.c $(OSTR) $(OWDCD) $(OENV) $(OEXEC) $(OPRS) $(OBUIN)
 	cc $(FLAGS) $^ -lreadline -o $@
 
 $(OWDCD): %.o: %.c wildcard/wildcard.h str/ft_str.h
@@ -91,10 +91,10 @@ $(OWDCD): %.o: %.c wildcard/wildcard.h str/ft_str.h
 $(OENV): %.o: %.c envirement/envirement.h str/ft_str.h
 	cc $(CFLAGS) -c $< -o $@
 
-$(OEXEC): %.o: %.c execution/execution.h envirement/envirement.h str/ft_str.h
+$(OEXEC): %.o: %.c execution/execution.h envirement/envirement.h str/ft_str.h parsing/parsing.h built_in/built_in.h wildcard/wildcard.h
 	cc $(CFLAGS) -c $< -o $@
 
-$(OPRS): %.o: %.c parsing/parsing.h envirement/envirement.h str/ft_str.h
+$(OPRS): %.o: %.c parsing/parsing.h envirement/envirement.h str/ft_str.h wildcard/wildcard.h
 	cc $(CFLAGS) -c $< -o $@
 
 $(OSTR): %.o: %.c str/ft_str.h
@@ -107,6 +107,6 @@ clean:
 	rm -f $(OWDCD) $(OSTR) $(OENV) $(OEXEC) $(OPRS) $(OBUIN)
 
 fclean: clean
-	rm -f $(NAME) $(NAME).leaks.txt
+	rm -f $(NAME)
 
 re: fclean all
