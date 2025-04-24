@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:52:17 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:52:18 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/24 16:07:16 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,19 +29,22 @@ int	ft_treat_prompt(char *str)
 {
 	t_data		*data;
 	t_others	*o;
+	int			result;
 
 	if (!str)
 		return (ft_printf(1, "exit\n", NULL), 0);
 	if (*str)
 		add_history(str);
-	if (!ft_get_comands(str, &data, ft_envirement(), &o))
-		return (free(str), 0);
+	result = ft_get_comands(str, &data, ft_envirement(), &o);
 	free(str);
-	if (!data)
+	if (!result)
+		return (0);
+	if (result == -1)
 		return (ft_exit_status(2));
+	if (!data)
+		return (1);
 	if (!ft_execute(data))
 		return (0);
-	ft_get_all(NULL, 0, 1);
 	return (1);
 }
 
