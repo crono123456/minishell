@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:52:13 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:52:14 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/24 20:13:22 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,8 @@ int	ft_execve_built_in_child(const char *name,
 	if (rtn != -1)
 		(free((char *)name), free((char **)argv),
 			ft_free_str((char **)env), ft_get_all(NULL, 0, 1),
+			ft_get_collector()->delete_hd = 0,
+			ft_clean_collector(7),
 			ft_destroytable(ft_envirement()),
 			rl_clear_history(), exit(rtn));
 	return (rtn);
