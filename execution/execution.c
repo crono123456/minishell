@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:08 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:49:09 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/25 19:46:00 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	ft_execute_chunk(t_data_chunk *chunk, char *envc[],
 		if (!res)
 			return (0);
 		if (res == -1)
-			return (1);
+			return (ft_exit_status(1));
 	}
 	ft_clean_collector(4);
 	if (is_child)
