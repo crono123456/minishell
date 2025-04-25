@@ -2,6 +2,8 @@ CFLAGS = -Wall -Wextra -Werror
 
 NAME = minishell
 
+FNAME = minishell.c
+
 FBUIN =	built_in/ft_execve_built_in.c \
 		built_in/ft_check_flag.c \
 		built_in/env.c \
@@ -79,11 +81,15 @@ OENV = $(FENV:.c=.o)
 OEXEC = $(FEXEC:.c=.o)
 OPRS = $(FPRS:.c=.o)
 OBUIN = $(FBUIN:.c=.o)
+ONAME = $(FNAME:.c=.o)
 
 all: $(NAME)
 
-$(NAME): minishell.c $(OSTR) $(OWDCD) $(OENV) $(OEXEC) $(OPRS) $(OBUIN)
+$(NAME): $(ONAME) $(OSTR) $(OWDCD) $(OENV) $(OEXEC) $(OPRS) $(OBUIN)
 	cc $(FLAGS) $^ -lreadline -o $@
+
+$(ONAME): %.o: %.c execution/execution.h envirement/envirement.h str/ft_str.h parsing/parsing.h built_in/built_in.h wildcard/wildcard.h minishell.h
+	cc $(CFLAGS) -c $< -o $@
 
 $(OWDCD): %.o: %.c wildcard/wildcard.h str/ft_str.h
 	cc $(CFLAGS) -c $< -o $@
@@ -104,7 +110,7 @@ $(OBUIN): %.o: %.c built_in/built_in.h
 	cc $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OWDCD) $(OSTR) $(OENV) $(OEXEC) $(OPRS) $(OBUIN)
+	rm -f $(ONAME) $(OWDCD) $(OSTR) $(OENV) $(OEXEC) $(OPRS) $(OBUIN)
 
 fclean: clean
 	rm -f $(NAME)
