@@ -82,7 +82,7 @@ OBUIN = $(FBUIN:.c=.o)
 
 all: $(NAME)
 
-$(NAME): minishell.h minishell.c $(OSTR) $(OWDCD) $(OENV) $(OEXEC) $(OPRS) $(OBUIN)
+$(NAME): minishell.c $(OSTR) $(OWDCD) $(OENV) $(OEXEC) $(OPRS) $(OBUIN)
 	cc $(FLAGS) $^ -lreadline -o $@
 
 $(OWDCD): %.o: %.c wildcard/wildcard.h str/ft_str.h
