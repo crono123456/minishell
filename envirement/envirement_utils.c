@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:48:42 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:48:43 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/26 14:48:45 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,5 +116,5 @@ char	**ft_get_argenv(t_table *env)
 		}
 		env = env->next;
 	}
-	return (argenv);
+	return (argenv[i] = NULL, argenv);
 }
