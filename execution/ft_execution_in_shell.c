@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:25 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 15:04:21 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/26 16:11:41 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	ft_dupio(int io[2])
 		return (0);
 	io[1] = dup(1);
 	if (io[1] == -1)
-		return (close(io[0]), 0);
+		return (ft_close(io[0]), 0);
 	return (1);
 }
 
@@ -30,18 +30,18 @@ int	ft_get_backup(int og_io[2])
 		return (0);
 	og_io[1] = dup(1);
 	if (og_io[1] == -1)
-		return (close(og_io[0]), 0);
+		return (ft_close(og_io[0]), 0);
 	return (1);
 }
 
 int	ft_reset_io(int og_io[2])
 {
 	if (dup2(og_io[0], 0) == -1)
-		return (close(og_io[0]), close(og_io[1]), 0);
-	close(og_io[0]);
+		return (ft_close(og_io[0]), ft_close(og_io[1]), 0);
+	ft_close(og_io[0]);
 	if (dup2(og_io[1], 1) == -1)
-		return (close(og_io[1]), 0);
-	return (close(og_io[1]), 1);
+		return (ft_close(og_io[1]), 0);
+	return (ft_close(og_io[1]), 1);
 }
 
 int	ft_execute_in_shell(t_data **data, int integers[2][2], char *envc[])
@@ -58,7 +58,7 @@ int	ft_execute_in_shell(t_data **data, int integers[2][2], char *envc[])
 	if (!ft_get_backup(integers[1]))
 		return (0);
 	if (!ft_redirect(integers[0][0], 0) || !ft_redirect(integers[0][1], 1))
-		return (close(integers[0][0]), close(integers[0][1]), 0);
+		return (ft_close(integers[0][0]), ft_close(integers[0][1]), 0);
 	exit_status = ft_execute_built_in(command.name,
 			command.argv, command.env, 0);
 	(free(command.name), free(command.argv));

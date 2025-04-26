@@ -6,11 +6,17 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:52 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:49:53 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/26 16:12:26 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_str.h"
+
+void	ft_close(int fd)
+{
+	if (fd >= 0)
+		close(fd);
+}
 
 int	ft_pow(int nbr, int power)
 {

@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:39 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:49:40 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/26 16:11:41 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,7 @@ int	ft_openin(char *file, int isdoc, int *in, int hd)
 {
 	int		fd;
 
-	if (*in >= 0)
-		close(*in);
+	ft_close(*in);
 	if (!file)
 		return (*in = -1, 1);
 	if (isdoc)
@@ -55,8 +54,7 @@ int	ft_openin(char *file, int isdoc, int *in, int hd)
 
 int	ft_openout(char *file, int isappend, int *out)
 {
-	if (*out >= 0)
-		close(*out);
+	ft_close(*out);
 	if (!file)
 		return (*out = -1, 1);
 	if (isappend)

@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:42 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:49:43 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/26 16:11:41 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	ft_redirect(int new_fd, int og_fd)
 		return (1);
 	if (dup2(new_fd, og_fd) == -1)
 		return (0);
-	close(new_fd);
+	ft_close(new_fd);
 	return (1);
 }
 

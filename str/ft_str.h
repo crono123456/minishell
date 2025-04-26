@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:51:17 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:51:18 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/26 16:12:36 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,5 +32,7 @@ void	ft_printnbr(int fd, long nbr);
 
 size_t	ft_nbrlen(int nbr);
 void	ft_itoa(int nbr, char *result, size_t size);
+
+void	ft_close(int fd);
 
 #endif

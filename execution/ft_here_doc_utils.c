@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:34 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:49:35 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/26 16:11:41 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,7 @@ void	ft_free_heredoc(int delete_hd)
 	i = 0;
 	while (hd_fd[i] != -1)
 	{
-		if (hd_fd[i] >= 0)
-			close(hd_fd[i]);
+		ft_close(hd_fd[i]);
 		hd_fd[i] = -1;
 		if (delete_hd)
 			unlink(hd_tmp[i]);

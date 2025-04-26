@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:37 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/24 16:26:57 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/26 16:11:41 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ int	ft_open_tmp_file(int fd[2], char **tmp)
 		return (free(*tmp), *tmp = NULL, 0);
 	fd[0] = open(*tmp, O_RDONLY);
 	if (fd[0] == -1)
-		return (close(fd[1]), free(*tmp), *tmp = NULL, 0);
+		return (ft_close(fd[1]), free(*tmp), *tmp = NULL, 0);
 	return (1);
 }
 
@@ -83,13 +83,13 @@ int	ft_hd_child(int fd, int *in, char *limitter, int expand)
 	while (line && ft_strcmp_str(line, limitter, ft_strlen_str(line, 0) + 1))
 	{
 		if (!ft_write_and_expand(*ft_envirement(), fd, line, expand))
-			return (free(line), close(fd), ft_destroytable(ft_envirement()),
+			return (free(line), ft_close(fd), ft_destroytable(ft_envirement()),
 				ft_get_collector()->delete_hd = 0,
 				ft_clean_collector(7), rl_clear_history(), 1);
 		free(line);
 		line = readline("> ");
 	}
-	(close(fd), ft_destroytable(ft_envirement()),
+	(ft_close(fd), ft_destroytable(ft_envirement()),
 		ft_get_collector()->delete_hd = 0,
 		ft_clean_collector(7), rl_clear_history());
 	if (g_trigger == 130)
@@ -114,15 +114,15 @@ int	ft_here_doc(char *limitter, int *in, char **tmp)
 		return (*in = -1, 0);
 	pid = fork();
 	if (pid == -1)
-		return (close(fd[0]), close(fd[1]), *in = -1, 0);
+		return (ft_close(fd[0]), ft_close(fd[1]), *in = -1, 0);
 	if (pid == 0)
 	{
-		(close(fd[0]), result = ft_hd_child(fd[1], in, limitter, expand));
+		(ft_close(fd[0]), result = ft_hd_child(fd[1], in, limitter, expand));
 		exit(result);
 	}
 	wait(&result);
 	result = WEXITSTATUS(result);
 	if (result == 130)
-		return (close(fd[0]), close(fd[1]), *in = -2, result);
-	return (close(fd[1]), *in = fd[0], 1);
+		return (ft_close(fd[0]), ft_close(fd[1]), *in = -2, result);
+	return (ft_close(fd[1]), *in = fd[0], 1);
 }

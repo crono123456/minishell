@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:31 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 18:19:33 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/26 16:57:51 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,23 +42,26 @@ int	ft_get_exit(void)
 	t_child_process	*child;
 	int				status;
 	int				exit_status;
-	int				received;
 
-	received = 0;
 	child = ft_get_collector()->child_processes;
+	exit_status = -1;
+	g_trigger = -1;
 	while (child)
 	{
-		g_trigger = -1;
-		if (waitpid(child->pid, &status, 0) == -1)
-			break ;
-		if (!received && WIFSIGNALED(status) && g_trigger != -1)
-			(write(2, "\n", 1), received = 1, exit_status = g_trigger);
-		else
-			exit_status = WEXITSTATUS(status);
+		if (child->pid != -2)
+		{
+			if (g_trigger != 130)
+				g_trigger = -1;
+			waitpid(child->pid, &status, 0);
+			if (WIFSIGNALED(status) && g_trigger != -1)
+				(write(2, "\n", 1), exit_status = g_trigger);
+			else
+				exit_status = WEXITSTATUS(status);
+		}
 		child = child->next;
 	}
 	ft_clean_collector(2);
-	if (!ft_exit_status(exit_status))
+	if (exit_status != -1 && !ft_exit_status(exit_status))
 		return (0);
 	return (1);
 }
