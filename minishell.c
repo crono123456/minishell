@@ -86,7 +86,7 @@ int	main(int argc, char *argv[], char *arge[])
 		result = ft_routine();
 		if (result <= 0)
 			break ;
-		ft_get_all(NULL, 0, 1);	
+		ft_get_all(NULL, 0, 1);
 	}
 	return (rl_clear_history(), ft_stol_ptr(ft_get_value(*ft_envirement(), "?"),
 			&rtn), ft_get_all(NULL, 0, 1),

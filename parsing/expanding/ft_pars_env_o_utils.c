@@ -42,6 +42,8 @@ int	ft_get_join_char(char *str, t_others **others, char **dest)
 			*dest = ft_join_with_char("$", b);
 			if (!*dest)
 				return (0);
+			if (b != 0)
+				(*others)->init->i++;
 		}
 	}
 	return (1);

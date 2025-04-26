@@ -31,17 +31,8 @@ int	ft_strcmp_pars(char *str)
 
 char	ft_special_chars(char c)
 {
-	char	*str;
-	int		i;
-
-	i = 0;
-	str = "+/=.,%^~:};']\\ \"";
-	while (str[i])
-	{
-		if (str[i] == c)
-			return (str[i]);
-		i++;
-	}
+	if (c != '?' && !ft_alpha_num(c))
+		return (c);
 	return (0);
 }
 
@@ -62,6 +53,5 @@ int	ft_is_alpha(char c)
 {
 	return (((c >= 'a' && c <= 'z')
 			|| (c >= 'A' && c <= 'Z')
-			|| c == '_')
-	);
+			|| c == '_'));
 }

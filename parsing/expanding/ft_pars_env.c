@@ -28,17 +28,16 @@ static int	ft_get_result(char *text, t_others **others
 		return (-1);
 	while (str[l] && l < ((*others)->init)->i + 1)
 		l++;
-	if ((!ft_is_alpha(str[((*others)->init)->i])
-			&& (!str[l]
-				|| !ft_strcmp_pars(&str[l])) && j != 0) || n != 0)
-		(*others)->init->i--;
 	n = ft_strdup_env(text, j, result, (*others)->init->boo);
 	if (!n)
 		return (0);
 	else if (n == -1)
 		return (-1);
 	if (text[0] == '?' && ((*others)->init->end + 1) % 2 != 0)
+	{
+		(*others)->init->i++;
 		*result = ft_strdup("?", 1);
+	}
 	return (1);
 }
 
@@ -55,7 +54,8 @@ static int	ft_get_text(char *str, t_others **others, char **text, char **dest)
 		return (0);
 	else if (l == -1)
 		return (ft_print_errors(&str[(*others)->init->i], 1), -1);
-	if (((*others)->init->end + 1) % 2 != 0 && (*others)->init->boo % 2 == 0)
+	if (((*others)->init->end + 1) % 2 != 0
+		&& (*others)->init->boo % 2 == 0 && !*dest)
 	{
 		*text = ft_get_value((*others)->item, result);
 		(ft_replace(*text, '"', -2), ft_replace(*text, '\'', -1));
@@ -111,15 +111,7 @@ int	ft_join_with_string(t_others **others
 	((*others)->init)->string = ft_strdup(&str[((*others)->init)->first], size);
 	if (!((*others)->init)->string)
 		return (0);
-	if (((str[n]) != '$'
-			&& !ft_alpha_num(((*others)->init)->string[0]))
-		|| ((((*others)->init)->end + 1) % 2 == 0
-			&& !ft_alpha_num(((*others)->init)->string[0]))
-		|| (ft_alpha_num(((*others)->init)->string[0])
-			&& ((*others)->init)->string[1]
-			&& !ft_special_chars(((*others)->init)->string[1]))
-		|| !*rtn)
-		j = 0;
+	j = 0;
 	if (!ft_dont_expand(others, j, rtn))
 		return (0);
 	return (1);

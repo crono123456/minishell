@@ -46,5 +46,6 @@ int	ft_init(t_others **others, t_table **item)
 	(*others)->item = *item;
 	(*others)->init = init;
 	(*others)->hd = 0;
+	(*others)->old = 0;
 	return (1);
 }

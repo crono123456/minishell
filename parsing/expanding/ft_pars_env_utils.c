@@ -17,6 +17,7 @@ int	ft_get_size_result(char *text, t_others **others, int boo, int *n)
 	int	j;
 
 	j = 0;
+	(*others)->old = ((*others)->init)->i;
 	if (text[0] == '(' || text[0] == ')')
 		return (-1);
 	if (boo % 2 != 0)
@@ -26,9 +27,7 @@ int	ft_get_size_result(char *text, t_others **others, int boo, int *n)
 			j++;
 			((*others)->init)->i++;
 		}
-		if (text[j] && text[j + 1] && text[j + 1] == '$')
-			j--;
-		return (j);
+		return ((*others)->old = ((*others)->init)->i + j, j);
 	}
 	while (text[j] && ft_alpha_num(text[j]) && *n == 0)
 	{
@@ -37,6 +36,7 @@ int	ft_get_size_result(char *text, t_others **others, int boo, int *n)
 		j++;
 		((*others)->init)->i++;
 	}
+	(*others)->old = (*others)->old + j;
 	return (j);
 }
 

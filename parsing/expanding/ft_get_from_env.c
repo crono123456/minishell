@@ -90,9 +90,7 @@ static int	ft_incremention(t_others **others, char *str, char **rtn)
 
 static int	ft_join_rtn(t_others **others, char *str, int j, char **rtn)
 {
-	if ((((*others)->init)->end + 1) % 2 == 0
-		&& !ft_is_alpha(str[((*others)->init)->first]))
-		j = 0;
+	j = 0;
 	((*others)->init)->string = ft_strdup(
 			&str[((*others)->init)->first + j],
 			(((*others)->init)->i - 1));
@@ -116,7 +114,7 @@ int	ft_get_env(char *str, t_others **others, char **rtn, size_t j)
 		m = ft_incremention(others, str, rtn);
 		if (m != 1)
 			return (m);
-		if ((!str[((*others)->init)->i] && ((*others)->init)->first != -1))
+		if (!(str[((*others)->init)->i] && ((*others)->init)->first != -1))
 		{
 			n = ft_join_rtn(others, str, j, rtn);
 			if (n != 1)
