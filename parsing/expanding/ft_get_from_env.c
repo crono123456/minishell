@@ -88,12 +88,12 @@ static int	ft_incremention(t_others **others, char *str, char **rtn)
 	return (1);
 }
 
-static int	ft_join_rtn(t_others **others, char *str, int j, char **rtn)
+static int	ft_join_rtn(t_others **others, char *str, char **rtn)
 {
 	if (((*others)->init)->first >= 0)
 	{
 		((*others)->init)->string = ft_strdup(
-				&str[((*others)->init)->first + j],
+				&str[((*others)->init)->first],
 				(((*others)->init)->i - 1));
 	}
 	else
@@ -106,14 +106,13 @@ static int	ft_join_rtn(t_others **others, char *str, int j, char **rtn)
 	return (1);
 }
 
-int	ft_get_env(char *str, t_others **others, char **rtn, size_t j)
+int	ft_get_env(char *str, t_others **others, char **rtn)
 {
 	size_t	m;
 	size_t	n;
 
 	*rtn = 0;
 	n = 0;
-	j = 0;
 	while (str[((*others)->init)->i])
 	{
 		m = ft_incremention(others, str, rtn);
@@ -121,7 +120,7 @@ int	ft_get_env(char *str, t_others **others, char **rtn, size_t j)
 			return (m);
 		if (!(str[((*others)->init)->i] && ((*others)->init)->first != -1))
 		{
-			n = ft_join_rtn(others, str, 0, rtn);
+			n = ft_join_rtn(others, str, rtn);
 			if (n != 1)
 				return (n);
 		}
