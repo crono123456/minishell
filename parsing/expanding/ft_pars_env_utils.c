@@ -129,8 +129,8 @@ int	ft_get_str_env(char	*rtn, t_data **data, size_t n, t_others **others)
 	str = ft_strdup(rtn, n);
 	if (!str)
 		return (0);
-	l = ft_strcmp_str(str, "~/", ft_strlen("~/"));
-	if (!ft_strcmp_str(str, "~", ft_strlen(str)) || !l)
+	l = ft_strcmp_str(str, "~/", 2);
+	if (!ft_strcmp_str(str, "~", 2) || !l)
 	{
 		str = ft_get_value((*others)->item, "HOME");
 		if (l == 0)

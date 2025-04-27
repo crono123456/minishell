@@ -57,8 +57,8 @@ static int	ft_get_text(char *str, t_others **others, char **text, char **dest)
 	if (((*others)->init->end + 1) % 2 != 0
 		&& (*others)->init->boo % 2 == 0 && !*dest)
 	{
-		*text = ft_get_value((*others)->item, result);
-		(ft_replace(*text, '"', -2), ft_replace(*text, '\'', -1));
+		if (!ft_get_env_cpy(others, result, text))
+			return (0);
 	}
 	else
 		*text = result;

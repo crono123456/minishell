@@ -59,6 +59,7 @@ typedef struct s_init
 	char	*string;
 }	t_init;
 
+int		ft_get_env_cpy(t_others **others, char *result, char **text);
 void	ft_replace(char *str, char from, char to);
 int		ft_get_join_char(char *str, t_others **others, char **dest);
 int		ft_strcmp_pars(char *str);

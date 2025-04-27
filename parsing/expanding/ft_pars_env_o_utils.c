@@ -12,6 +12,23 @@
 
 #include "../parsing.h"
 
+int	ft_get_env_cpy(t_others **others, char *result, char **text)
+{
+	char	*string;
+
+	string = ft_get_value((*others)->item, result);
+	if (string)
+	{
+		*text = ft_strdup(string, ft_strlen(string));
+		if (!*text)
+			return (0);
+		(ft_replace(*text, '"', -2), ft_replace(*text, '\'', -1));
+	}
+	else
+		*text = 0;
+	return (1);
+}
+
 void	ft_replace(char *str, char from, char to)
 {
 	size_t	i;
