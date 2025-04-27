@@ -86,7 +86,7 @@ ONAME = $(FNAME:.c=.o)
 all: $(NAME)
 
 $(NAME): $(ONAME) $(OSTR) $(OWDCD) $(OENV) $(OEXEC) $(OPRS) $(OBUIN)
-	cc $(FLAGS) $^ -lreadline -o $@
+	cc $(CFLAGS) $^ -lreadline -o $@
 
 $(ONAME): %.o: %.c execution/execution.h envirement/envirement.h str/ft_str.h parsing/parsing.h built_in/built_in.h wildcard/wildcard.h minishell.h
 	cc $(CFLAGS) -c $< -o $@
