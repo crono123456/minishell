@@ -50,10 +50,10 @@ int	ft_applay_separate(t_data *data, int *n)
 			break ;
 		head = head->next;
 	}
-	if (head)
+	if (head && head->content != 0)
 	{
-		if (*n != 2 && !ft_strcmp_str("export",
-				head->content, ft_strlen(head->content)))
+		if ((*n != 2 && !ft_strcmp_str("export",
+					head->content, ft_strlen(head->content))))
 			*n = 3;
 	}
 	return (1);

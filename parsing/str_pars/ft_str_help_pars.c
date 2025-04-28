@@ -42,12 +42,7 @@ int	ft_space_in(char *str, size_t i, char c)
 static int	ft_get_help(t_others **others, char *text, t_data **data)
 {
 	if ((*others)->first == -1 || (*others)->i == 0)
-	{
-		while (text[(*others)->i + (*others)->first]
-			&& ft_space(text[(*others)->i + (*others)->first]))
-			(*others)->first++;
 		(*others)->first = (*others)->i;
-	}
 	if ((ft_space(text[(*others)->i])
 			|| ft_get_token(&text[(*others)->i], 1, 0, 0))
 		&& ((*others)->i != 0) && !ft_space(text[(*others)->i - 1])
@@ -56,10 +51,7 @@ static int	ft_get_help(t_others **others, char *text, t_data **data)
 		if (ft_get_string(data, text, others) == -1)
 			return (ft_print_errors(&text[(*others)->i], 1), -1);
 	}
-	if ((ft_space(text[(*others)->i])
-			|| ft_get_token(&text[(*others)->i], 1, 0, 0))
-		&& ((*others)->i != 0)
-		&& !ft_space(text[(*others)->i - 1]) && (*others)->c)
+	if ((*others)->c)
 		(*others)->c = 0;
 	return (1);
 }
@@ -81,7 +73,7 @@ static int	ft_get_from_type(int j, char *text
 		return ((ft_print_errors(text, 1), -1));
 	if ((*others)->type == 10 || (*others)->type == 8 || (*others)->type == 7)
 	{
-		str = ft_strdup_e(text, j, 0, (*others)->c);
+		str = ft_strdup_e(text, j, 0);
 		if (!str)
 			return (0);
 		new = ft_new_list(str, (*others)->type);

@@ -68,7 +68,7 @@ int	ft_get_s(char *text, t_others **others, int n)
 	if ((*others)->c != 0 || ft_is_it_in(s, '$'))
 	{
 		(*others)->init->c = (*others)->c;
-		(*others)->str = ft_strdup_e(s, ft_strlen(s), (*others)->c, 0);
+		(*others)->str = ft_strdup_e(s, ft_strlen(s), 0);
 		n = 4;
 	}
 	if (!(*others)->str)
