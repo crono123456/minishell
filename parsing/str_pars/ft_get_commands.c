@@ -20,10 +20,6 @@ static int	ft_get_from_position(char *text, t_others **others, char chr)
 	while (text[(*others)->i] && !ft_space(text[(*others)->i])
 		&& !ft_other_token(text[(*others)->i]))
 	{
-		if (ft_get_position(&text[(*others)->i],
-				(*others)->c, (*others)->i, text) == -1
-			&& ((*others)->c != '\'' && (*others)->c != '"'))
-			return (ft_print_errors(&text[(*others)->i], 1), -1);
 		chr = ft_get_qout(text[(*others)->i]);
 		if (text[(*others)->i] == '$')
 		{
@@ -55,7 +51,7 @@ static int	ft_separate_with_char(t_others **others
 	else if (s == -1)
 		return (-1);
 	j = ft_get_s(text, others, 1);
-	if (j != 1 && j != 4)
+	if (j != 1)
 		return (j);
 	if ((*others)->string != 0)
 	{

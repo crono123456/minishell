@@ -1,3 +1,0 @@
-echo $"$USER    '$$$$$11'     $1USER"
-ft_join_with_string
-ft_get_result

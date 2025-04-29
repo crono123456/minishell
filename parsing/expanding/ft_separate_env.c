@@ -37,25 +37,6 @@ static void	ft_get_end(size_t *first, size_t *i, char *rtn, char c)
 	}
 }
 
-char	*ft_strdup_e(char *str, size_t size, size_t i)
-{
-	char	*dest;
-	size_t	j;
-
-	j = 0;
-	dest = 0;
-	if (ft_get_all((void **)&dest, (size + 1), 0) == 0)
-		return (0);
-	j += ft_skip_space(str);
-	while (str[i + j] && i < size)
-	{
-		dest[i] = str[i + j];
-		i++;
-	}
-	dest[i] = 0;
-	return (dest);
-}
-
 int	ft_separate_env(char *rtn, t_data **data, t_others **others, size_t i)
 {
 	size_t	first;

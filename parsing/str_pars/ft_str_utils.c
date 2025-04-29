@@ -98,8 +98,8 @@ int	ft_get_string(t_data **data, char *text, t_others **others)
 {
 	char	*str;
 
-	str = ft_strdup_e(&text[(*others)->first],
-			(*others)->i - (*others)->first, 0);
+	str = ft_strdup(&text[(*others)->first],
+			(*others)->i - (*others)->first);
 	if (!str)
 		return (0);
 	if (ft_separate_env(str, data, others, 0) == 0)

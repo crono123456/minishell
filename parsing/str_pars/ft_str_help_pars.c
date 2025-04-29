@@ -45,7 +45,7 @@ static int	ft_get_help(t_others **others, char *text, t_data **data)
 		(*others)->first = (*others)->i;
 	if ((ft_space(text[(*others)->i])
 			|| ft_get_token(&text[(*others)->i], 1, 0, 0))
-		&& ((*others)->i != 0) && !ft_space(text[(*others)->i - 1])
+		&& !ft_space(text[(*others)->i - 1])
 		&& !(*others)->c && (*others)->i != 0)
 	{
 		if (ft_get_string(data, text, others) == -1)
@@ -73,7 +73,7 @@ static int	ft_get_from_type(int j, char *text
 		return ((ft_print_errors(text, 1), -1));
 	if ((*others)->type == 10 || (*others)->type == 8 || (*others)->type == 7)
 	{
-		str = ft_strdup_e(text, j, 0);
+		str = ft_strdup(text, j);
 		if (!str)
 			return (0);
 		new = ft_new_list(str, (*others)->type);
