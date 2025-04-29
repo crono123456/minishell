@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:52:17 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/24 16:07:16 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 11:05:53 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,6 @@ int	ft_parenthesis(char *name)
 	if (!ft_check_for_double_recursion(prompt))
 		return (free(prompt), 1);
 	if (!ft_treat_prompt(prompt))
-		return (free(prompt), 1);
-	return (free(prompt), 0);
+		return (1);
+	return (0);
 }
