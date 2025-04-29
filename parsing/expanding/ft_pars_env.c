@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_pars_env.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osouadi <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 15:30:01 by osouadi           #+#    #+#             */
-/*   Updated: 2025/04/23 15:30:03 by osouadi          ###   ########.fr       */
+/*   Updated: 2025/04/29 14:35:53 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,17 +17,13 @@ static int	ft_get_result(char *text, t_others **others
 {
 	int		j;
 	int		n;
-	int		l;
 
-	l = 0;
 	n = 0;
 	if ((*others)->init->boo % 2 != 0)
 		text = &str[((*others)->init)->i - 1];
 	j = ft_get_size_result(text, others, (*others)->init->boo, &n);
 	if (j == -1)
 		return (-1);
-	while (str[l] && l < ((*others)->init)->i + 1)
-		l++;
 	n = ft_strdup_env(text, j, result, (*others)->init->boo);
 	if (!n)
 		return (0);

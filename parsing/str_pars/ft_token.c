@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_token.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osouadi <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 15:31:36 by osouadi           #+#    #+#             */
-/*   Updated: 2025/04/23 15:31:38 by osouadi          ###   ########.fr       */
+/*   Updated: 2025/04/29 14:14:43 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,9 +95,7 @@ int	ft_get_token(char *text, int l, int i, int j)
 				j++;
 			}
 			if (j <= 2 && j != 0)
-			{
 				return (ft_get_j(text, l, i, j));
-			}
 		}
 		i++;
 	}
