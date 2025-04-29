@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 15:30:13 by osouadi           #+#    #+#             */
-/*   Updated: 2025/04/29 16:09:04 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 18:05:02 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -134,7 +134,7 @@ int	ft_get_str_env(char	*rtn, t_data **data, size_t n, t_others **others)
 	if (!ft_strcmp_str(str, "~", 2) || !l)
 	{
 		home = ft_get_value((*others)->item, "HOME");
-		str = ft_strjoin(home, str + 1 , 0, 0);
+		str = ft_strjoin(home, str + 1, 0, 0);
 		if (!str)
 			return (0);
 	}
