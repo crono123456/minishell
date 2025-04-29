@@ -54,22 +54,25 @@ static int	ft_treatment(char *text, int *type, int i, int b)
 {
 	int	old;
 	int	n;
+	int	l;
 
+	l = 0;
 	old = *type;
 	n = 0;
 	i += ft_skip_space(text);
 	while (text[i])
 	{
-		if (text[i] == '(')
-		{
-			if (ft_special(*type, 1) || *type == 0)
-				return (-1);
-			break ;
-		}
+		n = ft_get_l_for_p(&l, text, &i, type);
+		if (n != -2)
+			return (n);
 		b = ft_other_token(text[i]);
 		n = ft_get_new_type(b, type, &text[i], &old);
-		if (n == -1)
+		if (ft_special(*type, 0) || ft_special(*type, 1))
+			l = 0;
+		if (n == -1 || l == 1)
 			return (-1);
+		if (text[i] == ')')
+			l = 1;
 		i += n;
 		i++;
 	}
@@ -107,8 +110,6 @@ int	ft_get_p(char *text, int n, int num, int l)
 	i += l;
 	if (text[i] == '(')
 	{
-		if (num != 0 && !ft_special(type, 0))
-			return (get_start_value(&i, &type), -1);
 		i++;
 		n = ft_get_p(text, 0, 1, 0);
 		if (n == -1)

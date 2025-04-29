@@ -12,6 +12,26 @@
 
 #include "../parsing.h"
 
+int	ft_get_l_for_p(int *l, char *text, int *i, int *type)
+{
+	if (*l == 1)
+	{
+		*i += ft_skip_space(&text[*i]);
+		if (!text[*i])
+			return (*i);
+		if (text[*i] == ')')
+			*l = 0;
+	}
+	if (text[*i] == '(')
+	{
+		if (ft_special(*type, 1) || *type == 0)
+			return (-1);
+		else
+			return (*i);
+	}
+	return (-2);
+}
+
 int	ft_special(int type, int w)
 {
 	if (w == 1)

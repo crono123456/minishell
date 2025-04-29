@@ -56,7 +56,6 @@ int	ft_check_for_double_recursion(char *str)
 
 	if (!ft_strchr_str(str, ft_strlen_str(str, 0), '('))
 		return (1);
-	printf("%s\n", str);
 	i = 0;
 	issep = 0;
 	lvl = 0;
