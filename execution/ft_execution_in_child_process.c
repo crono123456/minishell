@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:22 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/27 18:09:06 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:14:56 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 extern int	g_trigger;
 
-int	ft_execute_cmd(t_command command,
+static int	ft_execute_cmd(t_command command,
 		int (*exec)(const char *, char *const *, char *const *))
 {
 	ft_close(command.to_close);
@@ -32,7 +32,7 @@ int	ft_execute_cmd(t_command command,
 	return (1);
 }
 
-int	ft_execute_in_child(t_command command)
+static int	ft_execute_in_child(t_command command)
 {
 	int	pid;
 	int	status;
@@ -60,7 +60,7 @@ int	ft_execute_in_child(t_command command)
 	return (1);
 }
 
-void	ft_pipe_check(int *current_fd, int *pipe_fd)
+static void	ft_pipe_check(int *current_fd, int *pipe_fd)
 {
 	if (*current_fd == -2 && *pipe_fd != -2)
 		*current_fd = *pipe_fd;

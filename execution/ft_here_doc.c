@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:37 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/26 16:11:41 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:19:55 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ int	ft_open_herdocs(t_data *data)
 	return (hd[i] = -1, 1);
 }
 
-int	ft_open_tmp_file(int fd[2], char **tmp)
+static int	ft_open_tmp_file(int fd[2], char **tmp)
 {	
 	*tmp = ft_get_tmp_file_name();
 	if (!*tmp)
@@ -71,7 +71,7 @@ int	ft_open_tmp_file(int fd[2], char **tmp)
 	return (1);
 }
 
-int	ft_hd_child(int fd, int *in, char *limitter, int expand)
+static int	ft_hd_child(int fd, int *in, char *limitter, int expand)
 {
 	char	*line;
 

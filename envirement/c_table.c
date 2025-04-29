@@ -6,13 +6,13 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:48:35 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:48:36 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:06:44 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "envirement.h"
 
-t_table	*ft_initrow(char *key, char *value, int visibility)
+static t_table	*ft_initrow(char *key, char *value, int visibility)
 {
 	t_table	*row;
 
@@ -36,7 +36,7 @@ char	*ft_get_value(t_table *env, char *key)
 	return (row->value);
 }
 
-t_table	*ft_getrowbefor(t_table	*table, char *key)
+static t_table	*ft_getrowbefor(t_table	*table, char *key)
 {
 	t_table	*befor;
 

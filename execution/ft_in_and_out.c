@@ -6,13 +6,13 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:39 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/26 16:11:41 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:21:09 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
 
-int	ft_open(char *file, int flag, int permition, int check)
+static int	ft_open(char *file, int flag, int permition, int check)
 {
 	int	fd;
 	int	is_dir;
@@ -38,7 +38,7 @@ int	ft_open(char *file, int flag, int permition, int check)
 	return (fd);
 }
 
-int	ft_openin(char *file, int isdoc, int *in, int hd)
+static int	ft_openin(char *file, int isdoc, int *in, int hd)
 {
 	int		fd;
 
@@ -52,7 +52,7 @@ int	ft_openin(char *file, int isdoc, int *in, int hd)
 	return (*in = fd, 1);
 }
 
-int	ft_openout(char *file, int isappend, int *out)
+static int	ft_openout(char *file, int isappend, int *out)
 {
 	ft_close(*out);
 	if (!file)
@@ -66,7 +66,7 @@ int	ft_openout(char *file, int isappend, int *out)
 	return (1);
 }
 
-int	ft_processing_io(t_data *data, int io[2], t_collector *c, size_t i)
+static int	ft_processing_io(t_data *data, int io[2], t_collector *c, size_t i)
 {
 	int			res;
 

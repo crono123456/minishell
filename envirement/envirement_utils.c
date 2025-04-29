@@ -6,13 +6,13 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:48:42 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/26 14:48:45 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:55:14 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "envirement.h"
 
-size_t	ft_envlen(void)
+static size_t	ft_envlen(void)
 {
 	t_table	*env;
 	size_t	i;
@@ -21,14 +21,14 @@ size_t	ft_envlen(void)
 	env = *ft_envirement();
 	while (env)
 	{
-		if (env->visibility == 2)
+		if (env->visibility == 2 || env->visibility == 3)
 			i++;
 		env = env->next;
 	}
 	return (i);
 }
 
-int	ft_get_key_and_value(char *str, char *row[2])
+static int	ft_get_key_and_value(char *str, char *row[2])
 {
 	size_t	s1;
 
@@ -101,7 +101,7 @@ char	**ft_get_argenv(t_table *env)
 	i = 0;
 	while (argenv && env)
 	{
-		if (env->visibility == 2)
+		if (env->visibility == 2 || env->visibility == 3)
 		{
 			argenv[i + 1] = NULL;
 			tmp = ft_strjoin_str(env->key, "=", ft_strlen_str(env->key, 0), 1);

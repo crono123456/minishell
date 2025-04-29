@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:51:47 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/26 16:11:41 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:47:52 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	g_trigger;
 
-void	ft_handler(int sig)
+static void	ft_handler(int sig)
 {
 	if (g_trigger == -1)
 		return ((void)(g_trigger = 128 + sig));
@@ -38,7 +38,7 @@ void	ft_handler(int sig)
 	}
 }
 
-void	ft_signal_event(int signal, void (*handler) (int))
+static void	ft_signal_event(int signal, void (*handler) (int))
 {
 	static struct sigaction	sa;
 
@@ -49,7 +49,7 @@ void	ft_signal_event(int signal, void (*handler) (int))
 		exit(1);
 }
 
-int	ft_routine(void)
+static int	ft_routine(void)
 {
 	char		*str;
 	char		prompt[PATH_MAX];

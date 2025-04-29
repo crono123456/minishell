@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:48:46 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:48:47 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:55:52 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ t_table	**ft_envirement(void)
 	return (&env);
 }
 
-int	ft_getcurrentdir(void)
+static int	ft_getcurrentdir(void)
 {
 	char	dir[PATH_MAX];
 
@@ -34,10 +34,7 @@ int	ft_adddefault(t_table **env, char *name)
 {
 	t_table	*tmp;
 
-	tmp = ft_getrow(*env, "_");
-	if (!tmp && !ft_addcopy_to_env("_", name, 3))
-		return (0);
-	if (tmp && !ft_addcopy_to_env("_", tmp->value, 3))
+	if (!ft_addcopy_to_env("_", name, 3))
 		return (0);
 	if (!ft_addcopy_to_env("?", "0", 0))
 		return (0);

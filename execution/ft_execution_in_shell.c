@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:25 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/27 14:25:53 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:15:47 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	ft_dupio(int io[2])
 	return (1);
 }
 
-int	ft_get_backup(int og_io[2])
+static int	ft_get_backup(int og_io[2])
 {
 	og_io[0] = dup(0);
 	if (og_io[0] == -1)
@@ -34,7 +34,7 @@ int	ft_get_backup(int og_io[2])
 	return (1);
 }
 
-int	ft_reset_io(int og_io[2])
+static int	ft_reset_io(int og_io[2])
 {
 	if (dup2(og_io[0], 0) == -1)
 		return (ft_close(og_io[0]), ft_close(og_io[1]), 0);

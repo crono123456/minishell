@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:02 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:49:03 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:09:51 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	ft_destroy_chunks(t_data_chunk **chunks)
 	}
 }
 
-t_data_chunk	*ft_init_chunk(t_data *start, t_data *finish, int type)
+static t_data_chunk	*ft_init_chunk(t_data *start, t_data *finish, int type)
 {
 	t_data_chunk	*chunk;
 

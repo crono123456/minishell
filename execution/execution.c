@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:08 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/26 16:56:56 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:11:00 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 extern int	g_trigger;
 
-int	ft_has_pipe(t_data *data)
+static int	ft_has_pipe(t_data *data)
 {
 	while (data)
 	{
@@ -25,7 +25,7 @@ int	ft_has_pipe(t_data *data)
 	return (0);
 }
 
-int	ft_execute_chunk(t_data_chunk *chunk, char *envc[],
+static int	ft_execute_chunk(t_data_chunk *chunk, char *envc[],
 		int (*executer)(t_data **, int [2][2], char *[]), int is_child)
 {
 	t_data		*data;
@@ -52,7 +52,7 @@ int	ft_execute_chunk(t_data_chunk *chunk, char *envc[],
 	return (1);
 }
 
-int	ft_add_parsing(t_data_chunk *chunc)
+static int	ft_add_parsing(t_data_chunk *chunc)
 {
 	t_data	*data;
 	t_data	*befor;
@@ -77,7 +77,7 @@ int	ft_add_parsing(t_data_chunk *chunc)
 	return (1);
 }
 
-int	ft_process_chunc(t_data_chunk *chunks)
+static int	ft_process_chunc(t_data_chunk *chunks)
 {
 	char	**arge;
 	long	result;

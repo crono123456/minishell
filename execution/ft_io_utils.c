@@ -6,13 +6,13 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:42 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/26 16:11:41 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:22:09 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
 
-int	ft_same_file(int fd1, int fd2)
+static int	ft_same_file(int fd1, int fd2)
 {
 	struct stat	stat1;
 	struct stat	stat2;

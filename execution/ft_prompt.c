@@ -6,13 +6,13 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:45 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:49:46 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:22:55 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
 
-int	ft_getcwd(char cwd[PATH_MAX])
+static int	ft_getcwd(char cwd[PATH_MAX])
 {
 	char	dir[PATH_MAX];
 	size_t	size;
@@ -41,7 +41,7 @@ int	ft_getcwd(char cwd[PATH_MAX])
 	return (1);
 }
 
-int	ft_setup_pso(char prompt[PATH_MAX], size_t *i)
+static int	ft_setup_pso(char prompt[PATH_MAX], size_t *i)
 {
 	char	*home;
 	size_t	size;

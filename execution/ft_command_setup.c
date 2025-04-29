@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:19 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:49:20 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:12:48 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ size_t	ft_cmdlen(t_data *data)
 	return (i);
 }
 
-int	ft_get_argv(t_data **data, char ***argv)
+static int	ft_get_argv(t_data **data, char ***argv)
 {
 	size_t	size;
 	size_t	i;
@@ -55,7 +55,7 @@ int	ft_get_argv(t_data **data, char ***argv)
 	return (1);
 }
 
-size_t	ft_charlistlen(char **list)
+static size_t	ft_charlistlen(char **list)
 {
 	size_t	i;
 

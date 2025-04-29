@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:34 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/26 16:11:41 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:17:06 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ size_t	ft_get_shortest(char *line)
 	return (i);
 }
 
-long	ft_expand(t_table *env, int fd, char *line)
+static long	ft_expand(t_table *env, int fd, char *line)
 {
 	size_t	skip;
 	char	*tmp;

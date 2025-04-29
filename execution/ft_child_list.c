@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:16 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:49:17 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:11:37 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	ft_destroychildren(t_child_process **children)
 	}
 }
 
-t_child_process	*ft_add_child(int pid)
+static t_child_process	*ft_add_child(int pid)
 {
 	t_child_process	*child;
 
