@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:52:17 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/29 11:05:53 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/04/29 12:52:16 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ int	ft_check_for_double_recursion(char *str)
 
 	if (!ft_strchr_str(str, ft_strlen_str(str, 0), '('))
 		return (1);
+	printf("%s\n", str);
 	i = 0;
 	issep = 0;
 	lvl = 0;
@@ -65,7 +66,7 @@ int	ft_check_for_double_recursion(char *str)
 			lvl++;
 		else if (str[i] == ')')
 			lvl--;
-		if (!lvl && (str[i] == '|'
+		if (!lvl && (str[i] == '>' || str[i] == '<' || str[i] == '|'
 				|| (str[i] == '|' && str[i + 1] == '|')
 				|| (str[i] == '&' && str[i + 1] == '&')))
 			issep = 1;
