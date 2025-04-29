@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_pars_env_utils.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osouadi <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 15:30:13 by osouadi           #+#    #+#             */
-/*   Updated: 2025/04/23 15:30:15 by osouadi          ###   ########.fr       */
+/*   Updated: 2025/04/29 16:09:04 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,6 +124,7 @@ int	ft_get_str_env(char	*rtn, t_data **data, size_t n, t_others **others)
 {
 	char	*str;
 	t_data	*new;
+	char	*home;
 	int		l;
 
 	str = ft_strdup(rtn, n);
@@ -132,13 +133,10 @@ int	ft_get_str_env(char	*rtn, t_data **data, size_t n, t_others **others)
 	l = ft_strcmp_str(str, "~/", 2);
 	if (!ft_strcmp_str(str, "~", 2) || !l)
 	{
-		str = ft_get_value((*others)->item, "HOME");
-		if (l == 0)
-		{
-			str = ft_strjoin(str, "/", 0, 0);
-			if (!str)
-				return (0);
-		}
+		home = ft_get_value((*others)->item, "HOME");
+		str = ft_strjoin(home, str + 1 , 0, 0);
+		if (!str)
+			return (0);
 	}
 	new = ft_new_list(str, (*others)->type);
 	if (!new)
