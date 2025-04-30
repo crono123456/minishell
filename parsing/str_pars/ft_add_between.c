@@ -77,33 +77,12 @@ int	ft_apply_remove(t_data *l, t_data **befor)
 	return (1);
 }
 
-int	ft_read_ndata(t_data *ndata, int type)
-{
-	t_data	*data;
-	int		count;
-
-	count = 0;
-	data = ndata;
-	while (data)
-	{
-		count++;
-		if (count > 1 && (type == 5 || type == 6))
-		{
-			ndata->content = 0;
-			return (ft_printf(2, "bash: *: ambiguous redirect\n", 0), 0);
-		}
-		data = data->next;
-	}
-	if (type == 5 || type == 6)
-		ndata->type = type;
-	return (1);
-}
-
 int	ft_apply_parsing(t_data *l, t_data **befor, t_data *after, t_data **data)
 {
 	t_others	*nothers;
 	t_data		*ndata;
 	char		*content;
+	int			n;
 
 	if (!ft_mstru(&ndata, &nothers))
 		return (0);
@@ -116,12 +95,11 @@ int	ft_apply_parsing(t_data *l, t_data **befor, t_data *after, t_data **data)
 			if (!ft_strdup_str_env(content, ft_strlen(content), 0, &content))
 				return (0);
 		l->content = content;
-		if (ft_get_wildcard(0, content, &content) == 0)
-			return (0);
-		if (!content)
-			return (1);
-		if (!ft_separate_env(content, &ndata, &nothers, 0))
-			return (free(content), 0);
+		n =  ft_get_new_content(&content, &ndata, &nothers);
+		if (n != 2)
+			return (n);
+		if (!ft_read_ndata(ndata, l->type))
+			return (l->content = 0, 1);
 		return (free(content), ft_add_between(befor, after, ndata, data));
 	}
 	return (ft_apply_remove(l, befor));

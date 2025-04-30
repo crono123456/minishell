@@ -12,6 +12,39 @@
 
 #include "../parsing.h"
 
+int	ft_read_ndata(t_data *ndata, int type)
+{
+	t_data	*data;
+	int		count;
+
+	count = 0;
+	data = ndata;
+	while (data)
+	{
+		count++;
+		if (count > 1 && (type == 5 || type == 6))
+		{
+			ndata->content = 0;
+			return (ft_printf(2, "bash: *: ambiguous redirect\n", 0), 0);
+		}
+		data = data->next;
+	}
+	if (type == 5 || type == 6)
+		ndata->type = type;
+	return (1);
+}
+
+int	ft_get_new_content(char **content, t_data **ndata, t_others **nothers)
+{
+	if (ft_get_wildcard(0, *content, content) == 0)
+		return (0);
+	if (!*content)
+		return (1);
+	if (!ft_separate_env(*content, ndata, nothers, 0))
+		return (free(*content), 0);
+	return (2);
+}
+
 int	ft_other_returns(t_data **l, int n, char *content)
 {
 	int	i;
