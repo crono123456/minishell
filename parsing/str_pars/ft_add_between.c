@@ -95,7 +95,7 @@ int	ft_apply_parsing(t_data *l, t_data **befor, t_data *after, t_data **data)
 			if (!ft_strdup_str_env(content, ft_strlen(content), 0, &content))
 				return (0);
 		l->content = content;
-		n =  ft_get_new_content(&content, &ndata, &nothers);
+		n = ft_get_new_content(&content, &ndata, &nothers);
 		if (n != 2)
 			return (n);
 		if (!ft_read_ndata(ndata, l->type))
