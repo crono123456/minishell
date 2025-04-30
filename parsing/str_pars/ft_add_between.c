@@ -77,6 +77,28 @@ int	ft_apply_remove(t_data *l, t_data **befor)
 	return (1);
 }
 
+int	ft_read_ndata(t_data *ndata, int type)
+{
+	t_data	*data;
+	int		count;
+
+	count = 0;
+	data = ndata;
+	while (data)
+	{
+		count++;
+		if (count > 1 && (type == 5 || type == 6))
+		{
+			ndata->content = 0;
+			return (ft_printf(2, "bash: *: ambiguous redirect\n", 0), 0);
+		}
+		data = data->next;
+	}
+	if (type == 5 || type == 6)
+		ndata->type = type;
+	return (1);
+}
+
 int	ft_apply_parsing(t_data *l, t_data **befor, t_data *after, t_data **data)
 {
 	t_others	*nothers;
