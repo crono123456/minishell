@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osouadi <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 15:35:33 by osouadi           #+#    #+#             */
-/*   Updated: 2025/04/23 15:35:34 by osouadi          ###   ########.fr       */
+/*   Updated: 2025/05/01 13:08:10 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,8 @@ static int	ft_get_return(char *ndir, char *pwd, char *arv)
 	if (!ft_setoldpwd(tmp))
 		return (0);
 	if (!getcwd(pwd, PATH_MAX))
-		return (0);
+		return (ft_printf(2, "cd: error retrieving current directory: getcwd: \
+cannot access parent directories: No such file or directory\n", NULL), 0);
 	if (!tmp && !ft_addcopy_to_env("PWD", pwd, 0))
 		return (0);
 	else if (tmp && !ft_addcopy_to_env("PWD", pwd, tmp->visibility))

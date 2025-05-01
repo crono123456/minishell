@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:45 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/29 15:22:55 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/01 12:50:57 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,7 @@ static int	ft_getcwd(char cwd[PATH_MAX])
 	size_t	i;
 
 	if (!getcwd(dir, PATH_MAX))
-		return (ft_printf(2,
-				"cd: error retrieving current directory:\
- getcwd: cannot access parent directories: No such file\
- or directory\n", NULL), ft_strcpy(cwd, "\\W", 2), 1);
+		return (ft_strcpy(cwd, "\\W", 2), 1);
 	size = ft_strlen_str(dir, 0);
 	if (size != 1)
 	{

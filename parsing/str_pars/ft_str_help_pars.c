@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_str_help_pars.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osouadi <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 15:32:21 by osouadi           #+#    #+#             */
-/*   Updated: 2025/04/23 15:32:23 by osouadi          ###   ########.fr       */
+/*   Updated: 2025/05/01 14:51:55 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,10 +43,9 @@ static int	ft_get_help(t_others **others, char *text, t_data **data)
 {
 	if ((*others)->first == -1 || (*others)->i == 0)
 		(*others)->first = (*others)->i;
-	if ((ft_space(text[(*others)->i])
-			|| ft_get_token(&text[(*others)->i], 1, 0, 0))
+	if ((*others)->i != 0 && ft_space(text[(*others)->i])
 		&& !ft_space(text[(*others)->i - 1])
-		&& !(*others)->c && (*others)->i != 0)
+		&& !(*others)->c)
 	{
 		if (ft_get_string(data, text, others) == -1)
 			return (ft_print_errors(&text[(*others)->i], 1), -1);

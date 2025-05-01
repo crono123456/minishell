@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_new_data_utils.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osouadi <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 15:31:13 by osouadi           #+#    #+#             */
-/*   Updated: 2025/04/23 15:31:15 by osouadi          ###   ########.fr       */
+/*   Updated: 2025/05/01 13:19:16 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,22 +22,25 @@ int	ft_read_ndata(t_data *ndata, int type)
 	while (data)
 	{
 		count++;
-		if (count > 1 && (type == 5 || type == 6))
+		if (count > 1 && (type == 3 || type == 5 || type == 6))
 		{
 			ndata->content = 0;
 			return (ft_printf(2, "bash: *: ambiguous redirect\n", 0), 0);
 		}
 		data = data->next;
 	}
-	if (type == 5 || type == 6)
+	if (type == 3 || type == 5 || type == 6)
 		ndata->type = type;
 	return (1);
 }
 
 int	ft_get_new_content(char **content, t_data **ndata, t_others **nothers)
 {
-	if (ft_get_wildcard(0, *content, content) == 0)
-		return (0);
+	int	n;
+
+	n = ft_get_wildcard(0, *content, content);
+	if (n != 1)
+		return (n);
 	if (!*content)
 		return (1);
 	if (!ft_separate_env(*content, ndata, nothers, 0))

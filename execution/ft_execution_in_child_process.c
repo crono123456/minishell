@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:22 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/29 15:14:56 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/01 14:59:29 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,17 +17,23 @@ extern int	g_trigger;
 static int	ft_execute_cmd(t_command command,
 		int (*exec)(const char *, char *const *, char *const *))
 {
-	ft_close(command.to_close);
+	(ft_close(command.to_close), ft_get_collector()->delete_hd = 0,
+		ft_clean_collector(4));
 	if (!ft_redirect(command.in, 0) || !ft_redirect(command.out, 1))
-		return (ft_close(command.in),
-			ft_close(command.out), ft_clean_command(command), 1);
+		return (ft_close(command.in), ft_close(command.out),
+			ft_get_all(NULL, 0, 1), ft_clean_collector(3),
+			ft_destroytable(ft_envirement()),
+			ft_clean_command(command), 1);
 	if (!command.argv)
-		return (ft_clean_command(command), 0);
+		return (ft_get_all(NULL, 0, 1), ft_clean_collector(3),
+			ft_destroytable(ft_envirement()), ft_clean_command(command), 0);
 	if (!command.name)
-		return (g_trigger);
+		return (ft_get_all(NULL, 0, 1), ft_clean_collector(3),
+			ft_destroytable(ft_envirement()),
+			ft_clean_command(command), g_trigger);
 	if (exec(command.name, command.argv, command.env) == -1)
-		return (ft_get_all(NULL, 0, 1), ft_get_collector()->delete_hd = 0,
-			ft_clean_collector(7), ft_destroytable(ft_envirement()),
+		return (ft_get_all(NULL, 0, 1), ft_clean_collector(3),
+			ft_destroytable(ft_envirement()),
 			ft_clean_command(command), g_trigger);
 	return (1);
 }
