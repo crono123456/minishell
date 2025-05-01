@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 15:31:13 by osouadi           #+#    #+#             */
-/*   Updated: 2025/05/01 13:19:16 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/01 20:23:37 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,7 @@ int	ft_applay_separate(t_data *data, int *n)
 	if (head && head->content != 0)
 	{
 		if ((*n != 2 && !ft_strcmp_str("export",
-					head->content, ft_strlen(head->content))))
+					head->content, 7)))
 			*n = 3;
 	}
 	return (1);
