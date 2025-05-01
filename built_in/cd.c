@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 15:35:33 by osouadi           #+#    #+#             */
-/*   Updated: 2025/05/01 13:08:10 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/01 20:15:54 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,41 @@ static int	ft_setoldpwd(t_table *pwd)
 	return (1);
 }
 
+static void	ft_get_from_hidden_pwd(char *ndir, char *pwd)
+{
+	char	*pwd_stash;
+	size_t	size;
+
+	pwd_stash = ft_get_value(*ft_envirement(), "$PWD");
+	if (!pwd_stash)
+		ft_strcpy(pwd, ndir, ft_strlen_str(ndir, 0));
+	else
+	{
+		size = ft_strlen_str(pwd_stash, 0);
+		(ft_strcpy(pwd, pwd_stash, size), pwd[size] = '/',
+			ft_strcpy(pwd + size + 1, ndir, ft_strlen_str(ndir, 0)));
+	}
+}
+
+static int	ft_setup_directory(char *ndir, char *pwd, t_table *tmp)
+{
+	char	*result;
+
+	result = getcwd(pwd, PATH_MAX);
+	if (!result)
+		ft_printf(2, "cd: error retrieving current directory: getcwd: \
+cannot access parent directories: No such file or directory\n", NULL);
+	if (!result)
+		ft_get_from_hidden_pwd(ndir, pwd);
+	if (!ft_addcopy_to_env("$PWD", pwd, 0))
+		return (0);
+	if (!tmp && !ft_addcopy_to_env("PWD", pwd, 0))
+		return (0);
+	else if (tmp && !ft_addcopy_to_env("PWD", pwd, tmp->visibility))
+		return (0);
+	return (1);
+}
+
 static int	ft_get_return(char *ndir, char *pwd, char *arv)
 {
 	t_table	*tmp;
@@ -41,12 +76,7 @@ static int	ft_get_return(char *ndir, char *pwd, char *arv)
 	tmp = ft_getrow(*ft_envirement(), "PWD");
 	if (!ft_setoldpwd(tmp))
 		return (0);
-	if (!getcwd(pwd, PATH_MAX))
-		return (ft_printf(2, "cd: error retrieving current directory: getcwd: \
-cannot access parent directories: No such file or directory\n", NULL), 0);
-	if (!tmp && !ft_addcopy_to_env("PWD", pwd, 0))
-		return (0);
-	else if (tmp && !ft_addcopy_to_env("PWD", pwd, tmp->visibility))
+	if (!ft_setup_directory(ndir, pwd, tmp))
 		return (0);
 	return (1);
 }

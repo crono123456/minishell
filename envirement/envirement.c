@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:48:46 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/29 15:55:52 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/01 17:52:02 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,12 @@ static int	ft_getcurrentdir(void)
 	char	dir[PATH_MAX];
 
 	if (!getcwd(dir, PATH_MAX))
-		return (0);
+		return (ft_printf(2, "shell-init: error retrieving \
+current directory: getcwd: cannot access parent directories\
+: No such file or directory\n", NULL), 1);
 	if (!ft_addcopy_to_env("PWD", dir, 2))
+		return (0);
+	if (!ft_addcopy_to_env("$PWD", dir, 0))
 		return (0);
 	return (1);
 }
@@ -45,8 +49,7 @@ int	ft_adddefault(t_table **env, char *name)
 		return (0);
 	if (!ft_update_shell_lvl(env))
 		return (0);
-	tmp = ft_getrow(*env, "PWD");
-	if (!tmp && !ft_getcurrentdir())
+	if (!ft_getcurrentdir())
 		return (0);
 	if (!ft_addcopy_to_env("OLDPWD", "", 1))
 		return (0);
