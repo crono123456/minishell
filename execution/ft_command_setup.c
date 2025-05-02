@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:19 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/29 15:12:48 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/02 15:00:40 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ int	ft_get_to_pipe(t_command *command, t_data **data, char	*p, char **env)
 	path = NULL;
 	if (argv)
 	{
-		if (!p)
+		if (!p || !p[0])
 			p = ".";
 		path = ft_split_str(p, ':', "/");
 		if (!path)

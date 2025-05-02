@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 15:35:33 by osouadi           #+#    #+#             */
-/*   Updated: 2025/05/01 20:15:54 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/02 15:13:49 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,18 +85,18 @@ int	ft_cd(char **arv)
 {
 	char	*ndir;
 	char	pwd[PATH_MAX];
-	t_table	*item;
 
-	item = *ft_envirement();
 	if (!arv[1])
 	{
-		ndir = ft_get_value(item, "HOME");
+		ndir = ft_get_value(*ft_envirement(), "HOME");
 		if (!ndir)
 			return (ft_printf(2, "bash: cd: HOME not set\n", NULL), 1);
 	}
+	else if (arv[2])
+		return (ft_printf(2, "minishell: cd: too many arguments\n", NULL), 1);
 	else if (!ft_strcmp_str(arv[1], "-", 2))
 	{
-		ndir = ft_get_value(item, "OLDPWD");
+		ndir = ft_get_value(*ft_envirement(), "OLDPWD");
 		if (!ndir)
 			return (ft_printf(2, "bash: cd: OLDPWD not set\n", NULL), 1);
 		ft_printf(1, "%s\n", &ndir);
