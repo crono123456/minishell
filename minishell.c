@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:51:47 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/01 14:49:14 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/02 18:30:35 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,13 +29,15 @@ static void	ft_handler(int sig)
 		if (!ft_addcopy_to_env("?", "130", 0))
 			exit(2);
 	}
-	if (g_trigger == -3)
+	else if (g_trigger == -3)
 	{
 		g_trigger = 130;
 		write(2, "\n", 1);
 		rl_on_new_line();
 		ft_close(0);
 	}
+	else if (g_trigger == -4)
+		(write(2, "\n", 1), g_trigger = 130);
 }
 
 static void	ft_signal_event(int signal, void (*handler) (int))
@@ -70,17 +72,20 @@ int	main(int argc, char *argv[], char *arge[])
 	long		rtn;
 
 	(void)argc;
+	ft_get_collector()->delete_hd = 0;
+	ft_clean_collector(7);
 	if (!isatty(0))
 		return (ft_printf(2,
-				"minishell: can't detect a tty in stdin\n", NULL), 2);
-	ft_clean_collector(7);
+				"minishell: can't detect a tty in stdin or stdout\n", NULL), 2);
+	if (!isatty(1))
+		return (2);
 	rtn = 0;
 	rl_catch_signals = 0;
 	ft_signal_event(SIGINT, ft_handler);
 	ft_signal_event(SIGQUIT, ft_handler);
 	g_trigger = 0;
 	if (!ft_get_envirement(arge) || !ft_adddefault(ft_envirement(), argv[0]))
-		return (ft_destroytable(ft_envirement()), 1);
+		return (ft_destroytable(ft_envirement()), ft_get_all(NULL, 0, 1), 1);
 	while (1)
 	{
 		result = ft_routine();

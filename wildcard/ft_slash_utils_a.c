@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:51:26 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:51:27 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/02 15:36:59 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ int	ft_has_slasha(char *name, char *pattern, char **result, unsigned char isdir)
 	char	*sname;
 	size_t	size;
 	size_t	cmp;
+	int		rtn;
 
 	size = ft_getlastslash(pattern, ft_strlen_str(pattern, '*')) - 1;
 	cmp = size + 1;
@@ -66,8 +67,9 @@ int	ft_has_slasha(char *name, char *pattern, char **result, unsigned char isdir)
 			return (free(name), 1);
 		if (!name)
 			return (0);
-		if (!ft_get_wildcard(name, pattern + size + 1, result))
-			return (free(name), 0);
+		rtn = ft_get_wildcard(name, pattern + size + 1, result);
+		if (rtn != 1)
+			return (free(name), rtn);
 		return (free(name), 1);
 	}
 	return (1);
@@ -78,6 +80,7 @@ int	ft_has_slashb(char *name, char *pattern, char **result, unsigned char isdir)
 	char	*sname;
 	size_t	size;
 	size_t	cmp;
+	int		rtn;
 
 	size = ft_getlastslash(pattern, ft_strlen_str(pattern, '*')) - 1;
 	cmp = size + 1;
@@ -92,8 +95,9 @@ int	ft_has_slashb(char *name, char *pattern, char **result, unsigned char isdir)
 			return (free(name), 1);
 		if (!name)
 			return (0);
-		if (!ft_get_wildcard(name, pattern + size + 1, result))
-			return (free(name), 0);
+		rtn = ft_get_wildcard(name, pattern + size + 1, result);
+		if (rtn != 1)
+			return (free(name), rtn);
 		return (free(name), 1);
 	}
 	return (1);

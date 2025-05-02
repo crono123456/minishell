@@ -6,11 +6,13 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:51:33 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 15:05:08 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/02 15:46:35 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "wildcard.h"
+
+extern int	g_trigger;
 
 char	*ft_mix(char *s1, char *s2)
 {
@@ -68,6 +70,7 @@ static int	ft_add_to_result(struct dirent *dir,
 	char	*tmp;
 	char	*ishere;
 	char	*name[2];
+	int		rtn;
 
 	inv = ft_choose_visibilty(pattern);
 	if (!ft_check_for_visibility(dir->d_name, dir->d_type, inv))
@@ -77,8 +80,9 @@ static int	ft_add_to_result(struct dirent *dir,
 	if (!name[0])
 		return (free(*result), 0);
 	name[1] = ft_get_check_name(name[0]);
-	if (!ft_check_pattern(name, pattern, &ishere, dir->d_type))
-		return (free(*result), free(name[0]), 0);
+	rtn = ft_check_pattern(name, pattern, &ishere, dir->d_type);
+	if (rtn != 1)
+		return (free(*result), free(name[0]), rtn);
 	free(name[0]);
 	if (ishere)
 	{
@@ -96,6 +100,7 @@ int	ft_get_wildcard(char *path, char *pattern, char **result)
 	DIR				*dptr;
 	struct dirent	*dir;
 	char			*addon;
+	int				rtn;
 
 	addon = NULL;
 	dptr = ft_opendir(path, &pattern, &addon);
@@ -105,11 +110,14 @@ int	ft_get_wildcard(char *path, char *pattern, char **result)
 	*result = NULL;
 	while (dir)
 	{
-		if (!ft_add_to_result(dir, result, pattern, addon))
-			return (free(addon), closedir(dptr), 0);
+		rtn = ft_add_to_result(dir, result, pattern, addon);
+		if (rtn != 1)
+			return (free(addon), closedir(dptr), rtn);
 		dir = readdir(dptr);
 	}
 	free(addon);
 	closedir(dptr);
+	if (g_trigger == 130)
+		return (free(*result), 130);
 	return (1);
 }

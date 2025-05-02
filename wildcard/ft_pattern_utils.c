@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:51:23 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:51:24 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/02 15:45:01 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,8 @@ static int	ft_check_equal(char *pattern, char *name[2],
 		check = ft_check_link(pattern, name, result, i);
 		if (check <= 0)
 			return (check);
+		if (check == 129)
+			return (check + 1);
 	}
 	return (i[0] += size, 1);
 }
@@ -79,6 +81,8 @@ int	ft_check_pattern(char *name[2],
 		check = ft_check_equal(pattern, name, result, i);
 		if (check <= 0)
 			return (check + 1);
+		if (check == 130)
+			return (130);
 	}
 	if (pattern[i[0] - 1] == '/')
 		*result = ft_add_dir_end(name[0], pattern, i[0]);

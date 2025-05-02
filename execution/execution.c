@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:08 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/29 15:11:00 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/02 18:22:02 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ static int	ft_add_parsing(t_data_chunk *chunc)
 	t_data	*data;
 	t_data	*befor;
 	t_data	*after;
+	int		rtn;
 
 	if (!ft_get_new_data(&chunc->chunk))
 		return (0);
@@ -67,8 +68,10 @@ static int	ft_add_parsing(t_data_chunk *chunc)
 		after = data->next;
 		if (data->content && data->type != 4 && (data->content)[0] != '(')
 		{
-			if (!ft_apply_parsing(data, &befor, after, &chunc->chunk))
-				return (0);
+			g_trigger = -4;
+			rtn = ft_apply_parsing(data, &befor, after, &chunc->chunk);
+			if (rtn != 1)
+				return (rtn);
 		}
 		else
 			befor = data;
@@ -87,11 +90,14 @@ static int	ft_process_chunc(t_data_chunk *chunks)
 		return (0);
 	if (result == 2)
 		return (ft_addcopy_to_env("?", "130", 0) * 2);
+	result = ft_add_parsing(chunks);
+	if (!result)
+		return (0);
+	if (result == 130)
+		return (ft_addcopy_to_env("?", "130", 0) * 2);
 	arge = ft_get_argenv(*ft_envirement());
 	if (!arge)
 		return (0);
-	if (!ft_add_parsing(chunks))
-		return (ft_free_str(arge), 0);
 	ft_get_collector()->get_us = !ft_has_pipe(chunks->chunk);
 	if (ft_choose_method(chunks->chunk))
 		result = ft_execute_chunk(chunks, arge, ft_execute_in_shell, 0);
