@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:08 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/02 18:22:02 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/03 14:36:45 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,18 @@ static int	ft_add_parsing(t_data_chunk *chunc)
 	return (1);
 }
 
-static int	ft_process_chunc(t_data_chunk *chunks)
+static int	ft_execute_program(t_data_chunk *chunks, char **arge)
+{
+	int	result;
+
+	if (ft_choose_method(chunks->chunk))
+		result = ft_execute_chunk(chunks, arge, ft_execute_in_shell, 0);
+	else
+		result = ft_execute_chunk(chunks, arge, ft_execute_in_chp, 1);
+	return (result);
+}
+
+int	ft_process_chunc(t_data_chunk *chunks)
 {
 	char	**arge;
 	long	result;
@@ -99,37 +110,11 @@ static int	ft_process_chunc(t_data_chunk *chunks)
 	if (!arge)
 		return (0);
 	ft_get_collector()->get_us = !ft_has_pipe(chunks->chunk);
-	if (ft_choose_method(chunks->chunk))
-		result = ft_execute_chunk(chunks, arge, ft_execute_in_shell, 0);
-	else
-		result = ft_execute_chunk(chunks, arge, ft_execute_in_chp, 1);
+	result = ft_execute_program(chunks, arge);
 	ft_free_str(arge);
 	if (!result)
 		return (0);
 	if (g_trigger > 128)
 		return (2);
-	return (1);
-}
-
-int	ft_execute_chunks(void)
-{
-	long			result;
-	t_data_chunk	*chunks;
-
-	chunks = (ft_get_collector())->chunks;
-	while (chunks)
-	{
-		ft_stol_ptr(ft_get_value(*ft_envirement(), "?"), &result);
-		if (chunks->type == -1
-			|| (!chunks->type && result) || (chunks->type && !result))
-		{
-			result = ft_process_chunc(chunks);
-			if (!result)
-				return (0);
-			if (result == 2)
-				return (1);
-		}
-		chunks = chunks->next;
-	}
 	return (1);
 }

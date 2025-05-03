@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:51:29 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:51:30 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/03 14:44:02 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,5 +53,17 @@ int	ft_check_for_visibility(char *name, unsigned char isdir, int visibility)
 		|| ((visibility == 1 || visibility == 3) && name[0] != '.')
 		|| (visibility >= 2 && isdir != 4))
 		return (0);
+	return (1);
+}
+
+int	ft_treat_if_here(char *ishere, char **result)
+{
+	char	*tmp;
+
+	tmp = ft_mix(*result, ishere);
+	free(*result);
+	if (!tmp)
+		return (0);
+	*result = tmp;
 	return (1);
 }

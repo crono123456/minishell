@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:11 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 18:19:27 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/03 14:36:15 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,7 @@ void		ft_destroy_chunks(t_data_chunk **chunks);
 
 int			ft_convert_to_chunks(t_data *data, t_data_chunk **chunks);
 int			ft_execute_chunks(void);
+int			ft_process_chunc(t_data_chunk *chunks);
 size_t		ft_cmdlen(t_data *data);
 
 void		ft_set_command_env(t_command *command,

@@ -6,11 +6,34 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:02 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/29 15:09:51 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/03 14:35:03 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
+
+int	ft_execute_chunks(void)
+{
+	long			result;
+	t_data_chunk	*chunks;
+
+	chunks = (ft_get_collector())->chunks;
+	while (chunks)
+	{
+		ft_stol_ptr(ft_get_value(*ft_envirement(), "?"), &result);
+		if (chunks->type == -1
+			|| (!chunks->type && result) || (chunks->type && !result))
+		{
+			result = ft_process_chunc(chunks);
+			if (!result)
+				return (0);
+			if (result == 2)
+				return (1);
+		}
+		chunks = chunks->next;
+	}
+	return (1);
+}
 
 void	ft_destroy_chunks(t_data_chunk **chunks)
 {

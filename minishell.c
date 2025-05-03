@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:51:47 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/02 18:30:35 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/03 14:28:31 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,18 +66,23 @@ static int	ft_routine(void)
 	return (1);
 }
 
+static int	ft_check_tty(void)
+{
+	if (!isatty(0))
+		return (ft_printf(2,
+				"minishell: can't detect a tty in stdin or stdout\n", NULL), 0);
+	if (!isatty(1))
+		return (0);
+	return (1);
+}
+
 int	main(int argc, char *argv[], char *arge[])
 {
 	int			result;
 	long		rtn;
 
 	(void)argc;
-	ft_get_collector()->delete_hd = 0;
-	ft_clean_collector(7);
-	if (!isatty(0))
-		return (ft_printf(2,
-				"minishell: can't detect a tty in stdin or stdout\n", NULL), 2);
-	if (!isatty(1))
+	if (!ft_check_tty())
 		return (2);
 	rtn = 0;
 	rl_catch_signals = 0;
@@ -85,7 +90,7 @@ int	main(int argc, char *argv[], char *arge[])
 	ft_signal_event(SIGQUIT, ft_handler);
 	g_trigger = 0;
 	if (!ft_get_envirement(arge) || !ft_adddefault(ft_envirement(), argv[0]))
-		return (ft_destroytable(ft_envirement()), ft_get_all(NULL, 0, 1), 1);
+		return (ft_destroytable(ft_envirement()), 1);
 	while (1)
 	{
 		result = ft_routine();

@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:51:38 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:51:39 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/03 14:44:13 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,8 @@ char	*ft_add_dir_end(char *name, char *pattern, size_t size);
 int		ft_choose_visibilty(char *pattern);
 int		ft_check_for_visibility(char *name,
 			unsigned char isdir, int visibility);
+
+int		ft_treat_if_here(char *ishere, char **result);
 
 int		ft_check_pattern(char *name[2],
 			char *pattern, char **result, unsigned char isdir);

@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:51:33 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/02 15:46:35 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/03 14:43:03 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,6 @@ static int	ft_add_to_result(struct dirent *dir,
 		char **result, char *pattern, char *addon)
 {
 	int		inv;
-	char	*tmp;
 	char	*ishere;
 	char	*name[2];
 	int		rtn;
@@ -84,14 +83,8 @@ static int	ft_add_to_result(struct dirent *dir,
 	if (rtn != 1)
 		return (free(*result), free(name[0]), rtn);
 	free(name[0]);
-	if (ishere)
-	{
-		tmp = ft_mix(*result, ishere);
-		(free(*result), free(ishere));
-		if (!tmp)
-			return (0);
-		*result = tmp;
-	}
+	if (ishere && !ft_treat_if_here(ishere, result))
+		return (free(ishere), 0);
 	return (1);
 }
 
