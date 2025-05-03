@@ -88,7 +88,7 @@ static int	ft_dont_expand(t_others **others, int j, char **rtn)
 	while (((*others)->init)->string[k] != 0 && k < j)
 		k++;
 	*rtn = ft_strjoin(*rtn, &((*others)->init)->string[k], 0, 0);
-	if (!rtn)
+	if (!*rtn)
 		return (0);
 	return (1);
 }

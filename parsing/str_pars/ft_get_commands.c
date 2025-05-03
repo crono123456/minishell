@@ -59,7 +59,7 @@ static int	ft_separate_with_char(t_others **others
 				(*others)->str, 0, 0);
 		(*others)->string = 0;
 	}
-	return (ft_separate_env((*others)->str, data, others, 0), 1);
+	return (ft_separate_env((*others)->str, data, others, 0));
 }
 
 static int	ft_separate(char *text, t_data **data, t_others **others)

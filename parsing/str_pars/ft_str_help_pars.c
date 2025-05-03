@@ -47,8 +47,8 @@ static int	ft_get_help(t_others **others, char *text, t_data **data)
 		&& !ft_space(text[(*others)->i - 1])
 		&& !(*others)->c)
 	{
-		if (ft_get_string(data, text, others) == -1)
-			return (ft_print_errors(&text[(*others)->i], 1), -1);
+		if (!ft_get_string(data, text, others))
+			return (0);
 	}
 	if ((*others)->c)
 		(*others)->c = 0;
@@ -88,8 +88,8 @@ int	ft_get(t_others **others, char *text, t_data **data, int j)
 {
 	int		n;
 
-	if (ft_get_help(others, text, data) == -1)
-		return (-1);
+	if (!ft_get_help(others, text, data))
+		return (0);
 	j = ft_get_token(&text[(*others)->i], 0, 0, 0);
 	if (j != 0)
 	{
@@ -105,8 +105,8 @@ int	ft_get(t_others **others, char *text, t_data **data, int j)
 	if (!text[(*others)->i] && !(*others)->c
 		&& !ft_space(text[(*others)->i - 1]))
 	{
-		if (ft_get_string(data, text, others) == -1)
-			return (ft_print_errors(&text[(*others)->i], 1), -1);
+		if (!ft_get_string(data, text, others))
+			return (0);
 	}
 	return (1);
 }
