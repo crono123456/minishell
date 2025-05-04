@@ -62,16 +62,16 @@ static int	ft_get_j(char *text, int l, int i, int j)
 	else if (str[i] == '|' || str[i] == '&')
 	{
 		while (text[l + j] && (ft_space(text[l + j])
-				|| text[l + j] == '&') && i != -1)
+				|| text[l + j] == '&') && i < 2)
 		{
 			if (text[l + j] == '&')
-				i = -1;
+				i++;
 			l++;
 		}
 		if (!text[l + j])
 			return (-1);
 		l = ft_other_token(text[l + j]) - 1;
-		if (l == 2 || l == 3)
+		if (l == 2 || (l == 3 && i < 2))
 			return (-1);
 		else
 			return (j);
