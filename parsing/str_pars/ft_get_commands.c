@@ -43,7 +43,7 @@ static int	ft_separate_with_char(t_others **others
 	int		s;
 
 	s = 0;
-	if (ft_separate_with_char_help(others, text, *data) == -1)
+	if (ft_separate_with_char_help(others, text, *data, 0) == -1)
 		return (-1);
 	s = ft_get_from_position(text, others, 0);
 	if (s == 2)

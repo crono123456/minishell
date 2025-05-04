@@ -93,7 +93,8 @@ int		ft_rm_p(char *text, int l, int n);
 int		ft_get_ather_qo(char *text);
 int		ft_last_str(char *text, int n);
 int		ft_get_p(char *text, int n, int num, int l);
-int		ft_separate_with_char_help(t_others **others, char *text, t_data *data);
+int		ft_separate_with_char_help(t_others **others, char *text,
+			t_data *data, int j);
 int		ft_get_s(char *text, t_others **others, int n);
 int		ft_get_chr(char chr, t_others **others, char *text, int n);
 char	ft_check_chr(char *text, t_others **others, char chr);
