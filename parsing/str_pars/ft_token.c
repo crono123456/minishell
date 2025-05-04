@@ -52,14 +52,14 @@ static int	ft_get_token_help(char *text, int j)
 	return (j);
 }
 
-static int	ft_get_j(char *text, int l, int i, int j)
+static int	ft_get_j(char *text, int l, char c, int j)
 {
-	char	*str;
+	int	i;
 
-	str = "><|&";
-	if (str[i] == '&' && j == 1)
+	i = 0;
+	if (c == '&' && j == 1)
 		return (0);
-	else if (str[i] == '|' || str[i] == '&')
+	else if (c == '|' || c == '&')
 	{
 		while (text[l + j] && (ft_space(text[l + j])
 				|| text[l + j] == '&') && i < 2)
@@ -67,6 +67,8 @@ static int	ft_get_j(char *text, int l, int i, int j)
 			if (text[l + j] == '&')
 				i++;
 			l++;
+			if (i != 0 && ft_space(text[l + j]))
+				break ;
 		}
 		if (!text[l + j])
 			return (-1);
@@ -95,7 +97,7 @@ int	ft_get_token(char *text, int l, int i, int j)
 				j++;
 			}
 			if (j <= 2 && j != 0)
-				return (ft_get_j(text, l, i, j));
+				return (ft_get_j(text, l, str[i], j));
 		}
 		i++;
 	}
