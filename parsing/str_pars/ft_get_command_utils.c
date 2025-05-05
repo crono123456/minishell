@@ -33,9 +33,12 @@ static int	ft_get_c(t_others **others, t_data *data, char *text)
 int	ft_separate_with_char_help(t_others **others,
 			char *text, t_data *data, int j)
 {
+	int	n;
+
+	n = 0;
 	if (ft_get_c(others, data, text) == -1)
 		return (-1);
-	if ((*others)->c == '\'' || (*others)->c == '\"')
+	if ((*others)->c == '\'' || (*others)->c == '\"' || (*others)->c == ')')
 	{
 		while (text[(*others)->i] && (*others)->position > 0)
 		{
@@ -50,10 +53,9 @@ int	ft_separate_with_char_help(t_others **others,
 		if (!ft_other_token(text[(*others)->i + j])
 			&& text[(*others)->i + j] != '\0')
 			return (ft_print_errors(&text[(*others)->i], 1), -1);
-		j = 0;
-		while (text[(*others)->i + j] == '&')
-			j++;
-		if (j != 0 && j != 2)
+		while (text[(*others)->i + j + n] == '&')
+			n++;
+		if (n != 0 && n != 2)
 			return (ft_print_errors(&text[(*others)->i], 1), -1);
 	}
 	return (1);
