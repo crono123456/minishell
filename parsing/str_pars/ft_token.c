@@ -42,13 +42,13 @@ static int	ft_get_token_help(char *text, int j, int n)
 	{
 		if (!text[i + j]
 			|| (ft_other_token(text[i + j]) && !ft_space(text[i + j])))
-			{
-				while (text[i + j] == '&')
-					n++;
-				if (n >= 2)
-					return (-1);
-				n = 0;
-			}
+		{
+			while (text[i + j] == '&')
+				n++;
+			if (n >= 2)
+				return (-1);
+			n = 0;
+		}
 		if ((!ft_other_token(text[i + j]) && !ft_space(text[i + j]))
 			|| text[i + j] == '&')
 			break ;
