@@ -17,7 +17,7 @@ int	g_trigger;
 static void	ft_handler(int sig)
 {
 	if (g_trigger == -1)
-		return ((void)(g_trigger = 128 + sig));
+		return (write(2, "\n", 1), (void)(g_trigger = 128 + sig));
 	if (sig == SIGQUIT)
 		return ;
 	if (g_trigger == -2)
