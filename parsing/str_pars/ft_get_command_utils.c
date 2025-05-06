@@ -40,11 +40,8 @@ int	ft_separate_with_char_help(t_others **others,
 		return (-1);
 	if ((*others)->c == '\'' || (*others)->c == '\"' || (*others)->c == ')')
 	{
-		while (text[(*others)->i] && (*others)->position > 0)
-		{
+		while (text[(*others)->i] && (*others)->position-- > 0)
 			(*others)->i++;
-			(*others)->position--;
-		}
 		(*others)->i++;
 	}
 	if ((*others)->c == ')')

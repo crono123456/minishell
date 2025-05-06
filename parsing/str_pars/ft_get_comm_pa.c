@@ -20,7 +20,7 @@ static int	ft_type(char *text)
 	count = ft_get_token(&text[0], 0, 0, 0);
 	if (count == -1)
 		return (-1);
-	n = ft_get_type(text[0], 0);
+	n = ft_check_and_token(&text[0]);
 	return ((n * 2) + count);
 }
 
@@ -65,7 +65,7 @@ static int	ft_treatment(char *text, int *type, int i, int b)
 		n = ft_get_l_for_p(&l, text, &i, type);
 		if (n != -2)
 			return (n);
-		b = ft_other_token(text[i]);
+		b = ft_check_and_token(&text[i]);
 		n = ft_get_new_type(b, type, &text[i], &old);
 		if (ft_special(*type, 0) || ft_special(*type, 1))
 			l = 0;

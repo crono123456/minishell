@@ -12,6 +12,28 @@
 
 #include "../parsing.h"
 
+int	ft_check_and_token(char *dest)
+{
+	int		i;
+	char	*str;
+
+	str = "<>|&";
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] == dest[0])
+		{
+			if (dest[0] == '&' && dest[1] == '&')
+				return (i + 1);
+			else if (dest[0] == '&' && dest[1] != '&')
+				return (0);
+			return (i + 1);
+		}
+		i++;
+	}
+	return (0);
+}
+
 int	ft_get_l_for_p(int *l, char *text, int *i, int *type)
 {
 	if (*l == 1)
