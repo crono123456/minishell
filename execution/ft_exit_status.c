@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:31 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/29 15:16:11 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/06 13:23:07 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ int	ft_get_exit(void)
 				g_trigger = -1;
 			waitpid(child->pid, &status, 0);
 			if (WIFSIGNALED(status) && g_trigger != -1)
-				(write(2, "\n", 1), exit_status = g_trigger);
+				(exit_status = g_trigger);
 			else
 				exit_status = WEXITSTATUS(status);
 		}
