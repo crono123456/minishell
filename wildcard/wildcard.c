@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:51:33 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/03 14:43:03 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/08 13:26:24 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ static int	ft_add_to_result(struct dirent *dir,
 	free(name[0]);
 	if (ishere && !ft_treat_if_here(ishere, result))
 		return (free(ishere), 0);
-	return (1);
+	return (free(ishere), 1);
 }
 
 int	ft_get_wildcard(char *path, char *pattern, char **result)

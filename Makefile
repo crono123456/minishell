@@ -85,6 +85,8 @@ ONAME = $(FNAME:.c=.o)
 
 all: $(NAME)
 
+bonus: $(NAME)
+
 $(NAME): $(ONAME) $(OSTR) $(OWDCD) $(OENV) $(OEXEC) $(OPRS) $(OBUIN)
 	cc $(CFLAGS) $^ -lreadline -o $@
 

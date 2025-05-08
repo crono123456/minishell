@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:51:23 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/02 15:45:01 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/08 13:34:40 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ static int	ft_check_link(char *pattern, char *name[2],
 				ft_getfirstslash(&pattern[i[0]], size));
 		if (!name[1])
 			return (0);
+		name[1] += 1;
 		if (ft_strchr_str(&pattern[i[0]], size, '/'))
 			return (ft_has_slashb(name[0], &pattern[i[0]], result, i[1]) - 1);
 	}

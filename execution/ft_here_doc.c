@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:37 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/29 15:19:55 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/08 13:19:52 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ static int	ft_hd_child(int fd, int *in, char *limitter, int expand)
 	if (!line)
 		ft_printf(2, "minishell: warning: here\
 document delimited by end-of-file (wanted `%s')\n", &limitter);
-	return (ft_get_all(NULL, 0, 1), 0);
+	return (ft_get_all(NULL, 0, 1), free(line), 0);
 }
 
 int	ft_here_doc(char *limitter, int *in, char **tmp)
