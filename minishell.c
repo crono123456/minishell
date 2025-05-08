@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:51:47 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/03 14:28:31 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/08 15:28:24 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,11 +68,9 @@ static int	ft_routine(void)
 
 static int	ft_check_tty(void)
 {
-	if (!isatty(0))
-		return (ft_printf(2,
-				"minishell: can't detect a tty in stdin or stdout\n", NULL), 0);
-	if (!isatty(1))
-		return (0);
+	if (!isatty(0) || !isatty(1))
+		return (write(2,
+				"minishell: can't detect a tty in stdin or stdout\n", 49), 0);
 	return (1);
 }
 
