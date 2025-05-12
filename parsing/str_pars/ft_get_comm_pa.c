@@ -40,7 +40,7 @@ static int	ft_get_new_type(int b, int *type, char *text, int *old)
 		if (*type == -1)
 			return (-1);
 	}
-	if (!ft_space(text[i]) && !ft_other_token(text[i]))
+	if (!ft_space(text[i]) && !ft_check_and_token(&text[i]))
 	{
 		if (text[i] == ')' && ft_special(*type, 1))
 			return (-1);

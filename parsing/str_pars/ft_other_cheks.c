@@ -15,17 +15,21 @@
 int	ft_check_and_token(char *dest)
 {
 	int		i;
+	int		n;
 	char	*str;
 
+	n = 0;
 	str = "<>|&";
 	i = 0;
 	while (str[i])
 	{
 		if (str[i] == dest[0])
 		{
-			if (dest[0] == '&' && dest[1] == '&')
+			while (dest[n] && dest[n] == '&')
+				n++;
+			if (str[i] == '&' && n == 2)
 				return (i + 1);
-			else if (dest[0] == '&' && dest[1] != '&')
+			else if (str[i] == '&')
 				return (0);
 			return (i + 1);
 		}
