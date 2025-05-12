@@ -37,7 +37,6 @@ void	ft_parenthesis_handler(int sig)
 	else if (g_trigger == -3)
 	{
 		g_trigger = 130;
-		rl_on_new_line();
 		ft_close(0);
 	}
 	else if (g_trigger == -4)
