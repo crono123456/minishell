@@ -39,6 +39,7 @@ static int	ft_get_new_type(int b, int *type, char *text, int *old)
 			return (-1);
 		if (*type == -1)
 			return (-1);
+		return (i);
 	}
 	if (!ft_space(text[i]) && !ft_check_and_token(&text[i]))
 	{
