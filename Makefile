@@ -75,6 +75,8 @@ FWDCD = wildcard/ft_pattern_utils.c \
 		wildcard/ft_slash_utils_b.c \
 		wildcard/wildcard.c
 
+FSGNL = signal/signal.c
+
 OWDCD = $(FWDCD:.c=.o)
 OSTR = $(FSTR:.c=.o)
 OENV = $(FENV:.c=.o)
@@ -82,15 +84,16 @@ OEXEC = $(FEXEC:.c=.o)
 OPRS = $(FPRS:.c=.o)
 OBUIN = $(FBUIN:.c=.o)
 ONAME = $(FNAME:.c=.o)
+OSGNL = $(FSGNL:.c=.o)
 
 all: $(NAME)
 
 bonus: $(NAME)
 
-$(NAME): $(ONAME) $(OSTR) $(OWDCD) $(OENV) $(OEXEC) $(OPRS) $(OBUIN)
+$(NAME): $(ONAME) $(OSGNL) $(OSTR) $(OWDCD) $(OENV) $(OEXEC) $(OPRS) $(OBUIN)
 	cc $(CFLAGS) $^ -lreadline -o $@
 
-$(ONAME): %.o: %.c execution/execution.h envirement/envirement.h str/ft_str.h parsing/parsing.h built_in/built_in.h wildcard/wildcard.h minishell.h
+$(ONAME): %.o: %.c execution/execution.h envirement/envirement.h str/ft_str.h parsing/parsing.h built_in/built_in.h wildcard/wildcard.h minishell.h signal/signal.h
 	cc $(CFLAGS) -c $< -o $@
 
 $(OWDCD): %.o: %.c wildcard/wildcard.h str/ft_str.h
@@ -108,11 +111,14 @@ $(OPRS): %.o: %.c parsing/parsing.h envirement/envirement.h str/ft_str.h wildcar
 $(OSTR): %.o: %.c str/ft_str.h
 	cc $(CFLAGS) -c $< -o $@
 
-$(OBUIN): %.o: %.c built_in/built_in.h
+$(OSGNL): %.o: %.c execution/execution.h envirement/envirement.h str/ft_str.h parsing/parsing.h built_in/built_in.h wildcard/wildcard.h signal/signal.h
+	cc $(CFLAGS) -c $< -o $@
+
+$(OBUIN): %.o: %.c execution/execution.h envirement/envirement.h str/ft_str.h parsing/parsing.h built_in/built_in.h wildcard/wildcard.h signal/signal.h built_in/built_in.h
 	cc $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(ONAME) $(OWDCD) $(OSTR) $(OENV) $(OEXEC) $(OPRS) $(OBUIN)
+	rm -f $(ONAME) $(OWDCD) $(OSTR) $(OENV) $(OEXEC) $(OPRS) $(OBUIN) $(OSGNL)
 
 fclean: clean
 	rm -f $(NAME)

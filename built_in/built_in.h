@@ -14,6 +14,7 @@
 # define BUILT_IN_H
 
 # include "../execution/execution.h"
+# include "../signal/signal.h"
 
 int		ft_check_flag(char flag, char **argv, char ***setargv);
 int		ft_env(char **argv);

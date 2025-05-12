@@ -78,10 +78,14 @@ int	ft_parenthesis(char *name)
 {
 	size_t		size;
 	char		*prompt;
+	long		result;
 
 	ft_get_all(NULL, 0, 1);
 	ft_get_collector()->delete_hd = 0;
 	ft_clean_collector(7);
+	if (!ft_signal_event(SIGINT, ft_parenthesis_handler)
+		|| !ft_signal_event(SIGQUIT, ft_parenthesis_handler))
+		return (1);
 	size = ft_strlen_str(name, 0) - 2;
 	prompt = ft_strdup_str(&name[1], size);
 	if (!prompt)
@@ -90,5 +94,6 @@ int	ft_parenthesis(char *name)
 		return (free(prompt), 1);
 	if (!ft_treat_prompt(prompt))
 		return (1);
-	return (0);
+	ft_stol_ptr(ft_get_value(*ft_envirement(), "?"), &result);
+	return (result);
 }
