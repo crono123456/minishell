@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   signal.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/13 09:56:29 by ebabkran          #+#    #+#             */
+/*   Updated: 2025/05/13 10:02:05 by ebabkran         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "signal.h"
 
-extern int  g_trigger;
+extern int	g_trigger;
 
 void	ft_main_handler(int sig)
 {
@@ -40,7 +52,7 @@ void	ft_parenthesis_handler(int sig)
 		ft_close(0);
 	}
 	else if (g_trigger == -4)
-		(g_trigger = 130);
+		g_trigger = 130;
 }
 
 int	ft_signal_event(int signal, void (*handler) (int))
@@ -52,5 +64,5 @@ int	ft_signal_event(int signal, void (*handler) (int))
 	sa.sa_flags = SA_RESTART;
 	if (sigaction(signal, &sa, NULL) == -1)
 		return (0);
-    return (1);
+	return (1);
 }
