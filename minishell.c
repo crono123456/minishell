@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:51:47 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/08 15:28:24 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/14 16:52:56 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,14 @@ int	g_trigger;
 static int	ft_routine(void)
 {
 	char		*str;
-	char		prompt[PATH_MAX];
+	char		*prompt;
 
-	if (!ft_treat_ps(ft_get_value(*ft_envirement(), "PS1"), prompt))
+	if (!ft_treat_ps(ft_get_value(*ft_envirement(), "PS1"), &prompt))
 		return (0);
 	g_trigger = -2;
 	str = readline(prompt);
 	g_trigger = 0;
+	free(prompt);
 	if (!ft_treat_prompt(str))
 		return (0);
 	return (1);

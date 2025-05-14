@@ -6,20 +6,16 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:45 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/01 20:09:08 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/14 17:50:07 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
 
-static int	ft_getcwd(char cwd[PATH_MAX])
+size_t	ft_filelen(char *dir)
 {
-	char	dir[PATH_MAX];
 	size_t	size;
-	size_t	i;
 
-	if (!getcwd(dir, PATH_MAX))
-		return (ft_strcpy(cwd, "\\W", 2), 1);
 	size = ft_strlen_str(dir, 0);
 	if (size != 1)
 	{
@@ -28,66 +24,86 @@ static int	ft_getcwd(char cwd[PATH_MAX])
 	}
 	else
 		size = 0;
-	i = 0;
-	while (dir[size + i])
-	{
-		cwd[i] = dir[size + i];
-		i++;
-	}
-	cwd[i] = 0;
+	return (size);
+}
+
+static int	ft_getcwd(char **cwd)
+{
+	char	*dir;
+
+	dir = ft_get_value(*ft_envirement(), "$PWD");
+	if (!dir)
+		return (dir = "\\W", 1);
+	*cwd = dir;
 	return (1);
 }
 
-static int	ft_setup_pso(char prompt[PATH_MAX], size_t *i)
+static int	ft_setup_pso(char *prompt, size_t *i)
 {
 	char	*home;
+	size_t	dir_size;
 	size_t	size;
-	char	dir[PATH_MAX];
+	char	*dir;
 
-	if (!ft_getcwd(dir))
-		return (0);
+	ft_getcwd(&dir);
 	home = ft_get_value(*ft_envirement(), "HOME");
 	if (home)
 	{
-		size = ft_strlen_str(home, 0);
-		if (size != 1)
-		{
-			while (home[size - 1] != '/')
-				size--;
-		}
-		else
-			size = 0;
-		if (!ft_strcmp_str(dir, &home[size], ft_strlen_str(home, 0) + 1))
+		if (!ft_strcmp_str(dir, home, ft_strlen_str(home, 0) + 1))
 			ft_strcpy(dir, "~", 1);
 	}
-	size = ft_strlen_str(dir, 0);
-	ft_strcpy(&prompt[*i], dir, size);
+	dir_size = ft_filelen(dir);
+	size = ft_strlen_str(&dir[dir_size], 0);
+	ft_strcpy(&prompt[*i], &dir[dir_size], size);
 	*i += size;
 	return (1);
 }
 
-int	ft_treat_ps(char *data, char *prompt)
+size_t	ft_promptlen(char *data)
+{
+	size_t	i;
+	size_t	size;
+
+	size = 0;
+	i = 0;
+	while (data[i])
+	{
+		if (data[i] == '\\' && data[i + 1] == 'W')
+		{
+			size += 255;
+			i++;
+		}
+		i++;
+		size++;
+	}
+	return (size);
+}
+
+int	ft_treat_ps(char *data, char **prompt)
 {
 	size_t	i;
 	size_t	j;
 
 	i = 0;
 	j = 0;
+	*prompt = malloc(ft_promptlen(data) + 1);
+	if (!*prompt)
+		return (0);
 	while (data[i])
 	{
 		if (data[i] == '\\' && data[i + 1] == 'W')
 		{
-			if (!ft_setup_pso(prompt, &j))
+			if (!ft_setup_pso(*prompt, &j))
 				return (0);
 			i++;
 		}
 		else
 		{
-			prompt[j] = data[i];
+			prompt[0][j] = data[i];
 			j++;
 		}
 		i++;
 	}
-	prompt[j] = 0;
+	prompt[0][j] = 0;
 	return (1);
 }

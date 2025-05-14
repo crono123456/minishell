@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:22 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/01 14:59:29 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/14 17:58:01 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,9 @@ static int	ft_execute_in_child(t_command command)
 	if (command.in != -1 && command.out != -1)
 		pid = fork();
 	if (pid == -1)
-		return (0);
+		return (ft_close(command.in), ft_close(command.out),
+			free(command.name), free(command.argv),
+			ft_addcopy_to_env("?", "2", 0), 0);
 	if (pid == 0)
 	{
 		exec = execve;
@@ -58,9 +60,8 @@ static int	ft_execute_in_child(t_command command)
 		status = ft_execute_cmd(command, exec);
 		exit(status);
 	}
-	ft_close(command.in);
-	ft_close(command.out);
-	(free(command.name), free(command.argv));
+	(ft_close(command.in), ft_close(command.out),
+		free(command.name), free(command.argv));
 	if (!ft_add_new_child(&ft_get_collector()->child_processes, pid))
 		return (0);
 	return (1);

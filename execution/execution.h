@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:11 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/03 14:36:15 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/14 16:47:49 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,6 +105,6 @@ int			ft_redirect(int new_fd, int og_fd);
 int			ft_choose_method(t_data *data);
 int			ft_execute_in_chp(t_data **data, int integers[2][2], char *envc[]);
 
-int			ft_treat_ps(char *data, char *prompt);
+int			ft_treat_ps(char *data, char **prompt);
 
 #endif
