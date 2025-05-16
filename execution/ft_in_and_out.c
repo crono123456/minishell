@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:39 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/29 15:21:09 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/16 19:57:56 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ static int	ft_openout(char *file, int isappend, int *out)
 	return (1);
 }
 
-static int	ft_processing_io(t_data *data, int io[2], t_collector *c, size_t i)
+static int	ft_processing_io(t_data *data, int io[2], t_collector *c, size_t *i)
 {
 	int			res;
 
@@ -74,9 +74,9 @@ static int	ft_processing_io(t_data *data, int io[2], t_collector *c, size_t i)
 	if (data->type == 4)
 	{
 		res = ft_openin(data->content,
-				data->type - 3, &io[0], (c->here_doc)[i]);
-		(c->here_doc)[i] = -2;
-		i++;
+				data->type - 3, &io[0], (c->here_doc)[*i]);
+		(c->here_doc)[*i] = -2;
+		(*i)++;
 	}
 	else if (data->type == 3)
 		res = ft_openin(data->content, data->type - 3, &io[0], -1);
@@ -102,7 +102,7 @@ int	ft_openio(int io[2], t_data *data)
 		i++;
 	while (data && data->type != 7)
 	{
-		res = ft_processing_io(data, io, c, i);
+		res = ft_processing_io(data, io, c, &i);
 		if (!res)
 			return (0);
 		if (res == 2)
