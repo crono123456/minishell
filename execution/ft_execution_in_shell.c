@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:25 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/29 15:15:47 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/16 11:49:40 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,15 +60,14 @@ int	ft_execute_in_shell(t_data **data, int integers[2][2], char *envc[])
 	if (!ft_redirect(integers[0][0], 0) || !ft_redirect(integers[0][1], 1))
 		return (ft_close(integers[0][0]), ft_close(integers[0][1]), 0);
 	exit_status = 1;
+	if (!ft_strcmp_str(command.name, "exit", 5))
+		(close(integers[1][0]), close(integers[1][1]));
 	if (integers[0][0] != -1 && integers[0][1] != -1)
 		exit_status = ft_execute_built_in(command.name,
 				command.argv, command.env, 0);
 	(free(command.name), free(command.argv));
-	if (!ft_reset_io(integers[1]))
-		return (0);
-	if (exit_status == -1)
-		return (0);
-	if (!ft_exit_status(exit_status))
+	if (!ft_reset_io(integers[1])
+		|| exit_status == -1 || !ft_exit_status(exit_status))
 		return (0);
 	return (1);
 }
