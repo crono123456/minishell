@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:45 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/20 12:45:53 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/20 16:56:48 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ static int	ft_setup_pso(char *prompt, size_t *i)
 	if (home)
 	{
 		if (!ft_strcmp_str(dir, home, ft_strlen_str(home, 0) + 1))
-			ft_strcpy(dir, "~", 1);
+			dir = "~";
 	}
 	dir_size = ft_filelen(dir);
 	size = ft_strlen_str(&dir[dir_size], 0);
