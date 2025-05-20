@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:19 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/20 19:44:34 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/20 19:46:43 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ static size_t	ft_charlistlen(char **list)
 	return (i);
 }
 
-int	ft_get_path(char *p, char ***path)
+static int	ft_get_path(char *p, char ***path)
 {
 	if (!p || !p[0])
 		p = ".";
