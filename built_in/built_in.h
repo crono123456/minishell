@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   built_in.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osouadi <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 15:35:18 by osouadi           #+#    #+#             */
-/*   Updated: 2025/04/23 15:35:20 by osouadi          ###   ########.fr       */
+/*   Updated: 2025/05/20 13:12:30 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@ int		ft_env(char **argv);
 int		ft_echo(char **arv);
 int		ft_pwd(void);
 int		ft_exit(char *name, char **argv, char **env, int in_child);
+int		ft_change_dir(char *ndir);
+void	ft_print_cd_error(char *ndir);
 int		ft_cd(char **arv);
 int		ft_export(char **argv);
 int		ft_unset(char **argv);

@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 15:35:33 by osouadi           #+#    #+#             */
-/*   Updated: 2025/05/14 14:43:30 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/20 13:11:45 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,13 @@ static char	*ft_get_from_hidden_pwd(char *ndir)
 	else
 	{
 		size = ft_strlen_str(pwd_stash, 0);
-		tmp = ft_strjoin_str(pwd_stash, "/", size, 1);
+		if (pwd_stash[size - 1] == '/')
+		{
+			tmp = ft_strdup_str(pwd_stash, size);
+			size--;
+		}
+		else
+			tmp = ft_strjoin_str(pwd_stash, "/", size, 1);
 		if (!tmp)
 			return (NULL);
 		pwd = ft_strjoin_str(tmp, ndir, size + 1, ft_strlen_str(ndir, 0));
@@ -77,9 +83,9 @@ static int	ft_get_return(char *ndir, char *arv)
 	t_table	*tmp;
 	int		dir;
 
-	dir = chdir(ndir);
+	dir = ft_change_dir(ndir);
 	if (dir == -1)
-		return (ft_printf(2, "cd: no such file or directory: %s\n", &arv), 0);
+		return (ft_print_cd_error(arv), 0);
 	tmp = ft_getrow(*ft_envirement(), "PWD");
 	if (!ft_setoldpwd(tmp))
 		return (0);

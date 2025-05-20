@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:45 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/14 17:50:07 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/20 12:45:53 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,12 @@ size_t	ft_filelen(char *dir)
 	size = ft_strlen_str(dir, 0);
 	if (size != 1)
 	{
-		while (dir[size - 1] != '/')
+		if (dir[size - 1] == '/')
+		{
+			while (size && dir[size - 1] == '/')
+				size--;
+		}
+		while (size && dir[size - 1] != '/')
 			size--;
 	}
 	else
@@ -33,7 +38,7 @@ static int	ft_getcwd(char **cwd)
 
 	dir = ft_get_value(*ft_envirement(), "$PWD");
 	if (!dir)
-		return (dir = "\\W", 1);
+		return (*cwd = "\\W", 1);
 	*cwd = dir;
 	return (1);
 }
