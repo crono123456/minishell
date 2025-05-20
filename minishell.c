@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:51:47 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/20 16:58:59 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/20 17:03:01 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,5 +66,6 @@ int	main(int argc, char *argv[], char *arge[])
 	}
 	return (rl_clear_history(), ft_stol_ptr(ft_get_value(*ft_envirement(), "?"),
 			&rtn), ft_get_all(NULL, 0, 1),
-		ft_destroytable(ft_envirement()), ft_clean_collector(7), (unsigned char)rtn);
+		ft_destroytable(ft_envirement()), ft_clean_collector(7),
+		(unsigned char)rtn);
 }
