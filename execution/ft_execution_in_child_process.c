@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:22 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/14 17:58:01 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/20 19:26:29 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,13 +78,12 @@ static void	ft_pipe_check(int *current_fd, int *pipe_fd)
 int	ft_execute_in_chp(t_data **data, int integers[2][2], char *envc[])
 {
 	t_command	command;
-	int			rtn;
 
-	rtn = 1;
+	command.failed = 1;
 	if (!ft_openio(integers[0], *data))
 		return (0);
 	if (integers[0][0] == -1 || integers[1][0] == -1)
-		rtn = -1;
+		command.failed = -1;
 	if (!ft_get_to_pipe(&command, data,
 			ft_get_value(*ft_envirement(), "PATH"), envc))
 		return (0);
@@ -100,7 +99,7 @@ int	ft_execute_in_chp(t_data **data, int integers[2][2], char *envc[])
 		return (0);
 	if (integers[1][0] != -2)
 		integers[0][0] = integers[1][0];
-	return (ft_init_fd(integers[1]), integers[0][1] = -2, rtn);
+	return (ft_init_fd(integers[1]), integers[0][1] = -2, command.failed);
 }
 
 int	ft_choose_method(t_data *data)

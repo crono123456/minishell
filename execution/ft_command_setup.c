@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:19 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/02 15:00:40 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/20 19:44:34 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,16 @@ static size_t	ft_charlistlen(char **list)
 	return (i);
 }
 
+int	ft_get_path(char *p, char ***path)
+{
+	if (!p || !p[0])
+		p = ".";
+	*path = ft_split_str(p, ':', "/");
+	if (!*path)
+		return (0);
+	return (1);
+}
+
 int	ft_get_to_pipe(t_command *command, t_data **data, char	*p, char **env)
 {
 	char	**argv;
@@ -73,18 +83,14 @@ int	ft_get_to_pipe(t_command *command, t_data **data, char	*p, char **env)
 
 	if (!ft_get_argv(data, &argv))
 		return (0);
+	if (command->failed == -1)
+		(free(argv), argv = NULL);
 	if (argv && ft_get_collector()->get_us
 		&& !ft_addcopy_to_env("_", argv[ft_charlistlen(argv) - 1], 3))
-		return (ft_free_str(argv), 0);
+		return (free(argv), 0);
 	path = NULL;
-	if (argv)
-	{
-		if (!p || !p[0])
-			p = ".";
-		path = ft_split_str(p, ':', "/");
-		if (!path)
-			return (free(argv), 1);
-	}
+	if (argv && !ft_get_path(p, &path))
+		return (free(argv), 0);
 	name = NULL;
 	if (argv && !ft_checkcmd(argv[0], path, &name))
 		return (ft_free_str(path), free(argv), 0);

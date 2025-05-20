@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:11 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/14 16:47:49 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/20 19:25:36 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ typedef struct s_command
 	int		out;
 	int		to_close;
 	int		is_built_in;
+	int		failed;
 }			t_command;
 typedef struct s_child_process
 {
