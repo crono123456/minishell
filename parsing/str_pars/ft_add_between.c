@@ -99,7 +99,7 @@ int	ft_apply_parsing(t_data *l, t_data **befor, t_data *after, t_data **data)
 		if (n != 2)
 			return (n);
 		if (!ft_read_ndata(ndata, l->type))
-			return (l->content = 0, 1);
+			return (l->content = 0, free(content), 1);
 		return (free(content), ft_add_between(befor, after, ndata, data));
 	}
 	return (ft_apply_remove(l, befor));
