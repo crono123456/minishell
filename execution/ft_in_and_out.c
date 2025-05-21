@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:39 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/16 19:57:56 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/21 18:00:55 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ static int	ft_processing_io(t_data *data, int io[2], t_collector *c, size_t *i)
 	if (!res)
 		return (0);
 	if (io[0] == -1 || io[1] == -1)
-		return (ft_free_heredoc(1), 2);
+		return (2);
 	return (1);
 }
 

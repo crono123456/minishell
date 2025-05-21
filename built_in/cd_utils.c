@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/20 12:59:38 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/20 13:11:54 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/21 16:30:15 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ int	ft_change_dir(char *ndir)
 void	ft_print_cd_error(char *ndir)
 {
 	if (access(ndir, F_OK) == -1)
-		ft_printf(2, "minishell: cd: no such file or directory: %s\n", &ndir);
+		ft_printf(2, "minishell: cd: %s: No such file or directory\n", &ndir);
 	else if (access(ndir, X_OK) == -1)
 		ft_printf(2, "minishell: cd: %s: Permission denied\n", &ndir);
 }

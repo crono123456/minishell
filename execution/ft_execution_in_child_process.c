@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:22 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/20 19:26:29 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/21 19:38:01 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ static int	ft_execute_in_child(t_command command)
 	int	(*exec)(const char *,
 			char *const *, char *const *);
 
-	pid = -2;
+	pid = ft_choose_value(command.in, command.out);
 	if (command.in != -1 && command.out != -1)
 		pid = fork();
 	if (pid == -1)
