@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:22 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/21 19:38:01 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/22 16:41:18 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ int	ft_execute_in_chp(t_data **data, int integers[2][2], char *envc[])
 	command.failed = 1;
 	if (!ft_openio(integers[0], *data))
 		return (0);
-	if (integers[0][0] == -1 || integers[1][0] == -1)
+	if (integers[0][0] == -1 || integers[0][1] == -1)
 		command.failed = -1;
 	if (!ft_get_to_pipe(&command, data,
 			ft_get_value(*ft_envirement(), "PATH"), envc))

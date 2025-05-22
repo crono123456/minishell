@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:25 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/21 17:48:41 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/22 16:33:11 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ int	ft_execute_in_shell(t_data **data, int integers[2][2], char *envc[])
 	t_command	command;
 	int			exit_status;
 
+	command.failed = 1;
 	if (!ft_openio(integers[0], *data))
 		return (0);
 	if (!ft_get_to_pipe(&command, data,
