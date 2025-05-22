@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/20 12:59:38 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/21 16:30:15 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/22 16:12:05 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ int	ft_change_dir(char *ndir)
 	size_t	size;
 	int		rtn;
 
+	if (!ndir[0])
+		ndir = ".";
 	if (ft_strcmp_str(ndir, "..", 2))
 		return (chdir(ndir));
 	size = 2;

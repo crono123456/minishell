@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 15:35:33 by osouadi           #+#    #+#             */
-/*   Updated: 2025/05/20 16:55:13 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/22 16:11:55 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,10 +82,16 @@ static int	ft_get_return(char *ndir, char *arv)
 {
 	t_table	*tmp;
 	int		dir;
+	int		print;
 
+	print = 0;
 	dir = ft_change_dir(ndir);
+	if (!ft_strcmp_str(arv, "-", 2))
+		print = 1;
 	if (dir == -1)
-		return (ft_print_cd_error(arv), 0);
+		return (ft_print_cd_error(ndir), 0);
+	if (print)
+		ft_printf(1, "%s\n", &ndir);
 	tmp = ft_getrow(*ft_envirement(), "PWD");
 	if (!ft_setoldpwd(tmp))
 		return (0);
@@ -111,12 +117,9 @@ int	ft_cd(char **arv)
 		ndir = ft_get_value(*ft_envirement(), "OLDPWD");
 		if (!ndir)
 			return (ft_printf(2, "bash: cd: OLDPWD not set\n", NULL), 1);
-		ft_printf(1, "%s\n", &ndir);
 	}
 	else
 		ndir = arv[1];
-	if (!ndir[0])
-		ndir = ".";
 	if (ft_get_return(ndir, arv[1]))
 		return (0);
 	return (1);
