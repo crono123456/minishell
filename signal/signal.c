@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/13 09:56:29 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/13 10:02:05 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/23 14:28:16 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ extern int	g_trigger;
 void	ft_main_handler(int sig)
 {
 	if (g_trigger == -1)
-		return (write(2, "\n", 1), (void)(g_trigger = 128 + sig));
+		return ((void)(g_trigger = 128 + sig));
 	if (sig == SIGQUIT)
 		return ;
 	if (g_trigger == -2)
@@ -49,6 +49,8 @@ void	ft_parenthesis_handler(int sig)
 	else if (g_trigger == -3)
 	{
 		g_trigger = 130;
+		write(2, "\n", 1);
+		rl_on_new_line();
 		ft_close(0);
 	}
 	else if (g_trigger == -4)
