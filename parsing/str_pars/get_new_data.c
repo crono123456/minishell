@@ -12,7 +12,7 @@
 
 #include "../parsing.h"
 
-int	ft_add_between_new(t_data **befor,
+static int	ft_add_between_new(t_data **befor,
 		t_data *after, t_data *ndata, t_data **data)
 {
 	t_data	*last;
@@ -27,7 +27,7 @@ int	ft_add_between_new(t_data **befor,
 	return (1);
 }
 
-int	ft_mstru_new(t_data **ndata, t_others **nothers, t_data **l)
+static int	ft_mstru_new(t_data **ndata, t_others **nothers, t_data **l)
 {
 	int		n;
 	int		m;
@@ -53,14 +53,14 @@ int	ft_mstru_new(t_data **ndata, t_others **nothers, t_data **l)
 	return (m);
 }
 
-int	ft_apply_remove_new(t_data *l, t_data **befor)
+static int	ft_apply_remove_new(t_data *l, t_data **befor)
 {
 	l->content = l->content;
 	*befor = l;
 	return (1);
 }
 
-int	ft_apply_expanding_new(t_data *l, t_data **befor,
+static int	ft_apply_expanding_new(t_data *l, t_data **befor,
 		t_data *after, t_data **data)
 {
 	t_others	*nothers;
