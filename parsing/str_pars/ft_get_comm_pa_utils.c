@@ -31,7 +31,7 @@ int	ft_rm_p(char *text, int l, int n)
 		return (-1);
 	if (text[i] != '(')
 	{
-		i += ft_skip_space(text);
+		i += ft_skip_space(&text[i]);
 		while (text[i] && text[i] != '(')
 			i++;
 	}
