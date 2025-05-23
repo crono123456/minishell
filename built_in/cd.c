@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 15:35:33 by osouadi           #+#    #+#             */
-/*   Updated: 2025/05/22 16:11:55 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/23 11:41:28 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ static int	ft_get_return(char *ndir, char *arv)
 
 	print = 0;
 	dir = ft_change_dir(ndir);
-	if (!ft_strcmp_str(arv, "-", 2))
+	if (arv && !ft_strcmp_str(arv, "-", 2))
 		print = 1;
 	if (dir == -1)
 		return (ft_print_cd_error(ndir), 0);
