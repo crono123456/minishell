@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:39 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/23 12:02:30 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/23 12:48:41 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,9 +32,12 @@ static int	ft_open(char *file, int flag, int permition, int check)
 	if (!to_create && access(file, check) == -1)
 		return (ft_printf(2, "minishell: %s: Permission denied\n", &file), -1);
 	fd = open(file, flag, permition);
-	if (fd == -1 && check == W_OK)
+	if (fd == -1 && check == W_OK && file[0])
 		return (ft_printf(2,
 				"minishell: %s: Text file busy\n", &file), -1);
+	else
+		return (ft_printf(2,
+				"minishell: %s: No such file or directory\n", &file), -1);
 	return (fd);
 }
 
