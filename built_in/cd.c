@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 15:35:33 by osouadi           #+#    #+#             */
-/*   Updated: 2025/05/23 11:41:28 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/23 15:19:40 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,8 +64,8 @@ static int	ft_setup_directory(char *ndir, t_table *tmp)
 
 	pwd = getcwd(NULL, 0);
 	if (!pwd)
-		(ft_printf(2, "cd: error retrieving current directory: getcwd: \
-cannot access parent directories: No such file or directory\n", NULL),
+		(write(2, "cd: error retrieving current directory: getcwd: \
+cannot access parent directories: No such file or directory\n", 108),
 			pwd = ft_get_from_hidden_pwd(ndir));
 	if (!pwd)
 		return (0);
@@ -108,15 +108,15 @@ int	ft_cd(char **arv)
 	{
 		ndir = ft_get_value(*ft_envirement(), "HOME");
 		if (!ndir)
-			return (ft_printf(2, "bash: cd: HOME not set\n", NULL), 1);
+			return (write(2, "minishell: cd: HOME not set\n", 28), 1);
 	}
 	else if (arv[2])
-		return (ft_printf(2, "minishell: cd: too many arguments\n", NULL), 1);
+		return (write(2, "minishell: cd: too many arguments\n", 34), 1);
 	else if (!ft_strcmp_str(arv[1], "-", 2))
 	{
 		ndir = ft_get_value(*ft_envirement(), "OLDPWD");
 		if (!ndir)
-			return (ft_printf(2, "bash: cd: OLDPWD not set\n", NULL), 1);
+			return (write(2, "minishell: cd: OLDPWD not set\n", 30), 1);
 	}
 	else
 		ndir = arv[1];

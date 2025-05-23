@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/20 12:59:38 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/23 14:29:49 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/23 15:52:31 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,5 +47,23 @@ void	ft_print_cd_error(char *ndir)
 	if (!buffer)
 		return (perror("minishell"));
 	perror(buffer);
+	free(buffer);
+}
+
+void	ft_print_export_error(char *key)
+{
+	char	*buffer;
+	char	*tmp;
+
+	tmp = ft_strjoin_str("minishell: export: `",
+			key, 20, ft_strlen_str(key, 0));
+	if (!tmp)
+		return ;
+	buffer = ft_strjoin_str(tmp, "': not a valid identifier\n",
+			ft_strlen_str(tmp, 0), 26);
+	free(tmp);
+	if (!buffer)
+		return ;
+	write(2, buffer, ft_strlen_str(buffer, 0));
 	free(buffer);
 }

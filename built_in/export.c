@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:52:06 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:52:07 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/23 15:50:41 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,22 +33,16 @@ static int	ft_check_key(char *key)
 
 	size = ft_get_idetifiersize(key);
 	if (key[size] == '+' && key[size + 1] != '=')
-		return (ft_printf(2, "bash: export: `", NULL),
-			write(2, key, ft_strlen_str(key, 0)),
-			ft_printf(2, "': not a valid identifier\n", NULL), 0);
+		return (ft_print_export_error(key), 0);
 	i = 0;
 	while (i < size)
 	{
 		if (i == 0 && (key[i] >= '0' && key[i] <= '9'))
-			return (ft_printf(2, "bash: export: `", NULL),
-				write(2, key, ft_strlen_str(key, 0)),
-				ft_printf(2, "': not a valid identifier\n", NULL), 0);
+			return (ft_print_export_error(key), 0);
 		if (!((key[i] >= '0' && key[i] <= '9')
 				|| (key[i] >= 'A' && key[i] <= 'Z') || key[i] == '_'
 				|| (key[i] >= 'a' && key[i] <= 'z')))
-			return (ft_printf(2, "bash: export: `", NULL),
-				write(2, key, ft_strlen_str(key, 0)),
-				ft_printf(2, "': not a valid identifier\n", NULL), 0);
+			return (ft_print_export_error(key), 0);
 		i++;
 	}
 	return (1);
