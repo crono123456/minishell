@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:31 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/23 14:25:13 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/23 16:06:08 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,8 @@ char	*ft_get_tmp_file_name(void)
 	return (NULL);
 }
 
-static	int	ft_get_exit_status(t_child_process *child, int exit_status)
+static	int	ft_get_exit_status(t_child_process *child,
+	int exit_status, int *signaled)
 {
 	int	status;
 
@@ -48,8 +49,8 @@ static	int	ft_get_exit_status(t_child_process *child, int exit_status)
 		if (g_trigger != 130)
 			g_trigger = -1;
 		waitpid(child->pid, &status, 0);
-		if (WIFSIGNALED(status) && g_trigger != -1)
-			(write(2, "\n", 1), exit_status = g_trigger);
+		if (!*signaled && WIFSIGNALED(status) && g_trigger != -1)
+			(write(2, "\n", 1), *signaled = 1, exit_status = g_trigger);
 		else
 			exit_status = WEXITSTATUS(status);
 	}
@@ -62,13 +63,15 @@ int	ft_get_exit(void)
 {
 	t_child_process	*child;
 	int				exit_status;
+	int				signaled;
 
 	child = ft_get_collector()->child_processes;
 	exit_status = -1;
 	g_trigger = -1;
+	signaled = 0;
 	while (child)
 	{
-		exit_status = ft_get_exit_status(child, exit_status);
+		exit_status = ft_get_exit_status(child, exit_status, &signaled);
 		child = child->next;
 	}
 	ft_clean_collector(2);
