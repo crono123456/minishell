@@ -56,9 +56,9 @@ static int	ft_get_error(char *str)
 		{
 			while (str[i] && ft_get_num(str[i]) && n-- > 0)
 			{
-				while (ft_space(str[i]))
+				while (str[i] && ft_space(str[i]))
 					i++;
-				write(2, &str[i++], 1);
+				write(2, &str[i], 1);
 				if (ft_space(str[i]))
 					break ;
 			}
