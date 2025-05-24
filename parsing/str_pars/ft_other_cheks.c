@@ -40,8 +40,12 @@ int	ft_check_and_token(char *dest)
 
 int	ft_get_l_for_p(int *l, char *text, int *i, int *type)
 {
+	if (*type != 0 && *type != -1 && text[*i] == ')')
+		return (-1);
 	if (*l == 1)
 	{
+		if (*type != -1 && *type != 0)
+			return (-1);
 		*i += ft_skip_space(&text[*i]);
 		if (!text[*i])
 			return (*i);
