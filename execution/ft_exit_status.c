@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:31 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/24 19:55:22 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/24 21:08:41 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,10 @@ static	int	ft_get_exit_status(t_child_process *child,
 {
 	int	status;
 
-	if (child->pid == -3)
+	if (child->pid == -3 && exit_status == -1)
 		return (exit_status);
+	else if (child->pid == -3)
+		return (0);
 	if (child->pid != -2)
 	{
 		waitpid(child->pid, &status, 0);
