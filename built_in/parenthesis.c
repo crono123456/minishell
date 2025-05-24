@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:52:17 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/01 14:49:31 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/24 21:14:51 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	ft_treat_prompt(char *str)
 	result = ft_get_comands(str, &data, ft_envirement(), &o);
 	free(str);
 	if (!result)
-		return (0);
+		return (ft_exit_status(2), 0);
 	if (result == -1)
 		return (ft_exit_status(2));
 	if (!data)
