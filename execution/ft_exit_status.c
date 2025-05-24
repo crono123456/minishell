@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:31 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/23 16:06:08 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/24 16:35:17 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,11 +46,10 @@ static	int	ft_get_exit_status(t_child_process *child,
 		return (exit_status);
 	if (child->pid != -2)
 	{
-		if (g_trigger != 130)
-			g_trigger = -1;
 		waitpid(child->pid, &status, 0);
-		if (!*signaled && WIFSIGNALED(status) && g_trigger != -1)
-			(write(2, "\n", 1), *signaled = 1, exit_status = g_trigger);
+		if (!*signaled && WIFSIGNALED(status))
+			(write(2, "\n", 1), *signaled = 1,
+				exit_status =  128 + WIFSIGNALED(status));
 		else
 			exit_status = WEXITSTATUS(status);
 	}
