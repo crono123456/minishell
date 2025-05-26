@@ -64,6 +64,8 @@ static int	ft_separate_with_char(t_others **others
 		return (1);
 	else if (s == -1)
 		return (-1);
+	if ((*others)->c == ')')
+		(*others)->type = 1337;
 	j = ft_get_s(text, others, 1);
 	if (j != 1)
 		return (j);
