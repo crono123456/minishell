@@ -69,7 +69,7 @@ static int	ft_get_j(char *text, int l, char c, int j)
 	{
 		while (text[l + j])
 		{
-			l =+ ft_skip_space(&text[l + j]);
+			l += ft_skip_space(&text[l + j]);
 			if (!text[l + j])
 				break ;
 			if (!ft_check_and_token(&text[l + j]))
