@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:11 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/21 19:40:27 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/26 20:27:13 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ typedef struct s_command
 	int		to_close;
 	int		is_built_in;
 	int		failed;
+	int		parethesis;
 }			t_command;
 typedef struct s_child_process
 {
@@ -51,6 +52,8 @@ typedef struct s_collector
 	char			*tmp_files[17];
 	int				get_us;
 	int				delete_hd;
+	int				tty_in;
+	int				tty_out;
 }					t_collector;
 
 /*Adds a new chunk to the end of the chunks list*/
@@ -68,11 +71,13 @@ void		ft_set_command_env(t_command *command,
 void		ft_set_command_io(t_command *command,
 				int in, int out, int to_close);
 void		ft_clean_command(t_command	command);
+int			ft_init_in_and_out(void);
+void		ft_rotate_fd(void);
 
 int			ft_here_doc(char *limitter, int *in, char **tmp);
 
 int			ft_openio(int io[2], t_data *data);
-int			ft_checkcmd(char	*cmd, char **path, char **result);
+int			ft_checkcmd(char	*cmd, char **path, char **result, int type);
 
 t_collector	*ft_get_collector(void);
 void		ft_clean_collector(int degree);

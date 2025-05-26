@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:22 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/22 16:41:18 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/26 20:10:13 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,20 +19,25 @@ static int	ft_execute_cmd(t_command command,
 {
 	(ft_close(command.to_close), ft_get_collector()->delete_hd = 0,
 		ft_clean_collector(4));
-	if (!ft_redirect(command.in, 0) || !ft_redirect(command.out, 1))
+	if (command.parethesis == 1337 && !ft_init_in_and_out())
 		return (ft_close(command.in), ft_close(command.out),
 			ft_get_all(NULL, 0, 1), ft_clean_collector(3),
 			ft_destroytable(ft_envirement()),
 			ft_clean_command(command), 1);
+	if (!ft_redirect(command.in, 0) || !ft_redirect(command.out, 1))
+		return (ft_close(command.in), ft_close(command.out),
+			ft_get_all(NULL, 0, 1), ft_clean_collector(11),
+			ft_destroytable(ft_envirement()),
+			ft_clean_command(command), 1);
 	if (!command.argv)
-		return (ft_get_all(NULL, 0, 1), ft_clean_collector(3),
+		return (ft_get_all(NULL, 0, 1), ft_clean_collector(11),
 			ft_destroytable(ft_envirement()), ft_clean_command(command), 0);
 	if (!command.name)
-		return (ft_get_all(NULL, 0, 1), ft_clean_collector(3),
+		return (ft_get_all(NULL, 0, 1), ft_clean_collector(11),
 			ft_destroytable(ft_envirement()),
 			ft_clean_command(command), g_trigger);
 	if (exec(command.name, command.argv, command.env) == -1)
-		return (ft_get_all(NULL, 0, 1), ft_clean_collector(3),
+		return (ft_get_all(NULL, 0, 1), ft_clean_collector(11),
 			ft_destroytable(ft_envirement()),
 			ft_clean_command(command), g_trigger);
 	return (1);
@@ -111,7 +116,7 @@ int	ft_choose_method(t_data *data)
 	{
 		if (data->type == 7)
 			return (0);
-		else if (!first && data->type == 0
+		else if (!first && (data->type == 0 || data->type == 1337)
 			&& (!ft_is_built_in(data->content)
 				|| (data->content && (data->content)[0] == '(')))
 			return (0);

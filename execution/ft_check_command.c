@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:13 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/04/23 14:49:14 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/26 15:46:54 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,12 +58,13 @@ int	ft_is_built_in(char *cmd)
 		|| cmd[0] == '(');
 }
 
-int	ft_checkcmd(char	*cmd, char **path, char **result)
+int	ft_checkcmd(char	*cmd, char **path, char **result, int type)
 {
 	int		i;
 	char	*tmp;
 
-	i = ft_is_built_in(cmd);
+	i = (type == 1337
+			|| (ft_is_built_in(cmd) && (!cmd || cmd[0] != '(')));
 	if (ft_strchr_str(cmd, ft_strlen_str(cmd, 0), '/') || i)
 	{
 		if (!ft_is_relative_cmd(cmd, result, i))

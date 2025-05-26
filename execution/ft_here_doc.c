@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:37 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/08 13:19:52 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/26 20:33:13 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,13 +85,13 @@ static int	ft_hd_child(int fd, int *in, char *limitter, int expand)
 		if (!ft_write_and_expand(*ft_envirement(), fd, line, expand))
 			return (free(line), ft_close(fd), ft_destroytable(ft_envirement()),
 				ft_get_collector()->delete_hd = 0,
-				ft_clean_collector(7), rl_clear_history(), 1);
+				ft_clean_collector(15), rl_clear_history(), 1);
 		free(line);
 		line = readline("> ");
 	}
 	(ft_close(fd), ft_destroytable(ft_envirement()),
 		ft_get_collector()->delete_hd = 0,
-		ft_clean_collector(7), rl_clear_history());
+		ft_clean_collector(15), rl_clear_history());
 	if (g_trigger == 130)
 		return (ft_get_all(NULL, 0, 1), 130);
 	if (!line)

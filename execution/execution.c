@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:08 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/03 14:36:45 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/26 20:26:07 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,9 @@ int	ft_process_chunc(t_data_chunk *chunks)
 	char	**arge;
 	long	result;
 
+	ft_rotate_fd();
 	result = ft_open_herdocs(chunks->chunk);
+	ft_rotate_fd();
 	if (!result)
 		return (0);
 	if (result == 2)
@@ -111,10 +113,9 @@ int	ft_process_chunc(t_data_chunk *chunks)
 		return (0);
 	ft_get_collector()->get_us = !ft_has_pipe(chunks->chunk);
 	result = ft_execute_program(chunks, arge);
-	ft_free_str(arge);
 	if (!result)
-		return (0);
+		return (ft_free_str(arge), 0);
 	if (g_trigger > 128)
-		return (2);
-	return (1);
+		return (ft_free_str(arge), 2);
+	return (ft_free_str(arge), 1);
 }

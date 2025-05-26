@@ -6,7 +6,7 @@
 /*   By: ebabkran <ebabkran@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 14:49:19 by ebabkran          #+#    #+#             */
-/*   Updated: 2025/05/20 19:46:43 by ebabkran         ###   ########.fr       */
+/*   Updated: 2025/05/26 19:05:02 by ebabkran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,22 +19,21 @@ size_t	ft_cmdlen(t_data *data)
 	i = 0;
 	while (data && data->type != 7)
 	{
-		if (data->type == 0 && data->content)
+		if ((data->type == 0 || data->type == 1337) && data->content)
 			i++;
 		data = data->next;
 	}
 	return (i);
 }
 
-static int	ft_get_argv(t_data **data, char ***argv)
+static int	ft_get_argv(t_data **data, char ***argv, int *type)
 {
 	size_t	size;
 	size_t	i;
 
 	size = ft_cmdlen(*data);
-	if (!size)
-		*argv = NULL;
-	else
+	*argv = NULL;
+	if (size)
 	{
 		*argv = malloc((size + 1) * sizeof(char *));
 		if (!*argv)
@@ -43,10 +42,11 @@ static int	ft_get_argv(t_data **data, char ***argv)
 	i = 0;
 	while ((*data) && (*data)->type != 7)
 	{
-		if (size && (*data)->type == 0 && (*data)->content)
+		if (size && ((*data)->type == 0
+				|| (*data)->type == 1337) && (*data)->content)
 		{
-			(*argv)[i] = (*data)->content;
-			i++;
+			*type = (*data)->type;
+			(*argv)[i++] = (*data)->content;
 		}
 		(*data) = (*data)->next;
 	}
@@ -81,7 +81,8 @@ int	ft_get_to_pipe(t_command *command, t_data **data, char	*p, char **env)
 	char	*name;
 	char	**path;
 
-	if (!ft_get_argv(data, &argv))
+	command->parethesis = 0;
+	if (!ft_get_argv(data, &argv, &command->parethesis))
 		return (0);
 	if (command->failed == -1)
 		(free(argv), argv = NULL);
@@ -92,7 +93,7 @@ int	ft_get_to_pipe(t_command *command, t_data **data, char	*p, char **env)
 	if (argv && !ft_get_path(p, &path))
 		return (free(argv), 0);
 	name = NULL;
-	if (argv && !ft_checkcmd(argv[0], path, &name))
+	if (argv && !ft_checkcmd(argv[0], path, &name, command->parethesis))
 		return (ft_free_str(path), free(argv), 0);
 	ft_free_str(path);
 	ft_set_command_env(command, name, argv, env);
