@@ -12,6 +12,20 @@
 
 #include "../parsing.h"
 
+int	ft_check_segment(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] && str[i] != '=')
+	{
+		if (!ft_is_alpha(str[i]))
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
 static int	ft_get_from_position(char *text, t_others **others, char chr)
 {
 	int		j;

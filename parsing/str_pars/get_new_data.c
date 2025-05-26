@@ -41,7 +41,7 @@ static int	ft_mstru_new(t_data **ndata, t_others **nothers, t_data **l)
 		return (0);
 	if (!ft_init(nothers, ft_envirement()))
 		return (0);
-	if (content[0] == '$')
+	if (!ft_check_segment(content))
 		m = 2;
 	if ((*l)->type != 4 && ft_is_it_in((*l)->content, '$')
 		&& !ft_is_it_in((*l)->content, '('))
