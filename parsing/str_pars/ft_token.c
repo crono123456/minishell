@@ -63,23 +63,22 @@ static int	ft_get_token_help(char *text, int j, int n)
 
 static int	ft_get_j(char *text, int l, char c, int j)
 {
-	int	i;
-
-	i = 0;
 	if (c == '&' && j == 1)
 		return (0);
 	else if (c == '|' || c == '&')
 	{
-		while (text[l + j] && (ft_space(text[l + j])
-				|| text[l + j] == '&') && i == 0)
+		while (text[l + j])
 		{
-			if (text[l + j] == '&')
-				i++;
-			l++;
-			if (i != 0 && ft_space(text[l + j]))
+			l =+ ft_skip_space(&text[l + j]);
+			if (!text[l + j])
 				break ;
+			if (!ft_check_and_token(&text[l + j]))
+				return (j);
+			else if (ft_check_and_token(&text[l + j]))
+				break ;
+			l++;
 		}
-		if (!text[l + j - i])
+		if (!text[l + j])
 			return (-1);
 		l = ft_other_token(text[l + j]) - 1;
 		if (l == 2 || l == 3)
