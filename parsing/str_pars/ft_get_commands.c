@@ -15,14 +15,26 @@
 int	ft_check_segment(char *str)
 {
 	int	i;
+	int	size;
 
+	size = 0;
 	i = 0;
-	while (str[i] && str[i] != '=')
+	while (str[size] && str[size] != '+' && str[size] != '=')
+		size++;
+	if (size == 0)
+		size = 1;
+	while (i < size)
 	{
-		if (!ft_is_alpha(str[i]))
+		if (i == 0 && (str[i] >= '0' && str[i] <= '9'))
+			return (0);
+		if (!((str[i] >= '0' && str[i] <= '9')
+				|| (str[i] >= 'A' && str[i] <= 'Z') || str[i] == '_'
+				|| (str[i] >= 'a' && str[i] <= 'z')))
 			return (0);
 		i++;
 	}
+	if (str[size] == '+' && str[size + 1] != '=')
+		return (0);
 	return (1);
 }
 
